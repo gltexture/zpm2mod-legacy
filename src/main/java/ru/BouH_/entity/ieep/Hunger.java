@@ -60,11 +60,11 @@ public class Hunger implements IExtendedEntityProperties {
         }
     }
 
-    public void addHunger(int amount, float mod) {
+    public void addHunger(int amount, float mod, boolean nauseaAffected) {
         int i1 = this.hunger + amount;
         this.hunger = (Math.min(i1, 100));
         this.hungerSaturationLevel = Math.min(this.hungerSaturationLevel + (float) amount * mod, 5.0f);
-        if (i1 > 100) {
+        if (nauseaAffected && i1 > 100) {
             this.player.getEntityData().setInteger("nausea", this.player.getEntityData().getInteger("nausea") + (i1 - 100));
         }
         this.packet();

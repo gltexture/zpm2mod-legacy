@@ -20,7 +20,7 @@ public class FoodCan extends FoodZp {
         --stack.stackSize;
         world.playSoundAtEntity(player, "random.burp", 0.5F, Main.rand.nextFloat() * 0.1F + 0.9F);
         if (!world.isRemote) {
-            Hunger.getHunger(player).addHunger(this.getHealAmount(stack), this.getSaturationModifier(stack));
+            Hunger.getHunger(player).addHunger(this.getHealAmount(stack), this.getSaturationModifier(stack), true);
             if (Main.rand.nextInt(20) == 0) {
                 player.addPotionEffect(new PotionEffect(9, 240));
                 AchievementManager.instance.triggerAchievement(AchievementManager.instance.badCan, player);

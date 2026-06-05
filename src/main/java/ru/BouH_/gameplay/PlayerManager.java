@@ -6,6 +6,7 @@ import cpw.mods.fml.common.gameevent.TickEvent;
 import cpw.mods.fml.common.network.NetworkRegistry;
 import net.minecraft.block.*;
 import net.minecraft.block.material.Material;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.item.EntityItem;
@@ -22,6 +23,7 @@ import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.*;
 import net.minecraft.world.World;
+import net.minecraft.world.WorldSettings;
 import net.minecraftforge.event.entity.EntityEvent;
 import net.minecraftforge.event.entity.item.ItemTossEvent;
 import net.minecraftforge.event.entity.living.EnderTeleportEvent;
@@ -173,7 +175,7 @@ public class PlayerManager {
         }
 
         if (pl.isPotionActive(23)) {
-            hunger.addHunger(pl.getActivePotionEffect(Potion.saturation).getAmplifier() + 1, 1.0F);
+            hunger.addHunger(pl.getActivePotionEffect(Potion.saturation).getAmplifier() + 1, 1.0F, false);
         }
 
         if (pl.isPotionActive(31)) {
@@ -528,7 +530,7 @@ public class PlayerManager {
                     }
                 } else if (ev.world.getBlock(ev.x, ev.y, ev.z) == Blocks.cake) {
                     Hunger hunger = Hunger.getHunger(ev.entityPlayer);
-                    hunger.addHunger(10, 0.1f);
+                    hunger.addHunger(10, 0.1f, true);
                 }
             }
         }
@@ -861,6 +863,9 @@ public class PlayerManager {
 
     @SubscribeEvent()
     public void onPlace(BlockEvent.PlaceEvent ev) {
+        if (ev.world.getGameRules().getGameRuleBooleanValue("disableBlockPlacement")) {
+            ev.setCanceled(true);
+        }
         if (ev.placedBlock == Blocks.lit_pumpkin) {
             int l = MathHelper.floor_double((double) (ev.player.rotationYaw * 4.0F / 360.0F) + 2.5D) & 3;
             ev.world.setBlock(ev.x, ev.y, ev.z, BlocksZp.pumpkinNew, l, 2);
@@ -1020,11 +1025,6 @@ public class PlayerManager {
                 } else if (ev.item.getItemUseAction() == EnumAction.eat) {
                     if (ev.item.getItem() instanceof ItemFood) {
                         ItemFood food = (ItemFood) ev.item.getItem();
-                        if (ev.item.getItem() == Items.golden_carrot) {
-                            Hunger.getHunger(ev.entityPlayer).addHunger(40, 5.0f);
-                        } else if (!(ev.item.getItem() instanceof FoodZp)) {
-                            Hunger.getHunger(ev.entityPlayer).addHunger((int) (food.getHealAmount(ev.item) * 4.5f), food.getSaturationModifier(ev.item));
-                        }
                         if (PlayerManager.foodAdditionalSaturationMap.containsKey(food)) {
                             Thirst.getThirst(ev.entityPlayer).addThirst(PlayerManager.foodAdditionalSaturationMap.get(food), 0.5f);
                         }

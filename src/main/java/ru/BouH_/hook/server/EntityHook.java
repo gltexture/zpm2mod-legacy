@@ -15,6 +15,8 @@ import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.entity.projectile.EntityFishHook;
 import net.minecraft.entity.projectile.EntitySnowball;
 import net.minecraft.init.Blocks;
+import net.minecraft.init.Items;
+import net.minecraft.item.ItemFood;
 import net.minecraft.item.ItemStack;
 import net.minecraft.scoreboard.IScoreObjectiveCriteria;
 import net.minecraft.scoreboard.Score;
@@ -27,9 +29,11 @@ import net.minecraft.world.WorldServer;
 import net.minecraftforge.common.ForgeHooks;
 import ru.BouH_.Main;
 import ru.BouH_.blocks.BlockTorchBase;
+import ru.BouH_.entity.ieep.Hunger;
 import ru.BouH_.entity.ieep.PlayerMiscData;
 import ru.BouH_.gameplay.WorldManager;
 import ru.BouH_.init.BlocksZp;
+import ru.BouH_.items.food.FoodZp;
 import ru.BouH_.moving.MovingInput;
 import ru.BouH_.moving.MovingUtils;
 import ru.BouH_.utils.FishingUtils;
@@ -40,6 +44,21 @@ import java.util.Collection;
 import java.util.List;
 
 public class EntityHook {
+    /*
+    @Hook(returnCondition = ReturnCondition.ALWAYS)
+    public static void addStats(FoodStats foodStats, ItemFood item, ItemStack p_151686_2_)
+    {
+        if (!(item instanceof FoodZp)) {
+            if (item == Items.golden_carrot) {
+                Hunger.getHunger(ev.entityPlayer).addHunger(40, 5.0f, true);
+            } else if (!(ev.item.getItem() instanceof FoodZp)) {
+                Hunger.getHunger(ev.entityPlayer).addHunger((int) (food.getHealAmount(ev.item) * 4.5f), food.getSaturationModifier(ev.item), true);
+            }
+        }
+        foodStats.addStats(item.getHealAmount(p_151686_2_), item.getSaturationModifier(p_151686_2_));
+    }
+*/
+
     @Hook(returnCondition = ReturnCondition.ON_TRUE, intReturnConstant = 0)
     public static boolean getExperiencePoints(EntityAnimal en, EntityPlayer p_70693_1_) {
         return en.attackingPlayer == null || en.getEntityData().getBoolean("spawner");

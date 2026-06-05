@@ -17,6 +17,7 @@ import java.awt.*;
 import java.io.IOException;
 import java.net.URI;
 import java.net.URISyntaxException;
+import java.util.Objects;
 
 @SideOnly(Side.CLIENT)
 public class GuiMainZp extends GuiScreen implements GuiYesNoCallback {
@@ -143,6 +144,19 @@ public class GuiMainZp extends GuiScreen implements GuiYesNoCallback {
             if (this.flag) {
                 String s = "SGVyb2JyaW5lLi4u";
                 RenderUtils.drawStringInSquare(s, this.width / 2 - this.fontRendererObj.getStringWidth(s) / 2, 120, 0xff0000);
+            }
+        }
+
+        {
+            switch (Minecraft.getMinecraft().gameSettings.language) {
+                case "zh_CN": {
+                    RenderUtils.drawStringInSquare("Chinese translation made by: @Bucket_Wang", 2, this.height - 40, 0x00ff00);
+                    break;
+                }
+                case "ko_KR": {
+                    RenderUtils.drawStringInSquare("Korean translation made by: @youza121", 2, this.height - 40, 0x00ff00);
+                    break;
+                }
             }
         }
 

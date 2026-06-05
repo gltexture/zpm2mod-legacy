@@ -38,7 +38,7 @@ public abstract class FoodZp extends ItemFood {
             if (this.getItemUseAction(stack) == EnumAction.drink) {
                 Thirst.getThirst(player).addThirst(getHealAmount(stack), getSaturationModifier(stack));
             } else {
-                Hunger.getHunger(player).addHunger(this.getHealAmount(stack), this.getSaturationModifier(stack));
+                Hunger.getHunger(player).addHunger(this.getHealAmount(stack), this.getSaturationModifier(stack), true);
             }
         }
         return stack;

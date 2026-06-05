@@ -258,12 +258,12 @@ public class RenderItemZp extends RenderItem {
                 }
 
                 GL11.glDisable(GL12.GL_RESCALE_NORMAL);
-                GL11.glPopMatrix();
                 this.bindEntityTexture(p_76986_1_);
                 TextureUtil.func_147945_b();
-                if (flag) {
-                    this.passSpecialRender(p_76986_1_, "[F] " + itemstack.getDisplayName(), p_76986_2_, p_76986_4_, p_76986_6_);
-                }
+            }
+            GL11.glPopMatrix();
+            if (flag) {
+                this.passSpecialRender(p_76986_1_, "[F] " + itemstack.getDisplayName(), p_76986_2_, p_76986_4_, p_76986_6_);
             }
         }
     }

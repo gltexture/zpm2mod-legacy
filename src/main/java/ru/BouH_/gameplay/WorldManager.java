@@ -85,6 +85,9 @@ public class WorldManager {
         if (!ev.world.getGameRules().hasRule("doWeaponUnbreakable")) {
             ev.world.getGameRules().addGameRule("doWeaponUnbreakable", "false");
         }
+        if (!ev.world.getGameRules().hasRule("disableBlockPlacement")) {
+            ev.world.getGameRules().addGameRule("disableBlockPlacement", "false");
+        }
         if (!ev.world.getGameRules().hasRule("canWeaponJam")) {
             ev.world.getGameRules().addGameRule("canWeaponJam", "true");
         }
@@ -124,7 +127,8 @@ public class WorldManager {
     @SuppressWarnings("deprecation")
     @SubscribeEvent
     public void fuelEvent(FuelBurnTimeEvent ev) {
-        ev.setResult(Event.Result.DENY);
+        ev.burnTime = -1;
+
         Item item = ev.fuel.getItem();
         if (item instanceof ItemBlock && Block.getBlockFromItem(item) != Blocks.air) {
             Block block = Block.getBlockFromItem(item);
@@ -174,6 +178,10 @@ public class WorldManager {
             ev.burnTime = 12000;
         } else if (item == Items.blaze_powder) {
             ev.burnTime = 600;
+        }
+
+        if (ev.burnTime > 0) {
+            ev.setResult(Event.Result.DENY);
         }
     }
 

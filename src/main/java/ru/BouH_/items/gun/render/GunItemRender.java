@@ -1325,6 +1325,7 @@ public final class GunItemRender implements IItemRenderer {
     }
 
     private void drawMuzzleFlashThirdPerson() {
+        GL11.glDepthMask(false);
         Tessellator tessellator2 = Tessellator.instance;
         GL11.glPushMatrix();
         GL11.glEnable(GL11.GL_BLEND);
@@ -1376,9 +1377,11 @@ public final class GunItemRender implements IItemRenderer {
         GL11.glDisable(GL11.GL_BLEND);
         GL11.glEnable(GL11.GL_LIGHTING);
         GL11.glPopMatrix();
+        GL11.glDepthMask(true);
     }
 
     private void drawMuzzleFlashFirstPerson(ResourceLocation location) {
+        GL11.glDepthMask(false);
         Tessellator tessellator2 = Tessellator.instance;
         GL11.glPushMatrix();
         GL11.glDisable(GL11.GL_LIGHTING);
@@ -1403,6 +1406,7 @@ public final class GunItemRender implements IItemRenderer {
         GL11.glDisable(GL11.GL_BLEND);
         GL11.glEnable(GL11.GL_LIGHTING);
         GL11.glPopMatrix();
+        GL11.glDepthMask(true);
     }
 
     private boolean canRenderMuzzleFlash1st(EntityPlayer pl) {

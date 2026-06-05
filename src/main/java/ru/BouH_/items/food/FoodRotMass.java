@@ -20,7 +20,7 @@ public class FoodRotMass extends FoodZp {
         --stack.stackSize;
         world.playSoundAtEntity(player, "random.burp", 0.5F, Main.rand.nextFloat() * 0.1F + 0.9F);
         if (!world.isRemote) {
-            Hunger.getHunger(player).addHunger(this.getHealAmount(stack), this.getSaturationModifier(stack));
+            Hunger.getHunger(player).addHunger(this.getHealAmount(stack), this.getSaturationModifier(stack), true);
             player.getEntityData().setInteger("nausea", player.getEntityData().getInteger("nausea") + 60);
             switch (Main.rand.nextInt(5)) {
                 case 0: {

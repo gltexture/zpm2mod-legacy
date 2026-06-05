@@ -19,7 +19,7 @@ public class FoodFish extends FoodZp {
         --stack.stackSize;
         world.playSoundAtEntity(player, "random.burp", 0.5F, Main.rand.nextFloat() * 0.1F + 0.9F);
         if (!world.isRemote) {
-            Hunger.getHunger(player).addHunger(this.getHealAmount(stack), this.getSaturationModifier(stack));
+            Hunger.getHunger(player).addHunger(this.getHealAmount(stack), this.getSaturationModifier(stack), true);
             if (Main.rand.nextInt(10) == 0) {
                 player.addPotionEffect(new PotionEffect(19, 200));
             }
