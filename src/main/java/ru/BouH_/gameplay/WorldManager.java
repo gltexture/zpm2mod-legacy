@@ -305,7 +305,11 @@ public class WorldManager {
             if (SpecialGenerator.getTerType(world) instanceof WorldTypeHardcoreZp) {
                 return true;
             }
-            int dayZ = world.getWorldInfo().getNBTTagCompound().getInteger("dayZ");
+            WorldManager.WorldSaveDay saveDay = WorldManager.WorldSaveDay.getStorage(world);
+            if (saveDay == null) {
+                return false;
+            }
+            int dayZ = saveDay.day;
             return WorldManager.is7NightEnabled() && (dayZ > 0 && dayZ % 7 == 0) && !world.provider.isDaytime();
         }
         return false;

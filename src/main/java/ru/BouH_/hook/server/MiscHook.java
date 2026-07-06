@@ -107,15 +107,15 @@ public class MiscHook {
     @Hook(returnCondition = ReturnCondition.ON_TRUE, createMethod = true)
     public static boolean updateFallState(EntityPlayer entity, double distanceFallenThisTick, boolean isOnGround) {
         if (entity.isInWater()) {
-            if (Math.abs(distanceFallenThisTick) <= 0.25f) {
+            if (entity.motionY > -1.0f || Math.abs(distanceFallenThisTick) <= 0.25f) {
                 entity.fallDistance = 0.0F;
             }
         }
         if (isOnGround) {
             if (entity.fallDistance > 0.0F) {
                 MiscHook.fall(entity, entity.fallDistance);
-                entity.fallDistance = 0.0F;
             }
+            entity.fallDistance = 0.0F;
         } else if (distanceFallenThisTick < 0.0D) {
             entity.fallDistance = (float) ((double) entity.fallDistance - distanceFallenThisTick);
         }
@@ -241,6 +241,9 @@ public class MiscHook {
                     f3 = (entity.rand.nextFloat() * 2.0F - 1.0F) * entity.width;
                     entity.worldObj.spawnParticle("splash", entity.posX + (double) f2, f1 + 1.0F, entity.posZ + (double) f3, entity.motionX, entity.motionY, entity.motionZ);
                 }
+            }
+            if (entity.motionY >= -0.7f) {
+                entity.fallDistance = 0.0F;
             }
             entity.inWater = true;
             entity.fire = 0;

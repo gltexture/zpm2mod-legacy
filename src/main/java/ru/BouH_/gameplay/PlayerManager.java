@@ -1028,13 +1028,18 @@ public class PlayerManager {
                         if (PlayerManager.foodAdditionalSaturationMap.containsKey(food)) {
                             Thirst.getThirst(ev.entityPlayer).addThirst(PlayerManager.foodAdditionalSaturationMap.get(food), 0.5f);
                         }
-                        if (food == Items.melon) {
-                            if (Main.rand.nextFloat() <= 0.02f) {
-                                ev.entityPlayer.dropItemWithOffset(Items.melon_seeds, 1, 1.0f);
+                        if (!(food instanceof FoodZp)) {
+                            if (food == Items.melon) {
+                                if (Main.rand.nextFloat() <= 0.02f) {
+                                    ev.entityPlayer.dropItemWithOffset(Items.melon_seeds, 1, 1.0f);
+                                }
+                            } else if (food == Items.poisonous_potato) {
+                                ev.entityPlayer.addPotionEffect(new PotionEffect(19, 300, 1));
+                            } else if (food == Items.golden_carrot) {
+                                Hunger.getHunger(ev.entityPlayer).addHunger(40, 5.0f, true);
+                            } else if (!(ev.item.getItem() instanceof FoodZp)) {
+                                Hunger.getHunger(ev.entityPlayer).addHunger((int) (food.getHealAmount(ev.item) * 4.5f), food.getSaturationModifier(ev.item), true);
                             }
-                        }
-                        if (food == Items.poisonous_potato) {
-                            ev.entityPlayer.addPotionEffect(new PotionEffect(19, 300, 1));
                         }
                     }
                 }

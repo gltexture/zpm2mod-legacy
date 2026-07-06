@@ -40,7 +40,7 @@ import ru.BouH_.weather.managers.WeatherRainManager;
 @SideOnly(Side.CLIENT)
 public class ClientHandler {
     public static int day;
-    public static boolean is7nightEnabled;
+    public static boolean is7nightEnabled = true;
 
     public static ClientHandler instance = new ClientHandler();
     public static long clientWorldTickTime;
