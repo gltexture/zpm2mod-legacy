@@ -1,3 +1,23 @@
+/*
+ *
+ *  * zpm2mod-legacy
+ *  * Copyright (C) 2026 gltexture
+ *  *
+ *  * This program is free software: you can redistribute it and/or modify
+ *  * it under the terms of the GNU General Public License as published by
+ *  * the Free Software Foundation, either version 3 of the License, or
+ *  * (at your option) any later version.
+ *  *
+ *  * This program is distributed in the hope that it will be useful,
+ *  * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ *  * GNU General Public License for more details.
+ *  *
+ *  * You should have received a copy of the GNU General Public License
+ *  * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ *
+ */
+
 package ru.BouH_.gameplay;
 
 import cpw.mods.fml.common.eventhandler.Event;
@@ -29,7 +49,6 @@ import ru.BouH_.network.NetworkHandler;
 import ru.BouH_.network.packets.misc.PacketDay;
 import ru.BouH_.network.packets.misc.sound.PacketSound;
 import ru.BouH_.network.packets.nbt.PacketMiscPlayerNbtInfo;
-import ru.BouH_.proxy.CommonProxy;
 import ru.BouH_.weather.base.WeatherHandler;
 import ru.BouH_.world.generator.cities.SpecialGenerator;
 import ru.BouH_.world.type.WorldTypeHardcoreZp;
@@ -189,7 +208,7 @@ public class WorldManager {
     public void onServerTick(TickEvent.ServerTickEvent ev) {
         WorldServer world1 = DimensionManager.getWorld(0);
         WorldServer world2 = DimensionManager.getWorld(2);
-        ConfigZp.skillsSystemCrafts = false;
+        //ConfigZp.skillsSystemCrafts = false;
 
         int nominalZombies = 0;
         switch (world1.difficultySetting) {
@@ -215,7 +234,7 @@ public class WorldManager {
         }
 
         if (WorldManager.is7Night(world1)) {
-            nominalZombies += 32;
+            nominalZombies += 38;
         }
 
         WorldManager.maxMonsterType = nominalZombies;
@@ -237,8 +256,8 @@ public class WorldManager {
                 this.currentTime = world1.getWorldTime();
                 this.serverWorldTickTime = 0;
             } else if (world1.getGameRules().getGameRuleBooleanValue("doDaylightCycle")) {
-                if (this.serverWorldTickTime++ >= 2) {
-
+               // System.out.println(world1.getWorldTime() % 24000);
+                if (this.serverWorldTickTime++ >= 2 || !this.shouldSlowDownTime(world1)) {
                     final int nightT = 13500;
                     final int dayT = 23500;
 
@@ -288,6 +307,22 @@ public class WorldManager {
                 if (world1.areAllPlayersAsleep()) {
                     world1.getWorldInfo().incrementTotalWorldTime(24000 - world1.getWorldTime());
                     world1.setWorldTime(0);
+                    {
+                        WorldSaveDay saveDay = WorldSaveDay.getStorage(world1);
+                        if (saveDay != null) {
+                            saveDay.day += 1;
+                            saveDay.markDirty();
+                            NetworkHandler.NETWORK.sendToDimension(new PacketDay(WorldManager.is7NightEnabled(), saveDay.day), 0);
+                        }
+                    }
+                    {
+                        WorldSaveDay saveDay = WorldSaveDay.getStorage(world2);
+                        if (saveDay != null) {
+                            saveDay.day += 1;
+                            saveDay.markDirty();
+                            NetworkHandler.NETWORK.sendToDimension(new PacketDay(WorldManager.is7NightEnabled(), saveDay.day), 2);
+                        }
+                    }
                 }
             }
         }
@@ -319,8 +354,12 @@ public class WorldManager {
         return 18000;
     }
 
+    private boolean shouldSlowDownTime(World world) {
+        return !(SpecialGenerator.getTerType(world) instanceof WorldTypeHardcoreZp) && ((ConfigZp.longDays && world.provider.isDaytime()) || (ConfigZp.longNights && !world.provider.isDaytime()));
+    }
+
     private void slowDownTime(World world) {
-        if (!(SpecialGenerator.getTerType(world) instanceof WorldTypeHardcoreZp) && ((ConfigZp.longDays && world.provider.isDaytime()) || (ConfigZp.longNights && !world.provider.isDaytime()))) {
+        if (this.shouldSlowDownTime(world)) {
             world.setWorldTime(world.getWorldTime() - 1);
             world.getWorldInfo().incrementTotalWorldTime(world.getTotalWorldTime() - 1);
         }

@@ -1,8 +1,29 @@
+/*
+ *
+ *  * zpm2mod-legacy
+ *  * Copyright (C) 2026 gltexture
+ *  *
+ *  * This program is free software: you can redistribute it and/or modify
+ *  * it under the terms of the GNU General Public License as published by
+ *  * the Free Software Foundation, either version 3 of the License, or
+ *  * (at your option) any later version.
+ *  *
+ *  * This program is distributed in the hope that it will be useful,
+ *  * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ *  * GNU General Public License for more details.
+ *  *
+ *  * You should have received a copy of the GNU General Public License
+ *  * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ *
+ */
+
 package ru.BouH_.tiles;
 
 import net.minecraft.block.Block;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
+import ru.BouH_.ConfigZp;
 import ru.BouH_.Main;
 import ru.BouH_.blocks.BlockTorch1;
 import ru.BouH_.blocks.BlockTorch2;
@@ -36,7 +57,14 @@ public class TileTorch extends TileEntity {
             if (this.timer == 0) {
                 this.timer = this.worldObj.getTotalWorldTime() + Main.rand.nextInt(501);
             }
-            if ((this.worldObj.isRainingAt(this.xCoord, this.yCoord, this.zCoord) && this.worldObj.getTotalWorldTime() % 20 == 0 && Main.rand.nextBoolean()) || this.timer <= this.worldObj.getTotalWorldTime() - 12000) {
+            int i = 12000;
+            if (ConfigZp.longDays) {
+                i = (int) (i * 0.75f);
+            }
+            if (ConfigZp.longNights) {
+                i = (int) (i * 0.75f);
+            }
+            if ((this.worldObj.isRainingAt(this.xCoord, this.yCoord, this.zCoord) && this.worldObj.getTotalWorldTime() % 20 == 0 && Main.rand.nextBoolean()) || this.timer <= this.worldObj.getTotalWorldTime() - i) {
                 Block block = null;
                 if (this.getBlockType() instanceof BlockTorch1) {
                     block = BlocksZp.torch2;
