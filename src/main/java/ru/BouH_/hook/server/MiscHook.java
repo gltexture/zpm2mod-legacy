@@ -311,15 +311,15 @@ public class MiscHook {
         return args.length == 1 ? CommandBase.getListOfStringsMatchingLastWord(args, "clear", "rain", "fog") : null;
     }
 
-    @Hook(injectOnExit = true)
-    public static void setTime(CommandTime commandTime, ICommandSender p_71552_1_, int p_71552_2_) {
-        p_71552_1_.getEntityWorld().getWorldInfo().incrementTotalWorldTime((((p_71552_1_.getEntityWorld().getWorldInfo().getWorldTotalTime() / 24000)) * 24000) + p_71552_2_);
-    }
+  //@Hook(injectOnExit = true)
+  //public static void setTime(CommandTime commandTime, ICommandSender p_71552_1_, int p_71552_2_) {
+  //    p_71552_1_.getEntityWorld().getWorldInfo().incrementTotalWorldTime((((p_71552_1_.getEntityWorld().getWorldInfo().getWorldTotalTime() / 24000)) * 24000) + p_71552_2_);
+  //}
 
-    @Hook(injectOnExit = true)
-    public static void addTime(CommandTime commandTime, ICommandSender p_71553_1_, int p_71553_2_) {
-        p_71553_1_.getEntityWorld().getWorldInfo().incrementTotalWorldTime(p_71553_1_.getEntityWorld().getWorldInfo().getWorldTotalTime() + p_71553_2_);
-    }
+  //@Hook(injectOnExit = true)
+  //public static void addTime(CommandTime commandTime, ICommandSender p_71553_1_, int p_71553_2_) {
+  //    p_71553_1_.getEntityWorld().getWorldInfo().incrementTotalWorldTime(p_71553_1_.getEntityWorld().getWorldInfo().getWorldTotalTime() + p_71553_2_);
+  //}
 
     @Hook(returnCondition = ReturnCondition.ALWAYS)
     public static void processCommand(CommandWeather weather, ICommandSender sender, String[] args) {

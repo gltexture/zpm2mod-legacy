@@ -58,12 +58,6 @@ public class TileTorch extends TileEntity {
                 this.timer = this.worldObj.getTotalWorldTime() + Main.rand.nextInt(501);
             }
             int i = 12000;
-            if (ConfigZp.longDays) {
-                i = (int) (i * 0.75f);
-            }
-            if (ConfigZp.longNights) {
-                i = (int) (i * 0.75f);
-            }
             if ((this.worldObj.isRainingAt(this.xCoord, this.yCoord, this.zCoord) && this.worldObj.getTotalWorldTime() % 20 == 0 && Main.rand.nextBoolean()) || this.timer <= this.worldObj.getTotalWorldTime() - i) {
                 Block block = null;
                 if (this.getBlockType() instanceof BlockTorch1) {

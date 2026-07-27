@@ -48,12 +48,6 @@ public class TilePumpkin extends TileEntity {
                 this.timer = this.worldObj.getTotalWorldTime() + Main.rand.nextInt(501);
             }
             int i = 12000;
-            if (ConfigZp.longDays) {
-                i = (int) (i * 0.75f);
-            }
-            if (ConfigZp.longNights) {
-                i = (int) (i * 0.75f);
-            }
             if (this.timer <= this.worldObj.getTotalWorldTime() - i) {
                 this.worldObj.setBlock(this.xCoord, this.yCoord, this.zCoord, Blocks.pumpkin, this.getBlockMetadata(), 2);
                 this.worldObj.updateAllLightTypes(this.xCoord, this.yCoord, this.zCoord);

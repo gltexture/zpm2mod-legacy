@@ -49,12 +49,6 @@ public class TileLava extends TileEntity {
                 this.timer = this.worldObj.getTotalWorldTime() + Main.rand.nextInt(501);
             }
             int i = 6000;
-            if (ConfigZp.longDays) {
-                i = (int) (i * 0.75f);
-            }
-            if (ConfigZp.longNights) {
-                i = (int) (i * 0.75f);
-            }
             if (this.timer <= this.worldObj.getTotalWorldTime() - i) {
                 this.worldObj.playSoundEffect(this.xCoord, this.yCoord, this.zCoord, "random.fizz", 1.0F, 2.6F + (Main.rand.nextFloat() - Main.rand.nextFloat()) * 0.8F);
                 this.worldObj.setBlock(this.xCoord, this.yCoord, this.zCoord, Blocks.cobblestone, 0, 3);

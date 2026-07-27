@@ -305,7 +305,7 @@ public class WorldManager {
         if (!world1.getGameRules().getGameRuleBooleanValue("disableNightSkipping")) {
             if (ev.phase == TickEvent.Phase.END) {
                 if (world1.areAllPlayersAsleep()) {
-                    world1.getWorldInfo().incrementTotalWorldTime(24000 - world1.getWorldTime());
+                 //   world1.getWorldInfo().incrementTotalWorldTime(24000 - world1.getWorldTime());
                     world1.setWorldTime(0);
                     {
                         WorldSaveDay saveDay = WorldSaveDay.getStorage(world1);
@@ -361,7 +361,7 @@ public class WorldManager {
     private void slowDownTime(World world) {
         if (this.shouldSlowDownTime(world)) {
             world.setWorldTime(world.getWorldTime() - 1);
-            world.getWorldInfo().incrementTotalWorldTime(world.getTotalWorldTime() - 1);
+          //  world.getWorldInfo().incrementTotalWorldTime(world.getTotalWorldTime() - 1);
         }
     }
 

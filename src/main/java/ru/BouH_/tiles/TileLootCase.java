@@ -217,12 +217,6 @@ public class TileLootCase extends TileEntityChest {
     protected void onOpen() {
         if (!this.worldObj.isRemote) {
             int i = ConfigZp.lootRespawnLootcaseTime;
-            if (ConfigZp.longDays) {
-                i = (int) (i * 0.75f);
-            }
-            if (ConfigZp.longNights) {
-                i = (int) (i * 0.75f);
-            }
             if (this.isFreeze) {
                 this.timer = this.worldObj.getTotalWorldTime() + Main.rand.nextInt(4001) - 2000;
                 this.isFreeze = false;
