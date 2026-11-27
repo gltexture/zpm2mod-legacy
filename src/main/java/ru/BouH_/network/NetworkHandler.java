@@ -96,6 +96,7 @@ public final class NetworkHandler {
         NetworkHandler.register(ParticleCloud.class, Side.CLIENT);
         NetworkHandler.register(ParticleCowReloading.class, Side.CLIENT);
         NetworkHandler.register(ParticleExplosion.class, Side.CLIENT);
+        NetworkHandler.register(ParticleNuclear.class, Side.CLIENT);
         NetworkHandler.register(ParticleExplosionThermobaric.class, Side.CLIENT);
         NetworkHandler.register(PacketPain.class, Side.CLIENT);
         NetworkHandler.register(PacketShootingLauncherC.class, Side.CLIENT);

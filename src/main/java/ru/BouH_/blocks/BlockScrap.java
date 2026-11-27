@@ -41,12 +41,12 @@ public class BlockScrap extends Block {
         if (Main.rand.nextFloat() <= 0.5f) {
             ret.add(new ItemStack(ItemsZp.armature, 1, Main.rand.nextInt(ItemsZp.armature.getMaxDurability())));
         }
-        ret.add(new ItemStack(ItemsZp.scrap_material, Main.rand.nextInt(4)));
+        ret.add(new ItemStack(ItemsZp.scrap_material, Main.rand.nextInt(6)));
         return ret;
     }
 
     public boolean canHarvestBlock(EntityPlayer player, int meta) {
-        return player.getHeldItem() != null && (player.getHeldItem().getItem() == ItemsZp.crowbar || player.getHeldItem().getItem() == ItemsZp.wrench);
+        return player.getHeldItem() != null && (player.getHeldItem().getItem() == ItemsZp.inferno || player.getHeldItem().getItem() == ItemsZp.crowbar || player.getHeldItem().getItem() == ItemsZp.wrench);
     }
 
     protected boolean canSilkHarvest() {

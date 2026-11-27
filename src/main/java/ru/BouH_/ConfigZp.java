@@ -24,6 +24,8 @@ import net.minecraftforge.common.config.Configuration;
 
 import java.io.File;
 
+
+// SORRY FOR THAT HORRIBLE CONFIG
 public class ConfigZp {
     public static boolean forceZombieTrackingUpdate;
     public static boolean forcePlayerTrackingUpdate;

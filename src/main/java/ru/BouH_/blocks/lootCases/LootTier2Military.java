@@ -117,10 +117,11 @@ public class LootTier2Military extends BlockLootCase {
         ammo2List.add(new ItemToSpawn(ItemsZp._5_56x45, 32, 0.88f, 16));
         ammo2List.add(new ItemToSpawn(ItemsZp._7_62x39, 32, 0.88f, 16));
         ammo2List.add(new ItemToSpawn(ItemsZp._7_62x54R, 8, 0.88f, 14));
-        ammo2List.add(new ItemToSpawn(ItemsZp._9x39, 12, 0.88f, 13));
+        ammo2List.add(new ItemToSpawn(ItemsZp._9x39, 12, 0.88f, 12));
         ammo2List.add(new ItemToSpawn(ItemsZp._308win, 6, 0.88f, 12));
         ammo2List.add(new ItemToSpawn(ItemsZp._50bmg, 4, 0.7f, 4));
         ammo2List.add(new ItemToSpawn(ItemsZp._rocket, 1, 3));
+        ammo2List.add(new ItemToSpawn(ItemsZp._javelin, 1, 1));
         ammo2List.add(new ItemToSpawn(ItemsZp._grenade40mm, 1, 3));
         ammo2List.add(new ItemToSpawn(ItemsZp._wog25, 1, 3));
 
@@ -253,6 +254,6 @@ public class LootTier2Military extends BlockLootCase {
     }
 
     public TileEntity createNewTileEntity(World p_149915_1_, int p_149915_2_) {
-        return new TileLootCase(EnumLootGroups.Tier2Military, 0.65f, true, this.chestType);
+        return new TileLootCase(EnumLootGroups.Tier2Military, 0.725f, true, this.chestType);
     }
 }

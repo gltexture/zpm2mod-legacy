@@ -50,7 +50,7 @@ public class LootTier2Hunting extends BlockLootCase {
 
     static {
         lootManagerSet.add(new LootSpawnManager(LootTier2Hunting.gunList, 1, 15));
-        lootManagerSet.add(new LootSpawnManager(LootTier2Hunting.ammoList, 1, 4, 0.4f, 14));
+        lootManagerSet.add(new LootSpawnManager(LootTier2Hunting.ammoList, 2, 4, 0.4f, 16));
         lootManagerSet.add(new LootSpawnManager(LootTier2Hunting.medList, 1, 10));
         lootManagerSet.add(new LootSpawnManager(LootTier2Hunting.specialList, 1, 12));
         lootManagerSet.add(new LootSpawnManager(LootTier2Hunting.toolList, 1, 10));
@@ -180,6 +180,6 @@ public class LootTier2Hunting extends BlockLootCase {
     }
 
     public TileEntity createNewTileEntity(World p_149915_1_, int p_149915_2_) {
-        return new TileLootCase(EnumLootGroups.Tier2Hunting, 0.7f, true, this.chestType);
+        return new TileLootCase(EnumLootGroups.Tier2Hunting, 0.8f, true, this.chestType);
     }
 }

@@ -37,7 +37,7 @@ public class ItemCrowbar extends ItemSword {
 
     public float getStrVsBlock(ItemStack p_150893_1_, Block p_150893_2_) {
         Material material = p_150893_2_.getMaterial();
-        return p_150893_2_ == BlocksZp.scrap ? 5.25f : material != Material.plants && material != Material.vine && material != Material.coral && material != Material.leaves && material != Material.gourd ? 1.0F : 1.5F;
+        return p_150893_2_ == BlocksZp.scrap ? 9.0f : material != Material.plants && material != Material.vine && material != Material.coral && material != Material.leaves && material != Material.gourd ? 1.0F : 1.5F;
     }
 
     public boolean onBlockDestroyed(ItemStack stack, World worldIn, Block blockIn, int p_150894_4_, int p_150894_5_, int p_150894_6_, EntityLivingBase p_150894_7_) {

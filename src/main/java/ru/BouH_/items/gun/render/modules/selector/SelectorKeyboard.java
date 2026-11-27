@@ -26,6 +26,7 @@ import ru.BouH_.items.gun.render.slot.SlotInfo;
 
 import java.util.List;
 
+// AT LEAST, I USED INTERFACE...
 public class SelectorKeyboard implements ISelector {
     private final List<ModuleSection> moduleSectionList;
     public SlotInfo currentSlot;

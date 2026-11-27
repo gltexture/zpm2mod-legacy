@@ -69,6 +69,7 @@ import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
 
+// HARDCODED, BUT PRETTY STABLE ZAMBIES. BE CAREFUL! RANDOM EDIT CAN BREAK IT!!!!
 public abstract class AZombieBase extends EntityMob {
     private final PathNavigateZp navigator;
     private final LinkedList<AxisAlignedBB> AABBHistory = new LinkedList<>();
@@ -131,11 +132,14 @@ public abstract class AZombieBase extends EntityMob {
         }
         if (this.worldObj.checkNoEntityCollision(this.boundingBox) && this.worldObj.getCollidingBoundingBoxes(this, this.boundingBox).isEmpty()) {
             int l = this.worldObj.getSavedLightValue(EnumSkyBlock.Block, i, j, k);
-            float miscFloat = (this.worldObj.getBiomeGenForCoords(i, k) instanceof BiomeRad || isInInd) ? 1.0e-3f : isInMil ? 8.0e-3f : 8.0e-4f;
+            double miscDouble =
+                    (this.worldObj.getBiomeGenForCoords(i, k) instanceof BiomeRad || isInInd) ? 0.001D
+                    : isInMil ? 0.006D
+                    : 0.0006D;
             if (SpecialGenerator.getTerType(this.worldObj) instanceof WorldTypeCrazyZp) {
-                miscFloat *= 0.5f;
+                miscDouble *= 0.5f;
             }
-            return (Main.rand.nextFloat() <= miscFloat && l <= 8) || (this.getBlockPathWeight(i, j, k) >= 0.0F && this.isValidLightLevel());
+            return (Main.rand.nextFloat() <= miscDouble && l <= 8) || (this.getBlockPathWeight(i, j, k) >= 0.0F && this.isValidLightLevel());
         }
         return false;
     }
@@ -164,6 +168,7 @@ public abstract class AZombieBase extends EntityMob {
         return SpecialGenerator.instance.isPointInsideCityRange(this.worldObj, cityType, MathHelper.floor_double(this.posX), MathHelper.floor_double(this.posZ), 286);
     }
 
+    // TIER S RESOURCE MANAGEMENT
     @SuppressWarnings("unchecked")
     @SideOnly(Side.CLIENT)
     public ResourceLocation getResourceLocation() {
@@ -193,6 +198,14 @@ public abstract class AZombieBase extends EntityMob {
     public synchronized PathNavigate getNavigator() {
         return this.navigator;
     }
+
+    /*
+    I WONDER, WILL ANYONE EVER READ A RANDOM COMMENT LEFT IN A RANDOM PLACE? Development of ZP2 began sometime in the second half of 2019.
+    Since then, I’ve been working on this cursed project that has completely, utterly worn me out over 8 fucking years of development(ZP1 - ZP3).
+    Sure, I’ve gained invaluable experience in software development, but in those 8 fucking years, I’ve effectively achieved nothing with this project.
+     I’ve poured an insane amount of time and energy into it, but... perhaps I should have invested that effort elsewhere. Or maybe the problem is me?
+     26.11.26
+     */
 
     protected void updateAITasks() {
         ++this.entityAge;
@@ -259,6 +272,7 @@ public abstract class AZombieBase extends EntityMob {
         }
     }
 
+    // STUPID WHIT METHOD
     @SuppressWarnings("unchecked")
     private int getSkinCount() {
         return FMLLaunchHandler.side().isClient() ? ((ArrayList<ResourceLocation>) EntitiesZp.resourceMap.get(this.getClass())).size() : (Integer) EntitiesZp.resourceMap.get(this.getClass());
@@ -341,6 +355,7 @@ public abstract class AZombieBase extends EntityMob {
         World world = this.worldObj;
         ItemStack stack = this.getHeldItem();
         if (this.isEntityAlive()) {
+            // I LIKE THAT MECHANIC
             if (this.worldObj.getGameRules().getGameRuleBooleanValue("zombiesCanEatFood")) {
                 if (this.isEating() && !this.isPotionActive(20)) {
                     if (!world.isRemote) {
@@ -377,6 +392,7 @@ public abstract class AZombieBase extends EntityMob {
                             world.playSoundAtEntity(this, Block.soundTypeLadder.getStepSound(), 1.0F, 0.5F);
                         }
                     }
+                    // HARDCODED ASS THROWING MECH, THAT WAS DEVELOPED WITHOUT A CARE IN THE WORLD
                     if (this.getAttackTarget().posY - 3 >= this.posY) {
                         if (this.canThrowTrash && this.ticksExisted % 20 == 0) {
                             List<Entity> entities = this.worldObj.getEntitiesWithinAABB(AZombieBase.class, this.boundingBox.expand(2, 2, 2));
@@ -392,7 +408,8 @@ public abstract class AZombieBase extends EntityMob {
                                                 break;
                                             }
                                             case 1: {
-                                                entityThrowableZPBase = new EntityAcid(world, this, 0.0f);
+                                                // 2026 I STILL DONT CARE. FUCK IT ALL
+                                                entityThrowableZPBase = ((this instanceof EntityZombieBurned) && Main.rand.nextFloat() <= 0.15f) ? new EntityFireThing(world, this, 0.0f) : new EntityAcid(world, this, 0.0f);
                                                 break;
                                             }
                                             default: {
@@ -485,6 +502,7 @@ public abstract class AZombieBase extends EntityMob {
         return stack.stackSize <= 0 ? null : stack;
     }
 
+    // THIS IS AN ATTEMPT TO FIX HITSCAN NET-LAG (COMPENSATION). BUT I DONT EVEN KNOW, IF IT WORKS :D
     public void updateAABBHistory() {
         this.getAABBHistory().addFirst(this.boundingBox.copy());
         if (this.getAABBHistory().size() > 20) {
@@ -510,6 +528,7 @@ public abstract class AZombieBase extends EntityMob {
         return this.AABBHistory;
     }
 
+    // YET ANOTHER GAMBLING CASINO MECHANIC
     protected boolean addRandomBackpack() {
         if (this.getHeldItem() == null) {
             if ((WorldManager.is7Night(this.worldObj))) {
@@ -605,6 +624,7 @@ public abstract class AZombieBase extends EntityMob {
         return true;
     }
 
+    // YET ANOTHER TOP 10 LOGIC FUNCTIONS, I FUCKING HATE IT!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     @SuppressWarnings("unchecked")
     protected void lootItem() {
         List<EntityItem> list = this.worldObj.getEntitiesWithinAABB(EntityItem.class, this.boundingBox.expand(1.5D, 2.0D, 1.5D));

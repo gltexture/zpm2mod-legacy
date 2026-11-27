@@ -61,15 +61,17 @@ public class LootTier2Industry extends BlockLootCase {
         armorList.add(new ItemToSpawn(ItemsZp.rad_leggings, 1.0f, 0.865f, 8));
         armorList.add(new ItemToSpawn(ItemsZp.rad_boots, 1.0f, 0.865f, 8));
 
-        armorList.add(new ItemToSpawn(ItemsZp.aqualung_helmet, 1.0f, 0.865f, 14));
-        armorList.add(new ItemToSpawn(ItemsZp.aqualung_chestplate, 1.0f, 0.865f, 14));
-        armorList.add(new ItemToSpawn(ItemsZp.aqualung_leggings, 1.0f, 0.865f, 14));
-        armorList.add(new ItemToSpawn(ItemsZp.aqualung_boots, 1.0f, 0.865f, 14));
+        armorList.add(new ItemToSpawn(ItemsZp.aqualung_helmet, 1.0f, 0.865f, 10));
+        armorList.add(new ItemToSpawn(ItemsZp.aqualung_chestplate, 1.0f, 0.865f, 10));
+        armorList.add(new ItemToSpawn(ItemsZp.aqualung_leggings, 1.0f, 0.865f, 10));
+        armorList.add(new ItemToSpawn(ItemsZp.aqualung_boots, 1.0f, 0.865f, 10));
 
         armorList.add(new ItemToSpawn(ItemsZp.indcostume_helmet, 1.0f, 0.865f, 3));
         armorList.add(new ItemToSpawn(ItemsZp.indcostume_chestplate, 1.0f, 0.865f, 3));
         armorList.add(new ItemToSpawn(ItemsZp.indcostume_leggings, 1.0f, 0.865f, 3));
         armorList.add(new ItemToSpawn(ItemsZp.indcostume_boots, 1.0f, 0.865f, 3));
+
+        armorList.add(new ItemToSpawn(ItemsZp.gasmask, 1.0f, 0.85f, 16));
 
         // Tools
 
@@ -121,7 +123,7 @@ public class LootTier2Industry extends BlockLootCase {
 
         // Specials
 
-        specialList.add(new ItemToSpawn(ItemsZp.gasmask, 1.0f, 0.85f, 10));
+        specialList.add(new ItemToSpawn(ItemsZp.gasmask, 1.0f, 0.85f, 14));
         specialList.add(new ItemToSpawn(Items.glowstone_dust, 6, 0.6f, 10));
         specialList.add(new ItemToSpawn(Item.getItemFromBlock(BlocksZp.uranium), 2, 0.1f, 2));
         specialList.add(new ItemToSpawn(Items.gunpowder, 6, 0.7f, 6));
@@ -134,8 +136,8 @@ public class LootTier2Industry extends BlockLootCase {
         specialList.add(new ItemToSpawn(ItemsZp.chemicals1_b, 1, 4));
         specialList.add(new ItemToSpawn(ItemsZp.chemicals1_c, 0.0f, 1.0f, 0.98f, 4));
         specialList.add(new ItemToSpawn(ItemsZp.blood_material, 1, 5));
-        specialList.add(new ItemToSpawn(ItemsZp.acid, 1, 16));
-        specialList.add(new ItemToSpawn(ItemsZp.holywater, 1, 14));
+        specialList.add(new ItemToSpawn(ItemsZp.acid, 1, 14));
+        specialList.add(new ItemToSpawn(ItemsZp.holywater, 1, 12));
         specialList.add(new ItemToSpawn(ItemsZp.chemres, 1, 8));
     }
 
@@ -153,6 +155,6 @@ public class LootTier2Industry extends BlockLootCase {
     }
 
     public TileEntity createNewTileEntity(World p_149915_1_, int p_149915_2_) {
-        return new TileLootCase(EnumLootGroups.Tier2Industry, 0.65f, true, this.chestType);
+        return new TileLootCase(EnumLootGroups.Tier2Industry, 0.7f, true, this.chestType);
     }
 }

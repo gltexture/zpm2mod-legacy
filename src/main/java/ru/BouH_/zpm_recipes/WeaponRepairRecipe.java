@@ -88,15 +88,29 @@ public class WeaponRepairRecipe {
             return arraylist.isEmpty();
         }
 
-        public ItemStack getCraftingResult(InventoryCrafting p_77572_1_) {
-            ItemStack newStack = new ItemStack(this.recipeOutput.getItem(), this.recipeOutput.stackSize, this.recipeOutput.getMetadata());
-            if (this.recipeOutput.hasTagCompound()) {
-                newStack.setTagCompound((NBTTagCompound) this.recipeOutput.getTagCompound().copy());
-            } else {
-                newStack.setTagInfo(Main.MODID, new NBTTagCompound());
+        public ItemStack getCraftingResult(InventoryCrafting inventory) {
+            ItemStack newStack = this.recipeOutput.copy();
+            NBTTagCompound root = newStack.getTagCompound();
+            if (root == null) {
+                root = new NBTTagCompound();
+                newStack.setTagCompound(root);
             }
-            newStack.setMetadata(Math.max((int) (this.recipeOutput.getCurrentDurability() - (this.recipeOutput.getMaxDurability() * 0.7f) * this.toRepair), 0));
-            newStack.getTagCompound().getCompoundTag(Main.MODID).setBoolean("isJammed", false);
+            NBTTagCompound modTag;
+            if (root.hasKey(Main.MODID)) {
+                modTag = root.getCompoundTag(Main.MODID);
+            }
+            else {
+                modTag = new NBTTagCompound();
+                root.setTag(Main.MODID, modTag);
+            }
+            int repairCount = modTag.getInteger("repairCount");
+            float repairEfficiency = Math.max(0.25F, 1.0F - repairCount * 0.1F);
+            modTag.setInteger("repairCount", repairCount + 1);
+            modTag.setBoolean("isJammed", false);
+            int maxDurability = this.recipeOutput.getMaxDurability();
+            int currentDurability = this.recipeOutput.getCurrentDurability();
+            int repairAmount = (int)(maxDurability * 0.7F * this.toRepair * repairEfficiency);
+            newStack.setMetadata(Math.max(currentDurability - repairAmount, 0));
             return newStack;
         }
 

@@ -54,19 +54,15 @@ public class ExplosionHook {
             return explosion;
         }
         explosion.doExplosionA();
-
         if (!p_72885_10_) {
             explosion.affectedBlockPositions.clear();
         }
-
         for (Object o : world.playerEntities) {
             EntityPlayer entityplayer = (EntityPlayer) o;
-
             if (entityplayer.getDistance(p_72885_2_, p_72885_4_, p_72885_6_) < 1024.0f) {
                 ((EntityPlayerMP) entityplayer).playerNetServerHandler.sendPacket(new S27PacketExplosion(p_72885_2_, p_72885_4_, p_72885_6_, p_72885_8_, explosion.affectedBlockPositions, (Vec3) explosion.func_77277_b().get(entityplayer)));
             }
         }
-
         return explosion;
     }
 }

@@ -28,8 +28,10 @@ import ru.BouH_.gameplay.WorldManager;
 import ru.BouH_.world.generator.DynamicEventsGenerator;
 
 import java.io.*;
+import java.util.ArrayList;
 import java.util.Set;
 
+// UNSAFE STUPID SHIT
 public class WorldSaveEvents extends WorldSavedData {
 
     public WorldSaveEvents(String id) {
@@ -56,7 +58,7 @@ public class WorldSaveEvents extends WorldSavedData {
     public void readFromNBT(NBTTagCompound p_76184_1_) {
         try (ByteArrayInputStream byteArrayOutputStream = new ByteArrayInputStream(p_76184_1_.getByteArray("event_gen"))) {
             try (ObjectInputStream objectInputStream = new ObjectInputStream(byteArrayOutputStream)) {
-                DynamicEventsGenerator.instance.targets = (Set<DynamicEventsGenerator.Target>) objectInputStream.readObject();
+                DynamicEventsGenerator.instance.targets = (ArrayList<DynamicEventsGenerator.Target>) objectInputStream.readObject();
             } catch (ClassNotFoundException ex) {
                 throw new RuntimeException(ex);
             }

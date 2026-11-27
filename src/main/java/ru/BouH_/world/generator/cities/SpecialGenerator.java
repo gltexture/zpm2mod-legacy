@@ -85,30 +85,32 @@ public class SpecialGenerator extends AGenerator {
             int x = chunkX * 16 + 8;
             int z = chunkZ * 16 + 8;
             int y = this.findY(world, x, z);
-            if (this.checkRegion(world, x, z)) {
-                ICityGen iCityGen = this.chooseCityGen((ICityBiome) world.getBiomeGenForCoords(x, z));
-                int i1 = iCityGen.getScale(world);
-                int i2 = iCityGen.defaultMatrixSize() + ((SpecialGenerator.getTerType(world) instanceof WorldTypeCrazyZp) ? -1 : (Main.rand.nextInt(3) - 1));
+            for (int i = 0; i < 2; i++) {
+                if (this.checkRegion(world, x, z)) {
+                    ICityGen iCityGen = this.chooseCityGen((ICityBiome) world.getBiomeGenForCoords(x, z));
+                    int i1 = iCityGen.getScale(world);
+                    int i2 = iCityGen.defaultMatrixSize() - i;
 
-                int pX = x + (i1 * (i2 - 1)) / 2;
-                int pZ = z + (i1 * (i2 - 1)) / 2;
-                if (this.isPointInsideCityRange(world, null, pX, pZ, ((i2 * i1) * 2 + (iCityGen.getScale(world) / 2 + 2)) + 1 + iWorldWithCities.getDistanceBetweenCities())) {
-                    return;
-                }
-                iCityGen.setMatrixSize(i2);
-                CityCheckResult cityCheckResult = iCityGen.tryGenCity(world, x, y, z);
-                if (cityCheckResult != null) {
-                    this.cities.add(new WorldSaveCity.CityInfo(cityCheckResult.getCityType(), world.provider.dimensionId, pX, pZ));
-                    System.out.println(x + " " + z);
-                    iCityGen.genCity(random, world, cityCheckResult.getX(), cityCheckResult.getY(), cityCheckResult.getZ());
-                    System.gc();
+                    int pX = x + (i1 * (i2 - 1)) / 2;
+                    int pZ = z + (i1 * (i2 - 1)) / 2;
+                    if (this.isPointInsideCityRange(world, null, pX, pZ, ((i2 * i1) * 2 + (iCityGen.getScale(world) / 2 + 2)) + 1 + iWorldWithCities.getDistanceBetweenCities())) {
+                        return;
+                    }
+                    iCityGen.setMatrixSize(i2);
+                    CityCheckResult cityCheckResult = iCityGen.tryGenCity(world, x, y, z);
+                    if (cityCheckResult != null) {
+                        this.cities.add(new WorldSaveCity.CityInfo(cityCheckResult.getCityType(), world.provider.dimensionId, pX, pZ));
+                        System.out.println(x + " " + z);
+                        iCityGen.genCity(random, world, cityCheckResult.getX(), cityCheckResult.getY(), cityCheckResult.getZ());
+                        System.gc();
 
-                    for (Object e : world.playerEntities) {
-                        EntityPlayer entityPlayer = (EntityPlayer) e;
-                        int ix = MathHelper.floor_double(entityPlayer.posX);
-                        int iz = MathHelper.floor_double(entityPlayer.posZ);
-                        if (this.isPointInsideCity(cityCheckResult, ix, iz, i2 * iCityGen.getScale(world))) {
-                            entityPlayer.setPosition(ix, entityPlayer.worldObj.getPrecipitationHeight(ix, iz) + 1, iz);
+                        for (Object e : world.playerEntities) {
+                            EntityPlayer entityPlayer = (EntityPlayer) e;
+                            int ix = MathHelper.floor_double(entityPlayer.posX);
+                            int iz = MathHelper.floor_double(entityPlayer.posZ);
+                            if (this.isPointInsideCity(cityCheckResult, ix, iz, i2 * iCityGen.getScale(world))) {
+                                entityPlayer.setPosition(ix, entityPlayer.worldObj.getPrecipitationHeight(ix, iz) + 1, iz);
+                            }
                         }
                     }
                 }
@@ -157,6 +159,26 @@ public class SpecialGenerator extends AGenerator {
             }
         }
         return false;
+    }
+
+    public WorldSaveCity.CityInfo getCityInfo(World world, CityType cityType, int pX, int pZ, int range) {
+        int halfRange = range / 2;
+        for (WorldSaveCity.CityInfo cityInfo : cities) {
+            if (cityInfo.getDim() != world.provider.dimensionId) {
+                continue;
+            }
+            if (cityInfo.getCityType() != cityType) {
+                continue;
+            }
+            int startX = cityInfo.getX() - halfRange;
+            int startZ = cityInfo.getZ() - halfRange;
+            int endX = cityInfo.getX() + halfRange;
+            int endZ = cityInfo.getZ() + halfRange;
+            if (pX >= startX && pX <= endX && pZ >= startZ && pZ <= endZ) {
+                return cityInfo;
+            }
+        }
+        return null;
     }
 
     private int findY(World world, int x, int z) {

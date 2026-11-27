@@ -34,6 +34,7 @@ import ru.BouH_.lwjgl_vector.Vector3fLWJGL;
 import ru.BouH_.utils.PluginUtils;
 import ru.BouH_.utils.SoundUtils;
 
+// THE 999999s COPY OF THE SAME LOGIC! REMAKE TODO
 public class EntityGrenadeGas extends EntityThrowableZPBase {
     private boolean started;
 

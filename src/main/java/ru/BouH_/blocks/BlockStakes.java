@@ -50,7 +50,7 @@ public class BlockStakes extends Block implements ITileEntityProvider {
             if (entityIn instanceof EntityLivingBase) {
                 if (this.blockHardness >= 0) {
                     TileBlockWithDamage tileBlockWithDamage = ((TileBlockWithDamage) worldIn.getTileEntity(p_149670_2_, p_149670_3_, p_149670_4_));
-                    if (tileBlockWithDamage.getDamage() >= this.blockHardness * 116.0f) {
+                    if (tileBlockWithDamage.getDamage() >= this.blockHardness * 100.0f) {
                         if (this.isDamaged) {
                             worldIn.breakBlock(p_149670_2_, p_149670_3_, p_149670_4_, false);
                         } else {

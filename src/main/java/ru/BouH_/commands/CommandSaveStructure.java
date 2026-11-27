@@ -31,6 +31,8 @@ import ru.BouH_.world.structures.base.StructureHolder;
 import ru.BouH_.world.structures.base.StructureSaver;
 import ru.BouH_.world.structures.building.CityStructure;
 
+// STUPID CRAP COMMAND
+// TODO REMASTER
 public class CommandSaveStructure extends CommandBase {
 
     @Override

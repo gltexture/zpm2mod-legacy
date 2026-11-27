@@ -94,6 +94,8 @@ public class CrosshairManager {
         Minecraft.getMinecraft().entityRenderer.camRoll = CrosshairManager.instance.strafeConst(ticks) + GunItemRender.instance.getScreenShake();
     }
 
+
+    // IN ~2022 I KNEW EVERY STROKE HERE, BUT 5 YEARS LATER..... GOOD LUCK, IF YOU WILL REMASTER :)
     @SubscribeEvent(priority = EventPriority.LOW)
     public void onOverlayRender(RenderGameOverlayEvent.Pre ev) {
         int scaledWidth = ev.resolution.getScaledWidth();

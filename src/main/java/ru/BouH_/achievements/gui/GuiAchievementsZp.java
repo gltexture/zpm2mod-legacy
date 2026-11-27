@@ -41,6 +41,7 @@ import ru.BouH_.render.gui.GuiInGameMenuZp;
 import ru.BouH_.utils.RenderUtils;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 
 @SideOnly(Side.CLIENT)
 public class GuiAchievementsZp extends GuiScreen {
@@ -78,6 +79,7 @@ public class GuiAchievementsZp extends GuiScreen {
         public List() {
             super(GuiAchievementsZp.this.mc, GuiAchievementsZp.this.width, GuiAchievementsZp.this.height, 32, GuiAchievementsZp.this.height - 64, 48);
             this.achievementZpList.addAll(AchievementManager.instance.getAchievementZpList());
+            this.achievementZpList.sort(Comparator.comparingInt(e -> e.getLvlEnum().ordinal()));
         }
 
         protected int getSize() {

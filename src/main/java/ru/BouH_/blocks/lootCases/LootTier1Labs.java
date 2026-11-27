@@ -45,40 +45,40 @@ public class LootTier1Labs extends BlockLootCase {
     private static final Set<ItemToSpawn> labMaterialList = new HashSet<>();
 
     static {
-        lootManagerSet.add(new LootSpawnManager(LootTier1Labs.specialList, 1, 44));
-        lootManagerSet.add(new LootSpawnManager(LootTier1Labs.toolList, 1, 14));
-        lootManagerSet.add(new LootSpawnManager(LootTier1Labs.armorList, 1, 2));
-        lootManagerSet.add(new LootSpawnManager(LootTier1Labs.miscList, 1, 20));
-        lootManagerSet.add(new LootSpawnManager(LootTier1Labs.labMaterialList, 1, 20));
+        lootManagerSet.add(new LootSpawnManager(LootTier1Labs.specialList, 3, 5, 45));
+        lootManagerSet.add(new LootSpawnManager(LootTier1Labs.toolList, 1, 3,12));
+        lootManagerSet.add(new LootSpawnManager(LootTier1Labs.armorList, 1,1));
+        lootManagerSet.add(new LootSpawnManager(LootTier1Labs.miscList, 3, 5,30));
+        lootManagerSet.add(new LootSpawnManager(LootTier1Labs.labMaterialList, 3, 5,20));
     }
 
     static {
 
         // Armor
 
-        armorList.add(new ItemToSpawn(ItemsZp.rad_helmet, 1.0f, 0.9f, 15));
-        armorList.add(new ItemToSpawn(ItemsZp.rad_chestplate, 1.0f, 0.9f, 15));
-        armorList.add(new ItemToSpawn(ItemsZp.rad_leggings, 1.0f, 0.9f, 15));
-        armorList.add(new ItemToSpawn(ItemsZp.rad_boots, 1.0f, 0.9f, 15));
+        armorList.add(new ItemToSpawn(ItemsZp.rad_helmet, 0.7f, 0.9f, 15));
+        armorList.add(new ItemToSpawn(ItemsZp.rad_chestplate, 0.7f, 0.9f, 15));
+        armorList.add(new ItemToSpawn(ItemsZp.rad_leggings, 0.7f, 0.9f, 15));
+        armorList.add(new ItemToSpawn(ItemsZp.rad_boots, 0.7f, 0.9f, 15));
 
-        armorList.add(new ItemToSpawn(ItemsZp.indcostume_helmet, 1.0f, 0.9f, 10));
-        armorList.add(new ItemToSpawn(ItemsZp.indcostume_chestplate, 1.0f, 0.9f, 10));
-        armorList.add(new ItemToSpawn(ItemsZp.indcostume_leggings, 1.0f, 0.9f, 10));
-        armorList.add(new ItemToSpawn(ItemsZp.indcostume_boots, 1.0f, 0.9f, 10));
+        armorList.add(new ItemToSpawn(ItemsZp.indcostume_helmet, 0.5f, 0.9f, 10));
+        armorList.add(new ItemToSpawn(ItemsZp.indcostume_chestplate, 0.5f, 0.9f, 10));
+        armorList.add(new ItemToSpawn(ItemsZp.indcostume_leggings, 0.5f, 0.9f, 10));
+        armorList.add(new ItemToSpawn(ItemsZp.indcostume_boots, 0.5f, 0.9f, 10));
 
         // Tools
 
         toolList.add(new ItemToSpawn(ItemsZp.screwdriver, 1.0f, 0.95f, 12));
         toolList.add(new ItemToSpawn(ItemsZp.hammer, 1.0f, 0.95f, 12));
-        toolList.add(new ItemToSpawn(ItemsZp.hatchet, 1.0f, 0.95f, 5));
-        toolList.add(new ItemToSpawn(ItemsZp.sledgehammer, 1.0f, 0.95f, 5));
+        toolList.add(new ItemToSpawn(ItemsZp.hatchet, 1.0f, 0.95f, 7));
+        toolList.add(new ItemToSpawn(ItemsZp.sledgehammer, 1.0f, 0.95f, 7));
         toolList.add(new ItemToSpawn(ItemsZp.m_scissors, 1.0f, 0.95f, 10));
-        toolList.add(new ItemToSpawn(ItemsZp.wrench, 1.0f, 0.95f, 10));
+        //toolList.add(new ItemToSpawn(ItemsZp.wrench, 1.0f, 0.95f, 10));
         toolList.add(new ItemToSpawn(ItemsZp.steel_pickaxe, 1.0f, 0.9f, 14));
         toolList.add(new ItemToSpawn(ItemsZp.steel_axe, 1.0f, 0.9f, 14));
         toolList.add(new ItemToSpawn(ItemsZp.titan_axe, 1.0f, 0.9f, 10));
         toolList.add(new ItemToSpawn(ItemsZp.titan_pickaxe, 1.0f, 0.9f, 8));
-
+        toolList.add(new ItemToSpawn(ItemsZp.bio_weapon, 1, 6));
         // Misc
 
         miscList.add(new ItemToSpawn(ItemsZp.steel_ingot, 1, 6));
@@ -153,6 +153,6 @@ public class LootTier1Labs extends BlockLootCase {
     }
 
     public TileEntity createNewTileEntity(World p_149915_1_, int p_149915_2_) {
-        return new TileLootCase(EnumLootGroups.Tier1Labs, 0.9f, true, this.chestType);
+        return new TileLootCase(EnumLootGroups.Tier1Labs, 1.0f, true, this.chestType);
     }
 }

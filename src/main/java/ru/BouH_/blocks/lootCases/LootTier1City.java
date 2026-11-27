@@ -51,7 +51,7 @@ public class LootTier1City extends BlockLootCase {
 
     static {
         lootManagerSet.add(new LootSpawnManager(LootTier1City.gunList, 1, 2));
-        lootManagerSet.add(new LootSpawnManager(LootTier1City.ammoList, 1, 2, 0.02f, 2));
+        lootManagerSet.add(new LootSpawnManager(LootTier1City.ammoList, 1, 2, 0.02f, 3));
         lootManagerSet.add(new LootSpawnManager(LootTier1City.medList, 1, 2));
         lootManagerSet.add(new LootSpawnManager(LootTier1City.specialList, 1, 5));
         lootManagerSet.add(new LootSpawnManager(LootTier1City.toolList, 1, 3, 0.03f, 15));

@@ -32,6 +32,8 @@ import ru.BouH_.Main;
 import ru.BouH_.gameplay.client.RenderManager;
 import ru.BouH_.misc.DamageSourceZp;
 
+import static ru.BouH_.gameplay.WorldManager.is7Night;
+
 public class EffectZombiePlague extends Potion {
     public EffectZombiePlague(int Id, boolean isBad, int color) {
         super(Id, isBad, color);
@@ -52,13 +54,22 @@ public class EffectZombiePlague extends Potion {
                     ev.entityLiving.worldObj.playSoundAtEntity(ev.entityLiving, "mob.zombie.say", 1.0F, 0.9f + Main.rand.nextFloat() * 0.1f);
                 }
                 if (ev.entityLiving.getActivePotionEffect(this).getDuration() <= 16000) {
-                    ev.entityLiving.addPotionEffect(new PotionEffect(4, 600));
-                }
-                if (ev.entityLiving.getActivePotionEffect(this).getDuration() <= 12000) {
-                    ev.entityLiving.addPotionEffect(new PotionEffect(2, 600));
-                }
-                if (ev.entityLiving.getActivePotionEffect(this).getDuration() <= 6000) {
-                    ev.entityLiving.addPotionEffect(new PotionEffect(9, 600));
+                    if (is7Night(ev.entityLiving.worldObj)) {
+                        ev.entityLiving.addPotionEffect(new PotionEffect(5, 600, 1));
+                        ev.entityLiving.addPotionEffect(new PotionEffect(1, 600, 1));
+                        ev.entityLiving.addPotionEffect(new PotionEffect(11, 600, 1));
+                    }
+                    else {
+                        ev.entityLiving.addPotionEffect(new PotionEffect(4, 600));
+
+                        if (ev.entityLiving.getActivePotionEffect(this).getDuration() <= 12000) {
+                            ev.entityLiving.addPotionEffect(new PotionEffect(2, 600));
+                        }
+
+                        if (ev.entityLiving.getActivePotionEffect(this).getDuration() <= 6000) {
+                            ev.entityLiving.addPotionEffect(new PotionEffect(9, 600));
+                        }
+                    }
                 }
                 if (ev.entityLiving.getActivePotionEffect(this).getDuration() == 1) {
                     ev.entityLiving.attackEntityFrom(DamageSourceZp.virus, 100);

@@ -34,6 +34,7 @@ import ru.BouH_.fun.blocks.BlockPancir;
 import ru.BouH_.items.block.ItemBlockLayer;
 import ru.BouH_.items.block.ItemShelf;
 
+// YET ANOTHER TIER S CLASS-REGISTRY DESIGN. SORRY FUTURE MODDERS!!!
 public class BlocksZp {
     public static Block scrap;
     public static BlockOreZp titan_ore;
@@ -66,6 +67,15 @@ public class BlocksZp {
     public static BlockStairs concreteStairs;
     public static Block concrete_green;
     public static Block fortified_cobble;
+    public static Block fortified_iron_wood;
+    public static Block fortified_scrap_wood;
+    public static Block fortified_steel_cobble;
+    public static Block wooden_stakes;
+    public static Block wooden_stakes_stage2;
+    public static Block scrap_stakes;
+    public static Block scrap_stakes_stage2;
+    public static Block steel_stakes;
+    public static Block steel_stakes_stage2;
 
     public static Block temp_stone;
 
@@ -81,8 +91,6 @@ public class BlocksZp {
     public static Block lamp_off;
     public static Block block_lamp;
     public static Block block_lamp_off;
-    public static Block wooden_stakes;
-    public static Block wooden_stakes_stage2;
     public static Block wire;
     public static Block wire_reinforced;
     public static Block wire_stage2;
@@ -219,27 +227,13 @@ public class BlocksZp {
         scrap.setCreativeTab(TabsZP.blocks);
         scrap.setUnlocalizedName("scrap");
         scrap.setStepSound(Block.soundTypeMetal);
-        scrap.setHardness(15.0f);
-        scrap.setResistance(10.0F);
+        scrap.setHardness(25.0f);
+        scrap.setResistance(25.0F);
 
         fireStone = new BlockFirestone();
         fireStone.setCreativeTab(TabsZP.blocks);
         fireStone.setUnlocalizedName("fireStone");
         fireStone.setHardness(2.0f);
-
-        wooden_stakes = new BlockStakes(false);
-        wooden_stakes.setCreativeTab(TabsZP.blocks);
-        wooden_stakes.setUnlocalizedName("wooden_stakes");
-        wooden_stakes.setStepSound(Block.soundTypeWood);
-        wooden_stakes.setHardness(1.25f);
-        wooden_stakes.setResistance(0.5f);
-
-        wooden_stakes_stage2 = new BlockStakes(true);
-        wooden_stakes_stage2.setCreativeTab(TabsZP.blocks);
-        wooden_stakes_stage2.setUnlocalizedName("wooden_stakes_stage2");
-        wooden_stakes_stage2.setStepSound(Block.soundTypeWood);
-        wooden_stakes_stage2.setHardness(1.25f);
-        wooden_stakes_stage2.setResistance(0.5f);
 
         wire = new BlockWire(false);
         wire.setCreativeTab(TabsZP.blocks);
@@ -259,8 +253,8 @@ public class BlocksZp {
         wire_reinforced.setCreativeTab(TabsZP.blocks);
         wire_reinforced.setUnlocalizedName("wire_reinforced");
         wire_reinforced.setStepSound(Block.soundTypeMetal);
-        wire_reinforced.setHardness(24.0f);
-        wire_reinforced.setResistance(2.0f);
+        wire_reinforced.setHardness(32.0f);
+        wire_reinforced.setResistance(3.0f);
 
         wire3 = new BlockWire(false);
         wire3.setCreativeTab(TabsZP.blocks);
@@ -273,21 +267,21 @@ public class BlocksZp {
         uranium.setCreativeTab(TabsZP.blocks);
         uranium.setUnlocalizedName("uranium");
         uranium.setStepSound(Block.soundTypeMetal);
-        uranium.setHardness(12.5f);
+        uranium.setHardness(25.0f);
         uranium.setLightLevel(0.7f);
 
         armor = new BlockArmor();
         armor.setCreativeTab(TabsZP.blocks);
         armor.setUnlocalizedName("armor");
         armor.setStepSound(Block.soundTypeMetal);
-        armor.setHardness(100.0f);
+        armor.setHardness(200.0f);
         armor.setResistance(50.0f);
 
         armor2 = new BlockArmor();
         armor2.setCreativeTab(TabsZP.blocks);
         armor2.setUnlocalizedName("armor2");
         armor2.setStepSound(Block.soundTypeMetal);
-        armor2.setHardness(100.0f);
+        armor2.setHardness(200.0f);
         armor2.setResistance(50.0f);
 
         concrete = new BlockConcrete();
@@ -300,7 +294,7 @@ public class BlocksZp {
         concrete2.setCreativeTab(TabsZP.blocks);
         concrete2.setUnlocalizedName("concrete2");
         concrete2.setHardness(300.0f);
-        concrete2.setResistance(20.0f);
+        concrete2.setResistance(22.0f);
 
         concreteStairs = new BlockConcreteStairs(concrete, 0);
         concreteStairs.setCreativeTab(TabsZP.blocks);
@@ -331,7 +325,7 @@ public class BlocksZp {
         concrete_f.setCreativeTab(TabsZP.blocks);
         concrete_f.setUnlocalizedName("concrete_f");
         concrete_f.setHardness(100.0f);
-        concrete_f.setResistance(10.0f);
+        concrete_f.setResistance(6.5f);
 
         concrete_f2 = new BlockConcreteF();
         concrete_f2.setCreativeTab(TabsZP.blocks);
@@ -342,7 +336,8 @@ public class BlocksZp {
         copper_block = new BlockCopper();
         copper_block.setCreativeTab(TabsZP.blocks);
         copper_block.setUnlocalizedName("copper_block");
-        copper_block.setHardness(10.0f);
+        copper_block.setResistance(4.0f);
+        copper_block.setHardness(12.0f);
 
         titan = new BlockDecorate(Material.iron, 0);
         titan.setCreativeTab(TabsZP.blocks);
@@ -357,11 +352,71 @@ public class BlocksZp {
         lab.setHardness(1500.0f);
         lab.setResistance(1.5f);
 
+        wooden_stakes = new BlockStakes(false);
+        wooden_stakes.setCreativeTab(TabsZP.blocks);
+        wooden_stakes.setUnlocalizedName("wooden_stakes");
+        wooden_stakes.setStepSound(Block.soundTypeWood);
+        wooden_stakes.setHardness(1.5f);
+        wooden_stakes.setResistance(0.5f);
+
+        wooden_stakes_stage2 = new BlockStakes(true);
+        wooden_stakes_stage2.setCreativeTab(TabsZP.blocks);
+        wooden_stakes_stage2.setUnlocalizedName("wooden_stakes_stage2");
+        wooden_stakes_stage2.setStepSound(Block.soundTypeWood);
+        wooden_stakes_stage2.setHardness(1.25f);
+        wooden_stakes_stage2.setResistance(0.5f);
+
+        scrap_stakes = new BlockStakes(false);
+        scrap_stakes.setCreativeTab(TabsZP.blocks);
+        scrap_stakes.setUnlocalizedName("scrap_stakes");
+        scrap_stakes.setStepSound(Block.soundTypeWood);
+        scrap_stakes.setHardness(3.0f);
+        scrap_stakes.setResistance(2.5f);
+
+        scrap_stakes_stage2 = new BlockStakes(true);
+        scrap_stakes_stage2.setCreativeTab(TabsZP.blocks);
+        scrap_stakes_stage2.setUnlocalizedName("scrap_stakes_stage2");
+        scrap_stakes_stage2.setStepSound(Block.soundTypeWood);
+        scrap_stakes_stage2.setHardness(2.5f);
+        scrap_stakes_stage2.setResistance(2.5f);
+
+        steel_stakes = new BlockStakes(false);
+        steel_stakes.setCreativeTab(TabsZP.blocks);
+        steel_stakes.setUnlocalizedName("steel_stakes");
+        steel_stakes.setStepSound(Block.soundTypeWood);
+        steel_stakes.setHardness(7.0f);
+        steel_stakes.setResistance(7.5f);
+
+        steel_stakes_stage2 = new BlockStakes(true);
+        steel_stakes_stage2.setCreativeTab(TabsZP.blocks);
+        steel_stakes_stage2.setUnlocalizedName("steel_stakes_stage2");
+        steel_stakes_stage2.setStepSound(Block.soundTypeWood);
+        steel_stakes_stage2.setHardness(7.0f);
+        steel_stakes_stage2.setResistance(7.5f);
+
         fortified_cobble = new BlockStone();
         fortified_cobble.setCreativeTab(TabsZP.blocks);
         fortified_cobble.setUnlocalizedName("fortified_cobble");
-        fortified_cobble.setResistance(5.0f);
+        fortified_cobble.setResistance(4.0f);
         fortified_cobble.setHardness(8.0f);
+
+        fortified_scrap_wood = new BlockStone();
+        fortified_scrap_wood.setCreativeTab(TabsZP.blocks);
+        fortified_scrap_wood.setUnlocalizedName("fortified_scrap_wood");
+        fortified_scrap_wood.setResistance(9.0f);
+        fortified_scrap_wood.setHardness(20.0f);
+
+        fortified_iron_wood = new BlockStone();
+        fortified_iron_wood.setCreativeTab(TabsZP.blocks);
+        fortified_iron_wood.setUnlocalizedName("fortified_iron_wood");
+        fortified_iron_wood.setResistance(15.0f);
+        fortified_iron_wood.setHardness(45.0f);
+
+        fortified_steel_cobble = new BlockStone();
+        fortified_steel_cobble.setCreativeTab(TabsZP.blocks);
+        fortified_steel_cobble.setUnlocalizedName("fortified_steel_cobble");
+        fortified_steel_cobble.setResistance(25.0f);
+        fortified_steel_cobble.setHardness(80.0f);
 
         road = new BlockStone();
         road.setCreativeTab(TabsZP.blocks);
@@ -481,6 +536,10 @@ public class BlocksZp {
 
         registerBlock(wooden_stakes);
         registerBlock(wooden_stakes_stage2);
+        registerBlock(scrap_stakes);
+        registerBlock(scrap_stakes_stage2);
+        registerBlock(steel_stakes);
+        registerBlock(steel_stakes_stage2);
         registerBlock(wire);
         registerBlock(wire_stage2);
         registerBlock(wire_reinforced);
@@ -499,6 +558,9 @@ public class BlocksZp {
 
         registerBlock(sandbag);
         registerBlock(fortified_cobble);
+        registerBlock(fortified_scrap_wood);
+        registerBlock(fortified_iron_wood);
+        registerBlock(fortified_steel_cobble);
         registerBlock(fireStone, ":cobblestone");
         registerBlock(temp_stone, ":cobblestone");
 

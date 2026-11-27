@@ -41,7 +41,7 @@ public class UranGen implements IWorldGenerator {
                 if (world.getBiomeGenForCoords(x, z) == CommonProxy.biome_rad1 || world.getBiomeGenForCoords(x, z) == CommonProxy.biome_rad2) {
                     if (world.getBlock(x, y, z) == Blocks.stone) {
                         if (world.isAirBlock(x - 1, y, z) || world.isAirBlock(x + 1, y, z) || world.isAirBlock(x, y, z - 1) || world.isAirBlock(x, y, z + 1) || world.isAirBlock(x, y - 1, z) || world.isAirBlock(x, y + 1, z)) {
-                            world.setBlock(x, y, z, BlocksZp.uranium);
+                            world.setBlock(x, y, z, BlocksZp.uranium, 0, 2);
                         }
                     }
                 }

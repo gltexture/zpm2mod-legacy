@@ -116,7 +116,7 @@ public class WeatherRain implements IWeather {
                 BiomeGenBase biomegenbase = world.getBiomeGenForCoords(x, z);
                 if (biomegenbase == BiomeGenBase.desert || biomegenbase == BiomeGenBase.desertHills) {
                     if (world.getBlock(x, y - 1, z) != Blocks.sand && world.getBlock(x, y, z).getMaterial() == Material.air && BlocksZp.sand_layer.canPlaceBlockAt(world, x, y, z)) {
-                        world.setBlock(x, y, z, BlocksZp.sand_layer);
+                        world.setBlock(x, y, z, BlocksZp.sand_layer, 0, 2);
                     }
                 } else {
                     if (this.canSnowAt(world, biomegenbase, x, y, z)) {
@@ -129,7 +129,7 @@ public class WeatherRain implements IWeather {
                                 }
                             }
                         } else {
-                            world.setBlock(x, y, z, Blocks.snow_layer);
+                            world.setBlock(x, y, z, Blocks.snow_layer, 0, 2);
                         }
                     }
                 }

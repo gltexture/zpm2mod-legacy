@@ -43,6 +43,7 @@ import java.awt.*;
 public class RenderFog {
     public static RenderFog instance = new RenderFog();
 
+    // THIS IS SUPER RANDOM SHIT
     @SubscribeEvent
     public void onFog(EntityViewRenderEvent.RenderFogEvent ev) {
         WeatherFog weatherFog = WeatherHandler.instance.getWeatherFog();
@@ -61,6 +62,8 @@ public class RenderFog {
         }
     }
 
+
+    // HARDCODED VIS EFFECTS
     @SubscribeEvent
     public void onFog(EntityViewRenderEvent.FogColors ev) {
         Minecraft.getMinecraft().entityRenderer.fogColor2 = 1.0f;

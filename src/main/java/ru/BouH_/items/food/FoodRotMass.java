@@ -42,9 +42,9 @@ public class FoodRotMass extends FoodZp {
         if (!world.isRemote) {
             Hunger.getHunger(player).addHunger(this.getHealAmount(stack), this.getSaturationModifier(stack), true);
             player.getEntityData().setInteger("nausea", player.getEntityData().getInteger("nausea") + 60);
-            switch (Main.rand.nextInt(5)) {
+            switch (Main.rand.nextInt(4)) {
                 case 0: {
-                    player.addPotionEffect(new PotionEffect(19, 360));
+                    player.addPotionEffect(new PotionEffect(19, 1200));
                     break;
                 }
                 case 1: {

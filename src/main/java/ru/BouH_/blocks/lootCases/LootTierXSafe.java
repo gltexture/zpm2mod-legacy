@@ -56,17 +56,17 @@ public class LootTierXSafe extends BlockLootCase {
     private static final Set<ItemToSpawn> blockList = new HashSet<>();
 
     static {
-        lootManagerSet.add(new LootSpawnManager(LootTierXSafe.gunList, 1, 10));
-        lootManagerSet.add(new LootSpawnManager(LootTierXSafe.gun2List, 1, 8));
+        lootManagerSet.add(new LootSpawnManager(LootTierXSafe.gunList, 1, 20));
+        lootManagerSet.add(new LootSpawnManager(LootTierXSafe.gun2List, 1, 16));
         lootManagerSet.add(new LootSpawnManager(LootTierXSafe.ammoList, 4, 10, 0.8f, 15));
-        lootManagerSet.add(new LootSpawnManager(LootTierXSafe.medList, 1, 2, 0.3f, 10));
+        lootManagerSet.add(new LootSpawnManager(LootTierXSafe.medList, 2, 3, 0.3f, 10));
         lootManagerSet.add(new LootSpawnManager(LootTierXSafe.specialList, 1, 8));
-        lootManagerSet.add(new LootSpawnManager(LootTierXSafe.toolList, 1, 2, 0.9f, 10));
-        lootManagerSet.add(new LootSpawnManager(LootTierXSafe.armorList, 1, 2, 0.3f, 8));
-        lootManagerSet.add(new LootSpawnManager(LootTierXSafe.foodList, 2, 4, 0.5f, 12));
-        lootManagerSet.add(new LootSpawnManager(LootTierXSafe.miscList, 1, 2, 0.3f, 12));
-        lootManagerSet.add(new LootSpawnManager(LootTierXSafe.modList, 1, 2));
-        lootManagerSet.add(new LootSpawnManager(LootTierXSafe.blockList, 2, 4, 0.9f, 5));
+        lootManagerSet.add(new LootSpawnManager(LootTierXSafe.toolList, 2, 4, 0.9f, 10));
+        lootManagerSet.add(new LootSpawnManager(LootTierXSafe.armorList, 1, 2, 0.3f, 1));
+        lootManagerSet.add(new LootSpawnManager(LootTierXSafe.foodList, 3, 6, 0.5f, 12));
+        lootManagerSet.add(new LootSpawnManager(LootTierXSafe.miscList, 3, 5, 0.3f, 12));
+        lootManagerSet.add(new LootSpawnManager(LootTierXSafe.modList, 1, 4));
+        lootManagerSet.add(new LootSpawnManager(LootTierXSafe.blockList, 5, 8, 0.9f, 5));
     }
 
     static {

@@ -42,6 +42,7 @@ import ru.BouH_.utils.SoundUtils;
 import java.util.ArrayList;
 import java.util.List;
 
+// THE 999999s COPY OF THE SAME LOGIC! REMAKE TODO
 public class EntityFlare2 extends Entity {
     private int ticksOnGround;
 
@@ -85,7 +86,7 @@ public class EntityFlare2 extends Entity {
             this.onGround = true;
             if (this.ticksOnGround == 0) {
                 this.spawnCase(x, y + 1, z);
-                this.worldObj.setBlock(x, y, z, Blocks.hardened_clay);
+                this.worldObj.setBlock(x, y, z, Blocks.hardened_clay, 0, 2);
                 this.setPosition(this.posX, y + 2, this.posZ);
                 this.ticksOnGround += 1;
             }
@@ -120,9 +121,9 @@ public class EntityFlare2 extends Entity {
     }
 
     private void spawnCase(int x, int y, int z) {
-        this.worldObj.setBlock(x, y, z, Blocks.chest);
+        this.worldObj.setBlock(x, y, z, Blocks.chest, 0, 2);
         TileEntityChest tileEntityChest = (TileEntityChest) this.worldObj.getTileEntity(x, y, z);
-        for (int i = 0; i < 10; i++) {
+        for (int i = 0; i < 9 + Main.rand.nextInt(4); i++) {
             List<LootSpawnManager> list = new ArrayList<>(EnumLootGroups.getLootGroupById(Main.rand.nextInt(EnumLootGroups.values().length)).getLSP());
             ItemStack itemStack = list.get(Main.rand.nextInt(list.size())).getRandomItemStack();
             if (itemStack != null) {

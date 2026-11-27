@@ -39,6 +39,7 @@ import ru.BouH_.init.ItemsZp;
 import ru.BouH_.network.NetworkHandler;
 import ru.BouH_.network.packets.misc.PacketHoly;
 
+// THE 999999s COPY OF THE SAME LOGIC! REMAKE TODO
 public class EntityHolywater extends EntityThrowableZPBase {
     public EntityHolywater(World p_i1776_1_) {
         super(p_i1776_1_);
@@ -92,7 +93,7 @@ public class EntityHolywater extends EntityThrowableZPBase {
                     if (!this.worldObj.isRemote) {
                         entity.attackEntityFrom(DamageSource.causeThrownDamage(this, this.getThrower() == null ? this : this.getThrower()), 1);
                         this.worldObj.playSoundAtEntity(this, "dig.glass", 1F, 0.8F);
-                        entity.getEntityData().setInteger("holy", entity.getEntityData().getInteger("holy") + 100);
+                        entity.getEntityData().setInteger("holy", entity.getEntityData().getInteger("holy") + 300);
                         NetworkHandler.NETWORK.sendToAllAround(new PacketHoly(entity.getEntityId()), new NetworkRegistry.TargetPoint(entity.dimension, this.posX, this.posY, this.posZ, 256));
                         if (!(entity instanceof EntityEnderman)) {
                             this.setDead();

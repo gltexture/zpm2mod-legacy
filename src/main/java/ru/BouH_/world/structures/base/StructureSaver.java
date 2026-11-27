@@ -32,6 +32,7 @@ import java.io.ObjectOutputStream;
 import java.util.HashMap;
 import java.util.Map;
 
+// SUPER UNOPTIMIZED SHIT!!!!!!!! REMAKE TODO
 public class StructureSaver {
     public static StructureSaver instance = new StructureSaver();
     public Map<EntityPlayer, BlockPos> pos1 = new HashMap<>();

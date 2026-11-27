@@ -31,7 +31,7 @@ public class ItemBloodsucker extends ItemSword {
     }
 
     public boolean hitEntity(ItemStack stack, EntityLivingBase p_77644_2_, EntityLivingBase p_77644_3_) {
-        p_77644_2_.worldObj.playSoundAtEntity(p_77644_2_, Main.MODID + ":saw", 1.0F, 0.9f + Main.rand.nextFloat() * 0.1f);
+        p_77644_2_.worldObj.playSoundAtEntity(p_77644_2_, Main.MODID + ":saw", 0.15F, 1.2f + Main.rand.nextFloat() * 0.1f);
         return super.hitEntity(stack, p_77644_2_, p_77644_3_);
     }
 }

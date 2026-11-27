@@ -36,6 +36,7 @@ import ru.BouH_.misc.DamageSourceZp;
 import ru.BouH_.misc.MaterialZp;
 import ru.BouH_.tiles.TileBlockWithDamage;
 
+// HAH, I FOUND YET ANOTHER COPYCLASS... TODO: REMASTER (BlockStakes)
 public class BlockWire extends Block implements ITileEntityProvider {
     private final boolean isDamaged;
 
@@ -49,7 +50,7 @@ public class BlockWire extends Block implements ITileEntityProvider {
             if (entityIn instanceof EntityLivingBase) {
                 if (this.blockHardness >= 0) {
                     TileBlockWithDamage tileBlockWithDamage = ((TileBlockWithDamage) worldIn.getTileEntity(p_149670_2_, p_149670_3_, p_149670_4_));
-                    if (tileBlockWithDamage.getDamage() >= this.blockHardness * 70.0f) {
+                    if (tileBlockWithDamage.getDamage() >= this.blockHardness * 72.0f) {
                         if (this.isDamaged) {
                             worldIn.breakBlock(p_149670_2_, p_149670_3_, p_149670_4_, false);
                         } else {

@@ -36,6 +36,8 @@ import java.nio.IntBuffer;
 import java.util.HashSet;
 import java.util.Set;
 
+
+// THIS IS VERY VERYVERYVERY VERY VERY VERY HORRIBLE REALISATION OF OPENAL!
 public class ALSoundZp {
     public static final Set<ALSoundZp> soundSetZp = new HashSet<>();
     private final IntBuffer buffer = BufferUtils.createIntBuffer(1);

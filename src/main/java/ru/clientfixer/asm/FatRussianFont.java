@@ -42,7 +42,8 @@ public class FatRussianFont implements Opcodes {
 		cReader.accept(cNode, 0);
 		String isUnicode = ASMHelper.getMethod("net.minecraft.client.resources.Locale.isUnicode");
 
-		for (MethodNode mNode : cNode.methods) {
+		for (Object o : cNode.methods) {
+			MethodNode mNode = (MethodNode) o;
 			if (mNode.name.equals(isUnicode) && mNode.desc.equals("()Z")) {
 				mNode.instructions = getLocaleInsnList();
 				break;
@@ -63,7 +64,8 @@ public class FatRussianFont implements Opcodes {
 		String renderStringAtPos = ASMHelper.getMethod("net.minecraft.client.gui.FontRenderer.renderStringAtPos");
 		String getCharWidth = ASMHelper.getMethod("net.minecraft.client.gui.FontRenderer.getCharWidth");
 
-		for (MethodNode mNode : cNode.methods) {
+		for (Object o : cNode.methods) {
+			MethodNode mNode = (MethodNode) o;
 			if (mNode.name.equals(renderCharAtPos) && mNode.desc.equals("(ICZ)F")) replaceFontRendererSymbols(mNode);
 			else if (mNode.name.equals(renderStringAtPos) && mNode.desc.equals("(Ljava/lang/String;Z)V"))
 				replaceFontRendererSymbols(mNode);
@@ -84,7 +86,8 @@ public class FatRussianFont implements Opcodes {
 		cReader.accept(cNode, 0);
 		String startGame = ASMHelper.getMethod("net.minecraft.client.Minecraft.startGame");
 
-		for (MethodNode mNode : cNode.methods) {
+		for (Object o : cNode.methods) {
+			MethodNode mNode = (MethodNode) o;
 			if (!(mNode.name.equals(startGame) && mNode.desc.equals("()V"))) continue;
 			replaceMinecraftFontPath(mNode);
 			break;

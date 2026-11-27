@@ -34,10 +34,13 @@ import net.minecraft.util.DamageSource;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.World;
 import ru.BouH_.Main;
+import ru.BouH_.entity.ai.ZPGlobalBlocksDestroyMemory;
 import ru.BouH_.entity.zombie.AZombieBase;
+import ru.BouH_.gameplay.WorldManager;
 import ru.BouH_.misc.DamageSourceZp;
 import ru.BouH_.utils.PluginUtils;
 
+// THE 999999s COPY OF THE SAME LOGIC! REMAKE TODO
 public class EntityGlassBottle extends EntityThrowableZPBase {
     public EntityGlassBottle(World p_i1776_1_) {
         super(p_i1776_1_);
@@ -87,11 +90,17 @@ public class EntityGlassBottle extends EntityThrowableZPBase {
             int hardness = (int) inTile.getBlockHardness(this.worldObj, movingobjectposition.blockX, movingobjectposition.blockY, movingobjectposition.blockZ);
             if (!this.worldObj.isRemote) {
                 this.worldObj.playSoundAtEntity(this, "dig.glass", 1F, 0.8F);
-                if (this.worldObj.getGameRules().getGameRuleBooleanValue("zombiesCanMine") && this.getThrower() instanceof AZombieBase && hardness >= 0 && hardness <= 10 && rand.nextInt(hardness + 6) == 0) {
-                    if (!PluginUtils.isInPrivate2(worldObj, movingobjectposition.blockX, movingobjectposition.blockY, movingobjectposition.blockZ)) {
-                        worldObj.breakBlock(movingobjectposition.blockX, movingobjectposition.blockY, movingobjectposition.blockZ, false);
+                if (this.worldObj.getGameRules().getGameRuleBooleanValue("zombiesCanMine") || !(this.getThrower() instanceof AZombieBase)) {
+                    int x = movingobjectposition.blockX;
+                    int y = movingobjectposition.blockY;
+                    int z = movingobjectposition.blockZ;
+                    if (!PluginUtils.isInPrivate2(worldObj, x, y, z)) {
+                        ZPGlobalBlocksDestroyMemory memory = WorldManager.instance.getDestroyMemory(worldObj);
+                        if (memory != null) {
+                            memory.addProgress(this.worldObj, null, x, y, z, 12.0F, 10.0F, 3600);
+                        }
                     }
-                    inTile.onEntityCollidedWithBlock(this.worldObj, movingobjectposition.blockX, movingobjectposition.blockY, movingobjectposition.blockZ, this);
+                    inTile.onEntityCollidedWithBlock(worldObj, x, y, z, this);
                 }
             } else {
                 this.spawnParticlesImpact(movingobjectposition.hitVec.xCoord, movingobjectposition.hitVec.yCoord, movingobjectposition.hitVec.zCoord);

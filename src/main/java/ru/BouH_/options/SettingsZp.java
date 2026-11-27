@@ -91,8 +91,8 @@ public class SettingsZp {
 
         this.lowParticles = new SettingTrueFalse("lowParticles", false);
         this.entDistance = new SettingFloatBar("entDistance", 256.0d, 0.0d, 256.0d, 1.0d);
-        this.itemDistance = new SettingFloatBar("itemDistance", 256.0d, 0.0d, 256.0d, 1.0d);
-        this.chestDistance = new SettingFloatBar("chestDistance", 256.0d, 0.0d, 256.0d, 1.0d);
+        this.itemDistance = new SettingFloatBar("itemDistance", 108.0d, 0.0d, 256.0d, 1.0d);
+        this.chestDistance = new SettingFloatBar("chestDistance", 108.0d, 0.0d, 256.0d, 1.0d);
 
         this.notificationChat = new SettingTrueFalse("notificationChat", true);
         this.notificationHud = new SettingTrueFalse("notificationHud", true);

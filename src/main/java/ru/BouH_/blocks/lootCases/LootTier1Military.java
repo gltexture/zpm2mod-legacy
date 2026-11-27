@@ -197,9 +197,9 @@ public class LootTier1Military extends BlockLootCase {
         specialList.add(new ItemToSpawn(ItemsZp.smoke_grenade, 1, 10));
         specialList.add(new ItemToSpawn(ItemsZp.frag_grenade, 1, 4));
         specialList.add(new ItemToSpawn(ItemsZp.tnt, 1, 5));
-        specialList.add(new ItemToSpawn(Item.getItemFromBlock(BlocksZp.sandbag), 2, 0.25f, 28));
+        specialList.add(new ItemToSpawn(Item.getItemFromBlock(BlocksZp.sandbag), 2, 0.25f, 23));
         specialList.add(new ItemToSpawn(Item.getItemFromBlock(BlocksZp.wire), 1, 5));
-        specialList.add(new ItemToSpawn(ItemsZp.pnv, 1.0f, 0.8f, 15));
+        specialList.add(new ItemToSpawn(ItemsZp.pnv, 1.0f, 0.8f, 20));
         specialList.add(new ItemToSpawn(ItemsZp.gasmask, 1.0f, 0.8f, 14));
         specialList.add(new ItemToSpawn(ItemsZp.binoculars, 1.0f, 0.8f, 6));
     }
@@ -218,6 +218,6 @@ public class LootTier1Military extends BlockLootCase {
     }
 
     public TileEntity createNewTileEntity(World p_149915_1_, int p_149915_2_) {
-        return new TileLootCase(EnumLootGroups.Tier1Military, 0.5f, true, this.chestType);
+        return new TileLootCase(EnumLootGroups.Tier1Military, 0.6f, true, this.chestType);
     }
 }

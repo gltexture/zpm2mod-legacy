@@ -26,8 +26,10 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.event.HoverEvent;
 import net.minecraft.init.Items;
+import net.minecraft.item.Item;
 import net.minecraft.util.*;
 import ru.BouH_.ConfigZp;
+import ru.BouH_.init.BlocksZp;
 import ru.BouH_.init.ItemsZp;
 import ru.BouH_.network.NetworkHandler;
 import ru.BouH_.network.packets.nbt.PacketTriggerAchievement;
@@ -36,6 +38,7 @@ import ru.BouH_.notifications.NotificationManager;
 import java.util.ArrayList;
 import java.util.List;
 
+// CURSED NAMINGS, AGAIN :)
 public class AchievementManager {
     public static AchievementManager instance = new AchievementManager();
     public final AchievementZp study;
@@ -69,6 +72,24 @@ public class AchievementManager {
     public final AchievementZp strongZm;
     public final AchievementZp dope;
     public final AchievementZp furnace;
+
+    public final AchievementZp bichki;
+    public final AchievementZp gauss1;
+    public final AchievementZp gauss2;
+    public final AchievementZp nuclear;
+    public final AchievementZp bioWeapon;
+    public final AchievementZp industryZone;
+    public final AchievementZp militaryZone;
+    public final AchievementZp plateGuy;
+    public final AchievementZp eliteCrossbow;
+
+    public final AchievementZp steroid;
+    public final AchievementZp badApple;
+    public final AchievementZp gambling;
+    public final AchievementZp concrete;
+    public final AchievementZp radArmor;
+    public final AchievementZp rottenArmor;
+
     private final List<AchievementZp> achievementZpList = new ArrayList<>();
 
     public AchievementManager() {
@@ -103,6 +124,22 @@ public class AchievementManager {
         this.secretLoc = this.createAchievement(TierEnum.LVL_SECRET, "achievement.zp.secretLoc", "achievement.zp.secretLoc_desc");
         this.secretMaster = this.createAchievement(TierEnum.LVL_SECRET, "achievement.zp.secretMaster", "achievement.zp.secretMaster_desc");
         this.secretZombie = this.createAchievement(TierEnum.LVL_SECRET, "achievement.zp.secretZombie", "achievement.zp.secretZombie_desc");
+
+        this.bichki = this.createAchievement(TierEnum.LVL_SECRET, "achievement.zp.bichki", "achievement.zp.bichki_desc");
+        this.gauss1 = this.createAchievement(TierEnum.LVL_TWO, "achievement.zp.gauss1", "achievement.zp.gauss1_desc");
+        this.gauss2 = this.createAchievement(TierEnum.LVL_THREE, "achievement.zp.gauss2", "achievement.zp.gauss2_desc");
+        this.nuclear = this.createAchievement(TierEnum.LVL_THREE, "achievement.zp.nuclear", "achievement.zp.nuclear_desc");
+        this.bioWeapon = this.createAchievement(TierEnum.LVL_THREE, "achievement.zp.bioWeapon", "achievement.zp.bioWeapon_desc");
+        this.industryZone = this.createAchievement(TierEnum.LVL_TWO, "achievement.zp.industryZone", "achievement.zp.industryZone_desc");
+        this.militaryZone = this.createAchievement(TierEnum.LVL_TWO, "achievement.zp.militaryZone", "achievement.zp.militaryZone_desc");
+        this.plateGuy = this.createAchievement(TierEnum.LVL_ONE, "achievement.zp.plateGuy", "achievement.zp.plateGuy_desc");
+        this.eliteCrossbow = this.createAchievement(TierEnum.LVL_THREE, "achievement.zp.eliteCrossbow", "achievement.zp.eliteCrossbow_desc");
+        this.steroid = this.createAchievement(TierEnum.LVL_THREE, "achievement.zp.steroid", "achievement.zp.steroid_desc");
+        this.badApple = this.createAchievement(TierEnum.LVL_TWO, "achievement.zp.badApple", "achievement.zp.badApple_desc");
+        this.gambling = this.createAchievement(TierEnum.LVL_ONE, "achievement.zp.gambling", "achievement.zp.gambling_desc");
+        this.concrete = this.createAchievement(TierEnum.LVL_ONE, "achievement.zp.concrete", "achievement.zp.concrete_desc");
+        this.radArmor = this.createAchievement(TierEnum.LVL_THREE, "achievement.zp.radArmor", "achievement.zp.radArmor_desc");
+        this.rottenArmor = this.createAchievement(TierEnum.LVL_ONE, "achievement.zp.rottenArmor", "achievement.zp.rottenArmor_desc");
     }
 
     public void initIcons() {
@@ -142,6 +179,24 @@ public class AchievementManager {
         this.dope.setLogo(ItemsZp.meth);
         this.furnace.setLogo(ItemsZp.bellows);
         this.study.setLogo(Items.book);
+
+
+        this.bichki.setLogo(ItemsZp.bichok);
+        this.gauss1.setLogo(ItemsZp.gauss);
+        this.gauss2.setLogo(ItemsZp.gauss2);
+        this.nuclear.setLogo(ItemsZp._nuclearRocket);
+        this.bioWeapon.setLogo(ItemsZp.bio_weapon);
+        this.industryZone.setLogo(Item.getItemFromBlock(BlocksZp.debrisand));
+        this.militaryZone.setLogo(Item.getItemFromBlock(BlocksZp.frozen_dirt));
+        this.plateGuy.setLogo(ItemsZp.plate);
+        this.eliteCrossbow.setLogo(ItemsZp.elite_crossbow);
+
+        this.steroid.setLogo(ItemsZp.steroid);
+        this.badApple.setLogo(ItemsZp.rotten_apple);
+        this.gambling.setLogo(ItemsZp.fish_iron_crate);
+        this.concrete.setLogo(Item.getItemFromBlock(BlocksZp.concrete));
+        this.radArmor.setLogo(ItemsZp.rad_helmet);
+        this.rottenArmor.setLogo(ItemsZp.rotten_chestplate);
     }
 
     private AchievementZp createAchievement(TierEnum tierEnum, String unlocalizedName, String unlocalizedDescription) {

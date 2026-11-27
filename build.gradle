@@ -21,7 +21,32 @@ apply plugin: 'forge'
 targetCompatibility = JavaVersion.VERSION_1_8
 sourceCompatibility = JavaVersion.VERSION_1_8
 compileJava.options.encoding = 'UTF-8'
+
+compileJava {
+    sourceCompatibility = '1.8'
+    targetCompatibility = '1.8'
+}
+
+configurations {
+    shade
+    compile.extendsFrom shade
+}
+
+dependencies {
+    shade files('libs/BNBGamingLib-2.3.2-MCP.jar')
+}
+
 jar {
+    from {
+        configurations.shade.collect {
+            zipTree(it)
+        }
+    }
+
+    exclude 'META-INF/*.SF'
+    exclude 'META-INF/*.DSA'
+    exclude 'META-INF/*.RSA'
+
     manifest {
         attributes 'FMLCorePlugin': 'ru.hook.helper.ModHookLoader'
         attributes 'FMLCorePluginContainsFMLMod': 'true'
@@ -48,6 +73,10 @@ minecraft {
 dependencies {
     compile 'org.jetbrains:annotations:13.0'
     compile files('build/dirtyArtifacts/rt.jar')
+
+    compile 'org.ow2.asm:asm:5.0.4'
+    compile 'org.ow2.asm:asm-tree:5.0.4'
+    compile 'org.ow2.asm:asm-commons:5.0.4'
 }
 
 sourceSets.all {

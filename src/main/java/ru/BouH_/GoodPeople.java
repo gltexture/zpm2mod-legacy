@@ -25,23 +25,32 @@ import java.util.Set;
 
 public class GoodPeople {
     public static String dungeonMaster;
-    public static Set<String> coolMans = new HashSet<>();
+    public static Set<String> coolMans = new HashSet<>(); // mans, its not a mistake. Mans mazafaka
+
+    // LAST UPDATE; 26.11.26
 
     static {
         //************************
-        GoodPeople.dungeonMaster = "BouH_";
+        GoodPeople.dungeonMaster = "Dictator aka BouH_ aka gltexture"; // <- LARPER
         //************************
-        GoodPeople.coolMans.add("Arkka");
-        GoodPeople.coolMans.add("RasonX");
-        GoodPeople.coolMans.add("DJKirs");
-        GoodPeople.coolMans.add("LegendKOT");
-        GoodPeople.coolMans.add("NeonStar");
-        GoodPeople.coolMans.add("Limos");
-        GoodPeople.coolMans.add("SallyFace");
-        GoodPeople.coolMans.add("MilaIIIka");
-        GoodPeople.coolMans.add("JustKi11er");
-        GoodPeople.coolMans.add("Sareth");
-        GoodPeople.coolMans.add("AstroMaster");
-        GoodPeople.coolMans.add("Aggressive Metal");
+        GoodPeople.coolMans.add("Arkka"); // <- FUNNY GUY, MY TEAMMATE
+        GoodPeople.coolMans.add("RasonX"); // <- FUNNY GUY, MY TEAMMATE (BUT TOXIC)
+        GoodPeople.coolMans.add("DJKirs"); // <- MY TEAMMATE
+        GoodPeople.coolMans.add("LegendKOT"); // <- TEAMMATE YEP
+        GoodPeople.coolMans.add("NeonStar"); // <- ANOTHER TEAMMATE (I last saw him a million years ago.)
+        GoodPeople.coolMans.add("Limos"); // <- ANOTHER TEAMMATE (I last saw him a million years ago.)
+        GoodPeople.coolMans.add("SallyFace"); // <- THE ONLY (5 VIEWERS) STREAMER OF ZP2 (THANK YOU!)
+        GoodPeople.coolMans.add("MilaIIIka"); // <- WEIRD DUDE(OR NOT DUDE....)
+        GoodPeople.coolMans.add("JustKi11er"); // <- TIER S DUDE, MADE TONS OF CONTENT FOR ZP2 AND ZP3. THANK YOU!!!!!
+        GoodPeople.coolMans.add("Sareth"); // <- THE ONLY, WHO TRIED TO LAUNCH ZP2 SERVER(BUT IT WAS REALLY PAINFUL...)
+        GoodPeople.coolMans.add("AstroMaster"); // <- A LEGEND! THANK YOU!!!!!
+        GoodPeople.coolMans.add("Aggressive Metal"); // <- A LEGEND! THANK YOU!!!!!
+        GoodPeople.coolMans.add("xlebushek"); // <- A LEGEND, WHO TURNED ZP2 INTO FASCINATING PRODUCT
+        GoodPeople.coolMans.add("GVA"); // <- YOU’RE A TOXIC, NASTY GUY — I HATE YOU — BUT YOU DID MAKE SOME STUFF FOR THE MOD...
+
+        GoodPeople.coolMans.add("FavoringWord494"); // <- FUNNY MEME GUY
+        GoodPeople.coolMans.add("Precise"); // <- aka FavoringWord494
+
+        GoodPeople.coolMans.add("Swimy"); // <- YOU’RE A REAL LEGEND. THANK YOU!!!
     }
 }

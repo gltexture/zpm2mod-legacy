@@ -54,6 +54,7 @@ public class ItemThrowable extends Item {
         return stack;
     }
 
+    // TODO REWORK THIS SHT
     protected EntityThrowableZPBase getEntity(World world, EntityPlayer player) {
         try {
             return (EntityThrowableZPBase) this.throwable.getConstructor(World.class, EntityLivingBase.class, float.class, float.class).newInstance(world, player, this.speed, this.inaccuracy);

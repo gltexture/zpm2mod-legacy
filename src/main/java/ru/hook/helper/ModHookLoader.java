@@ -29,7 +29,7 @@ public class ModHookLoader extends HookLoader {
 
     @Override
     public String[] getASMTransformerClass() {
-        return new String[]{PrimaryClassTransformer.class.getName()};
+        return new String[]{PrimaryClassTransformer.class.getName(), com.bloodnbonesgaming.blockphysics.asm.ClassTransformer.class.getName()};
     }
 
     @Override
@@ -47,11 +47,11 @@ public class ModHookLoader extends HookLoader {
         registerHookContainer("ru.BouH_.hook.server.EntityHook");
         registerHookContainer("ru.BouH_.hook.server.VillagerHook");
         registerHookContainer("ru.BouH_.hook.server.BlockHook");
-        try {
-            Class.forName("com.bloodnbonesgaming.blockphysics.asm.modules.ModuleWorldClass");
-        } catch (Exception e) {
-            registerHookContainer("ru.BouH_.hook.server.ExplosionHook");
-        }
+        //try {
+        //    Class.forName("com.bloodnbonesgaming.blockphysics.asm.modules.ModuleWorldClass");
+        //} catch (Exception e) {
+       // registerHookContainer("ru.BouH_.hook.server.ExplosionHook");
+        //}
         try {
             Class.forName("com.hbm.dim.CelestialBody");
             ModHookLoader.GRAVITY_FIX_DISABLE_FALL_HOOK = true;

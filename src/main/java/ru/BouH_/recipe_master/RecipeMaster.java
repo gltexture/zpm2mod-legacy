@@ -45,6 +45,7 @@ import ru.BouH_.zpm_recipes.RepairToolRecipe;
 
 import java.util.*;
 
+// SOMETIMES THIS SYSTEM IS BUGGY, BUT IF YOU WON'T TOUCH IT - IT WILL BE FINE
 public class RecipeMaster {
     public static RecipeMaster instance = new RecipeMaster();
     private final Map<ItemStack, RecipeInfo> listMap;

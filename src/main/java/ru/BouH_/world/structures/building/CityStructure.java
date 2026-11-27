@@ -92,42 +92,14 @@ public class CityStructure extends AStructure {
         int gravelWidthX = (32 - this.getStructureHolder().getMaxX()) / 2;
         int gravelWidthZ = (32 - this.getStructureHolder().getMaxZ()) / 2;
 
-        for (int i = dMinX - gravelWidthX; i <= dMinX; i++) {
+        for (int i = dMinX - gravelWidthX; i <= dMaxX + gravelWidthX; i++) {
             for (int j = dMinZ - gravelWidthZ; j <= dMaxZ + gravelWidthZ; j++) {
-                if (Main.rand.nextFloat() <= 0.3f) {
-                    if (world.getBlock(i, y, j) == this.footing) {
-                        world.setBlock(i, y, j, Blocks.gravel);
-                    }
+                boolean isBorder = i < dMinX || i > dMaxX || j < dMinZ || j > dMaxZ;
+                if (!isBorder || Main.rand.nextFloat() > 0.3F) {
+                    continue;
                 }
-            }
-        }
-
-        for (int i = dMaxX; i <= dMaxX + gravelWidthX; i++) {
-            for (int j = dMinZ - gravelWidthZ; j <= dMaxZ + gravelWidthZ; j++) {
-                if (Main.rand.nextFloat() <= 0.3f) {
-                    if (world.getBlock(i, y, j) == this.footing) {
-                        world.setBlock(i, y, j, Blocks.gravel);
-                    }
-                }
-            }
-        }
-
-        for (int i = dMinX; i <= dMaxX; i++) {
-            for (int j = dMinZ - gravelWidthZ; j <= dMinZ; j++) {
-                if (Main.rand.nextFloat() <= 0.3f) {
-                    if (world.getBlock(i, y, j) == this.footing) {
-                        world.setBlock(i, y, j, Blocks.gravel);
-                    }
-                }
-            }
-        }
-
-        for (int i = dMinX; i <= dMaxX; i++) {
-            for (int j = dMaxZ; j <= dMaxZ + gravelWidthZ; j++) {
-                if (Main.rand.nextFloat() <= 0.3f) {
-                    if (world.getBlock(i, y, j) == this.footing) {
-                        world.setBlock(i, y, j, Blocks.gravel);
-                    }
+                if (world.getBlock(i, y, j) == this.footing) {
+                    world.setBlock(i, y, j, Blocks.gravel, 0, 2);
                 }
             }
         }
@@ -138,11 +110,11 @@ public class CityStructure extends AStructure {
             for (int j = dMinZ; j <= dMaxZ; j++) {
                 int minY = y - 1;
                 while (!world.getBlock(i, minY, j).isOpaqueCube() && minY > 0) {
-                    world.setBlock(i, minY, j, this.footing2);
+                    world.setBlock(i, minY, j, this.footing2, 0, 2);
                     minY -= 1;
                 }
                 for (int k = y + 1; k <= y + this.getStructureHolder().getMaxY(); k++) {
-                    world.setBlockToAir(i, k, j);
+                    world.setBlock(i, k, j, Blocks.air, 0, 2);
                 }
             }
         }
@@ -208,6 +180,6 @@ public class CityStructure extends AStructure {
         }
 
         world.setBlock(posX, posY, posZ, block, meta, 2);
-        world.setBlockMetadataWithNotify(posX, posY, posZ, meta, 2);
+        //world.setBlockMetadataWithNotify(posX, posY, posZ, meta, 2);
     }
 }

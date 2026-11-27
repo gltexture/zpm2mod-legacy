@@ -38,7 +38,7 @@ import ru.BouH_.entity.projectile.*;
 import ru.BouH_.items.armor.CamoType;
 import ru.BouH_.items.armor.ItemArmor;
 import ru.BouH_.items.armor.ItemArmorCamo;
-import ru.BouH_.items.cases.*;
+import ru.BouH_.items.gambling.*;
 import ru.BouH_.items.food.*;
 import ru.BouH_.items.gun.*;
 import ru.BouH_.items.gun.ammo.ACommonAmmo;
@@ -60,13 +60,15 @@ import ru.BouH_.items.misc.*;
 import ru.BouH_.items.progs.ItemAntiGarbage;
 import ru.BouH_.items.progs.ItemChance;
 import ru.BouH_.items.progs.ItemFreezer;
-import ru.BouH_.items.tab.CustomTab;
 import ru.BouH_.items.tools.*;
 import ru.BouH_.skills.SkillManager;
 
 import java.util.List;
 
+// I FUCKING HATE THIS  ASS CURSED HUGE CLASS
 public class ItemsZp {
+
+    // I FUCKING HATE THIS STUPID ITEM NAMING, SORRY
     public static AGunBase deagle;
     public static AGunBase deagle_gold;
     public static AGunBase pm;
@@ -75,6 +77,7 @@ public class ItemsZp {
     public static AGunBase python;
     public static AGunBase fiveseven;
     public static AGunBase akm;
+    public static AGunBase ak101;
     public static AGunBase rpk;
     public static AGunBase ak12;
     public static AGunBase aksu;
@@ -127,6 +130,7 @@ public class ItemsZp {
     public static AGunBase sg550;
     public static AGunBase barrett_m82a1;
     public static AGunBase m4a1;
+    public static AGunBase m14ebr;
     public static AGunBase sodagun;
     public static AGunBase saiga12;
     public static AGunBase blaser93;
@@ -136,7 +140,9 @@ public class ItemsZp {
     public static AGunBase m1911;
     public static AGunBase flare;
     public static AGunBase gauss;
+    public static AGunBase gauss2;
     public static AGunBase crossbow;
+    public static AGunBase elite_crossbow;
     public static Item lockpick;
     public static Item freezer;
     public static Item antigarbage;
@@ -144,6 +150,7 @@ public class ItemsZp {
     public static Item boiled_egg;
     public static Item bellows;
     public static Item hotdog;
+    public static Item bichok;
     public static ItemScope hunting_scope;
     public static ItemScope scope_eotech;
     public static ItemScope scope_kobra;
@@ -194,6 +201,7 @@ public class ItemsZp {
     public static Item electrician_kit;
     public static Item _igla;
     public static Item _grenade40mm;
+    public static Item _elite_crossbow;
     public static Item _wog25;
     public static Item _flare;
     public static Item _scare;
@@ -209,6 +217,7 @@ public class ItemsZp {
     public static Item plate_meat;
     public static Item rock;
     public static Item holywater;
+    public static Item bio_weapon;
     public static Item trap_grenade;
     public static Item rot_mass;
     public static Item chisel;
@@ -394,6 +403,7 @@ public class ItemsZp {
     public static Item _solncepekRocket;
     public static Item _kalibrRocket;
     public static Item _iskanderRocket;
+    public static Item _nuclearRocket;
     public static Item _ovodRocket;
     public static Item _geran2;
     public static Item _x101Rocket;
@@ -435,12 +445,12 @@ public class ItemsZp {
     public static ItemSword police_club;
     public static ItemSword screwdriver;
     public static ItemPickaxe sledgehammer;
-    public static Item.ToolMaterial ripper_mat = EnumHelper.addToolMaterial("ripper", 0, 250, 0, 4.5f, 14);
-    public static Item.ToolMaterial inferno_mat = EnumHelper.addToolMaterial("inferno_mat", 0, 182, 0, 2.0f, 14);
-    public static Item.ToolMaterial mjolnir_mat = EnumHelper.addToolMaterial("mjolnir", 2, 226, 2, 5.0f, 14);
+    public static Item.ToolMaterial ripper_mat = EnumHelper.addToolMaterial("ripper", 0, 250, 0, 7.0f, 14);
+    public static Item.ToolMaterial inferno_mat = EnumHelper.addToolMaterial("inferno_mat", 0, 182, 0, 4.0f, 14);
+    public static Item.ToolMaterial mjolnir_mat = EnumHelper.addToolMaterial("mjolnir", 2, 226, 2, 6.0f, 14);
     public static Item.ToolMaterial armature_mat = EnumHelper.addToolMaterial("armature", 0, 32, 0, 0.0f, 5);
     public static Item.ToolMaterial bat_mat = EnumHelper.addToolMaterial("bat", 0, 131, 0, 0.5f, 5);
-    public static Item.ToolMaterial lucille_mat = EnumHelper.addToolMaterial("lucille", 0, 154, 0, 1.5f, 14);
+    public static Item.ToolMaterial lucille_mat = EnumHelper.addToolMaterial("lucille", 0, 154, 0, 2.5f, 14);
     public static Item.ToolMaterial cleaver_mat = EnumHelper.addToolMaterial("cleaver", 0, 120, 0, 2.0f, 14);
     public static Item.ToolMaterial crowbar_mat = EnumHelper.addToolMaterial("crowbar", 0, 162, 0, 1.0f, 14);
     public static Item.ToolMaterial golf_club_mat = EnumHelper.addToolMaterial("golf_club", 0, 124, 0, 0.5f, 5);
@@ -491,7 +501,7 @@ public class ItemsZp {
 
         poison = new MedicinePoisonousPill("poison", false, false);
         poison.setMaxStackSize(1);
-        poison.setMaxDurability(4);
+        poison.setMaxDurability(8);
         poison.setCreativeTab(TabsZP.medicine);
 
         antitoxin = new MedicinePill("antitoxin", new PotionEffect[]{new PotionEffect(9, -1), new PotionEffect(17, -1), new PotionEffect(19, -1), new PotionEffect(31, -1)}, false, true);
@@ -518,7 +528,7 @@ public class ItemsZp {
         night_vision.setMaxStackSize(4);
         night_vision.setCreativeTab(TabsZP.medicine);
 
-        steroid = new MedicinePill("steroid", new PotionEffect[]{new PotionEffect(30, 1200), new PotionEffect(1, 6000), new PotionEffect(5, 6000, 1), new PotionEffect(11, 6000, 1)}, false, true);
+        steroid = new MedicinePill("steroid", new PotionEffect[]{new PotionEffect(30, 12000), new PotionEffect(1, 12000, 1), new PotionEffect(5, 12000, 2), new PotionEffect(11, 12000, 1)}, false, true);
         steroid.setMaxStackSize(4);
         steroid.setCreativeTab(TabsZP.medicine);
 
@@ -663,6 +673,10 @@ public class ItemsZp {
         hotdog = new FoodCommon("hotdog", 20, 1.5f, false, true);
         hotdog.setMaxStackSize(16);
         hotdog.setCreativeTab(TabsZP.food);
+
+        bichok = new FoodRotMass("bichok", 1, -12.5f, true, true);
+        bichok.setMaxStackSize(1);
+        bichok.setCreativeTab(TabsZP.fun);
 
         rot_mass = new FoodRotMass("rot_mass", 1, 0.0f, false, false);
         rot_mass.setMaxStackSize(16);
@@ -814,7 +828,7 @@ public class ItemsZp {
         ripper.setUnlocalizedName("ripper");
         ripper.setCreativeTab(TabsZP.melee);
 
-        inferno = new ItemTorch(inferno_mat);
+        inferno = new ItemTorchSword(inferno_mat);
         inferno.setUnlocalizedName("inferno");
         inferno.setCreativeTab(TabsZP.melee);
 
@@ -1328,6 +1342,10 @@ public class ItemsZp {
         holywater.setCreativeTab(TabsZP.items);
         holywater.setMaxStackSize(1);
 
+        bio_weapon = new ItemThrowable("bio_weapon", EntityBioWeapon.class, 1.6f, 1.0f);
+        bio_weapon.setCreativeTab(TabsZP.items);
+        bio_weapon.setMaxStackSize(1);
+
         tnt = new ItemGrenade("tnt", EntityTnt.class, 1.6f, 3.0f);
         tnt.setCreativeTab(TabsZP.items);
         tnt.setMaxStackSize(4);
@@ -1354,7 +1372,7 @@ public class ItemsZp {
 
         _9mm = new Item().setUnlocalizedName("_9mm");
         _9mm.setCreativeTab(TabsZP.ammo);
-        _9mm.setMaxStackSize(32);
+        _9mm.setMaxStackSize(48);
 
         _custom = new Item().setUnlocalizedName("_custom");
         _custom.setCreativeTab(TabsZP.ammo);
@@ -1366,26 +1384,26 @@ public class ItemsZp {
 
         _22lr = new Item().setUnlocalizedName("_22lr");
         _22lr.setCreativeTab(TabsZP.ammo);
-        _22lr.setMaxStackSize(32);
+        _22lr.setMaxStackSize(64);
 
         _5_45x39 = new Item().setUnlocalizedName("_5_45x39");
         _5_45x39.setCreativeTab(TabsZP.ammo);
-        _5_45x39.setMaxStackSize(32);
+        _5_45x39.setMaxStackSize(48);
 
         _5_56x45 = new Item().setUnlocalizedName("_5_56x45");
         _5_56x45.setCreativeTab(TabsZP.ammo);
-        _5_56x45.setMaxStackSize(32);
+        _5_56x45.setMaxStackSize(48);
 
         _12 = new Item().setUnlocalizedName("_12");
         _12.setCreativeTab(TabsZP.ammo);
-        _12.setMaxStackSize(32);
+        _12.setMaxStackSize(24);
 
         _rocket = new Item().setUnlocalizedName("_rocket");
         _rocket.setCreativeTab(TabsZP.ammo);
-        _rocket.setMaxStackSize(1);
+        _rocket.setMaxStackSize(2);
 
         _javelin = new Item().setUnlocalizedName("_javelin");
-        _javelin.setCreativeTab(TabsZP.fun);
+        _javelin.setCreativeTab(TabsZP.ammo);
         _javelin.setMaxStackSize(1);
 
         _igla = new Item().setUnlocalizedName("_igla");
@@ -1398,27 +1416,31 @@ public class ItemsZp {
 
         _gauss = new Item().setUnlocalizedName("_gauss");
         _gauss.setCreativeTab(TabsZP.ammo);
-        _gauss.setMaxStackSize(32);
+        _gauss.setMaxStackSize(48);
 
         _grenade40mm = new Item().setUnlocalizedName("_grenade40mm");
         _grenade40mm.setCreativeTab(TabsZP.ammo);
-        _grenade40mm.setMaxStackSize(1);
+        _grenade40mm.setMaxStackSize(3);
+
+        _elite_crossbow = new Item().setUnlocalizedName("_elite_crossbow");
+        _elite_crossbow.setCreativeTab(TabsZP.ammo);
+        _elite_crossbow.setMaxStackSize(16);
 
         _wog25 = new Item().setUnlocalizedName("_wog25");
         _wog25.setCreativeTab(TabsZP.ammo);
-        _wog25.setMaxStackSize(1);
+        _wog25.setMaxStackSize(3);
 
         _7_62x25 = new Item().setUnlocalizedName("_7_62x25");
         _7_62x25.setCreativeTab(TabsZP.ammo);
-        _7_62x25.setMaxStackSize(32);
+        _7_62x25.setMaxStackSize(48);
 
         _7_62x39 = new Item().setUnlocalizedName("_7_62x39");
         _7_62x39.setCreativeTab(TabsZP.ammo);
-        _7_62x39.setMaxStackSize(32);
+        _7_62x39.setMaxStackSize(48);
 
         _7_62x54R = new Item().setUnlocalizedName("_7_62x54R");
         _7_62x54R.setCreativeTab(TabsZP.ammo);
-        _7_62x54R.setMaxStackSize(32);
+        _7_62x54R.setMaxStackSize(24);
 
         _9x39 = new Item().setUnlocalizedName("_9x39");
         _9x39.setCreativeTab(TabsZP.ammo);
@@ -1430,11 +1452,11 @@ public class ItemsZp {
 
         _5_7x28 = new Item().setUnlocalizedName("_5_7x28");
         _5_7x28.setCreativeTab(TabsZP.ammo);
-        _5_7x28.setMaxStackSize(32);
+        _5_7x28.setMaxStackSize(48);
 
         _308win = new Item().setUnlocalizedName("_308win");
         _308win.setCreativeTab(TabsZP.ammo);
-        _308win.setMaxStackSize(32);
+        _308win.setMaxStackSize(24);
 
         _357m = new Item().setUnlocalizedName("_357m");
         _357m.setCreativeTab(TabsZP.ammo);
@@ -1442,7 +1464,7 @@ public class ItemsZp {
 
         _50bmg = new Item().setUnlocalizedName("_50bmg");
         _50bmg.setCreativeTab(TabsZP.ammo);
-        _50bmg.setMaxStackSize(32);
+        _50bmg.setMaxStackSize(16);
 
         ACommonAmmo _scareAmmo = new ACommonAmmo(_scare, new Shell(1.0f, 0.8f, 0.4f, 0.26f), 8.0f);
 
@@ -1474,6 +1496,8 @@ public class ItemsZp {
         ACommonAmmo _grenade40mmAmmo = new ACommonAmmo(_grenade40mm, null, 12.0f);
 
         ACommonAmmo _arrow = new ACommonAmmo(Items.arrow, null, 1.5f);
+
+        ACommonAmmo _elite_crossbow2 = new ACommonAmmo(ItemsZp._elite_crossbow, null, 1.5f);
 
         ACommonAmmo _wog25Ammo = new ACommonAmmo(_wog25, null, 12.0f);
 
@@ -1618,22 +1642,22 @@ public class ItemsZp {
         };
         _customRocket.setUnlocalizedName("_customRocket");
         _customRocket.setCreativeTab(TabsZP.items);
-        _customRocket.setMaxStackSize(4);
+        _customRocket.setMaxStackSize(8);
 
 
         rpg28 = new ItemRpg("rpg28", "rpg_s", "rpg_r", 1, 100, 20, 6.0f, 6.0f, 1.5f, 0, 0.0f, false, false, _rocketAmmo);
-        rpg28.setMaxDurability(15);
+        rpg28.setMaxDurability(7);
 
         javelin = new ItemJavelin("javelin", "rpg_s", "rpg_r", 1, 100, 20, 6.0f, 6.0f, 1.5f, 0, 0.0f, false, false, _javelinAmmo);
-        javelin.setCreativeTab(TabsZP.fun);
-        javelin.setMaxDurability(15);
+        javelin.setCreativeTab(TabsZP.weap);
+        javelin.setMaxDurability(3);
 
         igla = new ItemIgla("igla", "rpg_s", "rpg_r", 1, 100, 20, 6.0f, 6.0f, 1.5f, 0, 0.0f, false, false, _iglaAmmo);
         igla.setCreativeTab(TabsZP.fun);
-        igla.setMaxDurability(15);
+        igla.setMaxDurability(16);
 
         m79 = new ItemM79("m79", "m79_s", "m79_r", 1, 100, 20, 6.0f, 6.0f, 2.5f, 0.5f, 0.0f, false, false, _grenade40mmAmmo);
-        m79.setMaxDurability(15);
+        m79.setMaxDurability(16);
 
         deagle = new ItemPistol("deagle", "deagle_s", "deagle_r", 9, 90, 48, 6, 202, 142, 5.0f, 2.5f, 3.0f, 1.0f, 0.25f, 2.0f, 0.35f, true, false, _357mAmmo);
         deagle.addModule(new ModuleInfo(ItemsZp.laser, 3, 5));
@@ -1797,6 +1821,17 @@ public class ItemsZp {
         ak12.addModule(new ModuleInfo(ItemsZp.gp25, 5, 1));
         ak12.setMaxDurability(275);
 
+        ak101 = new ItemRifle("ak101", "ak101_s", "ak101_r", 30, 80, 24, 2, 238, 186, 1.6f, 0.35f, 2.5f, 1.0f, 0.065f, 1.8f, 0.15f, true, true, _5_56x45Ammo);
+        ak101.addModule(new ModuleInfo(ItemsZp.scope_kobra, -2, 2));
+        ak101.addModule(new ModuleInfo(ItemsZp.scope_kashtan, -2, 2));
+        ak101.addModule(new ModuleInfo(ItemsZp.pso4x, -2, 2));
+        ak101.addModule(new ModuleInfo(ItemsZp.pso6x, -2, 2));
+        ak101.addModule(new ModuleInfo(ItemsZp.nspu, -2, 2));
+        ak101.addModule(new ModuleInfo(ItemsZp.flashSuppressor_rifle, 11, 11));
+        ak101.addModule(new ModuleInfo(ItemsZp.muzzlebrake_rifle, 11, 11));
+        ak101.addModule(new ModuleInfo(ItemsZp.gp25, 5, 1));
+        ak101.setMaxDurability(320);
+
         m16a1 = new ItemRifle("m16a1", "m16_s", "m16_r", 20, 90, 22, 2, 256, 176, 1.6f, 0.3f, 2.75f, 0.75f, 0.08f, 3.0f, 0.25f, true, true, _5_56x45Ammo);
         m16a1.addModule(new ModuleInfo(ItemsZp.scope_eotech, -3, 0));
         m16a1.addModule(new ModuleInfo(ItemsZp.acog2x, -3, 0));
@@ -1935,6 +1970,21 @@ public class ItemsZp {
         mini14.addModule(new ModuleInfo(ItemsZp.muzzlebrake_rifle, 11, 11));
         mini14.setMaxDurability(200);
 
+        m14ebr = new ItemRifle("m14ebr", "m14ebr_s", "m14ebr_r", 20, 90, 42, 3, 182, 134, 3.2f, 0.6f, 3.0f, 1.25f, 0.08f, 1.0f, 0.2f, true, true, _308winAmmo);
+        m14ebr.addModule(new ModuleInfo(ItemsZp.laser, 6, 6));
+        m14ebr.addModule(new ModuleInfo(ItemsZp.scope_eotech, -2, 1));
+        m14ebr.addModule(new ModuleInfo(ItemsZp.acog2x, 0, 3));
+        m14ebr.addModule(new ModuleInfo(ItemsZp.scope4x, 0, 3));
+        m14ebr.addModule(new ModuleInfo(ItemsZp.scope6x, 0, 3));
+        m14ebr.addModule(new ModuleInfo(ItemsZp.anPvs4, 0, 3));
+        m14ebr.addModule(new ModuleInfo(ItemsZp.flashSuppressor_rifle, 11, 11));
+        m14ebr.addModule(new ModuleInfo(ItemsZp.muzzlebrake_rifle, 11, 11));
+        m14ebr.addModule(new ModuleInfo(ItemsZp.m203, 6, 1));
+        m14ebr.addModule(new ModuleInfo(ItemsZp.angle_foregrip, 5, 0));
+        m14ebr.addModule(new ModuleInfo(ItemsZp.foregrip, 5, -1));
+        m14ebr.addModule(new ModuleInfo(ItemsZp.bipod, 5, 0));
+        m14ebr.setMaxDurability(200);
+
         scout = new ItemRifle("scout", "scout_s", "scout_r", 10, 60, 45, 14, 224, 152, 3.0f, 0.5f, 3.5f, 1.5f, 0.2f, 1.0f, 0.3f, true, false, _5_56x45Ammo);
         scout.enableShutterAnim("sniper_r");
         scout.addModule(new ModuleInfo(ItemsZp.laser, 6, 6));
@@ -1957,6 +2007,14 @@ public class ItemsZp {
         };
         crossbow.setMaxDurability(164);
 
+        elite_crossbow = new ItemCrossbow("elite_crossbow", "elite_crossbow_s", "elite_crossbow_r", 50, 10, 1.0f, 1.0f, _elite_crossbow2) {
+            @Override
+            public Item repairItem() {
+                return ItemsZp.battery;
+            }
+        };
+        elite_crossbow.setMaxDurability(112);
+
         gauss = new ItemGauss("gauss", "gauss_s", "gauss_r", 5, 100, 60, 20, 128, 64, 1.0f, 0.0f, 1.75f, 0.75f, 0.2f, 1.0f, 0.0f, false, false, _gaussAmmo) {
             @Override
             public Item repairItem() {
@@ -1965,6 +2023,14 @@ public class ItemsZp {
         };
         gauss.addModule(new ModuleInfo(ItemsZp.laser, 6, 6));
         gauss.setMaxDurability(50);
+
+        gauss2 = new ItemGauss("gauss2", "gauss_s", "gauss_r", 16, 120, 86, 2, 64, 32, 0.6f, 1.0f, 2.0f, 1.0f, 0.1f, 1.0f, 0.0f, false, true, _gaussAmmo) {
+            @Override
+            public Item repairItem() {
+                return ItemsZp.battery;
+            }
+        };
+        gauss2.setMaxDurability(150);
 
         rpk = new ItemRifle("rpk", "rpk_s", "rpk_r", 60, 130, 18, 2, 232, 202, 2.0f, 0.6f, 3.0f, 1.5f, 0.03f, 6.0f, 0.2f, true, true, _5_45x39Ammo);
         rpk.addModule(new ModuleInfo(ItemsZp.muzzlebrake_rifle, 11, 11));
@@ -2208,6 +2274,17 @@ public class ItemsZp {
         _iskanderRocket.setCreativeTab(TabsZP.fun);
         _iskanderRocket.setMaxStackSize(1);
 
+        _nuclearRocket = new ItemRocket() {
+            @SideOnly(Side.CLIENT)
+            @SuppressWarnings("unchecked")
+            public void addInformation(ItemStack stack, EntityPlayer playerIn, List tooltip, boolean advanced) {
+                tooltip.add(EnumChatFormatting.GRAY + I18n.format("misc.dispenser"));
+            }
+        };
+        _nuclearRocket.setUnlocalizedName("_nuclearRocket");
+        _nuclearRocket.setCreativeTab(TabsZP.items);
+        _nuclearRocket.setMaxStackSize(1);
+
         _c300Rocket = new ItemRocket().setUnlocalizedName("_c300Rocket");
         _c300Rocket.setCreativeTab(TabsZP.fun);
         _c300Rocket.setMaxStackSize(4);
@@ -2360,6 +2437,8 @@ public class ItemsZp {
         registerItem(gps);
         registerItem(CBS);
 
+        registerItem(bichok);
+
         registerItem(fish_bones);
         registerItem(rot_mass);
         registerItem(custom_gunpowder);
@@ -2417,6 +2496,7 @@ public class ItemsZp {
 
         registerItem(acid);
         registerItem(holywater);
+        registerItem(bio_weapon);
         registerItem(tnt);
         registerItem(plate);
         registerItem(plate_meat);
@@ -2487,6 +2567,7 @@ public class ItemsZp {
         registerItem(_custom);
         registerItem(_custom2);
         registerItem(_gauss);
+        registerItem(_elite_crossbow);
         registerItem(_22lr);
         registerItem(_9mm);
         registerItem(_45acp);
@@ -2543,6 +2624,7 @@ public class ItemsZp {
         registerItem(caramel_gun);
 
         registerItem(crossbow);
+        registerItem(elite_crossbow);
         registerItem(custom_pistol);
         registerItem(custom_revolver);
         registerItem(custom_rifle);
@@ -2565,6 +2647,7 @@ public class ItemsZp {
         registerItem(casull290);
         registerItem(akm);
         registerItem(ak12);
+        registerItem(ak101);
         registerItem(aksu);
         registerItem(g36k);
         registerItem(m16a1);
@@ -2575,6 +2658,7 @@ public class ItemsZp {
         registerItem(mp40);
         registerItem(ppsh);
         registerItem(mini14);
+        registerItem(m14ebr);
         registerItem(scout);
         registerItem(mp5);
         registerItem(ump45);
@@ -2613,6 +2697,7 @@ public class ItemsZp {
         registerItem(_igla);
 
         registerItem(gauss);
+        registerItem(gauss2);
 
         registerItem(old_backpack);
         registerItem(old_backpack2);
@@ -2635,6 +2720,7 @@ public class ItemsZp {
         registerItem(_kalibrRocket);
         registerItem(_x101Rocket);
         registerItem(_iskanderRocket);
+        registerItem(_nuclearRocket);
         registerItem(_uraganRocket);
         registerItem(_bastionRocket);
         registerItem(_kinzhalRocket);

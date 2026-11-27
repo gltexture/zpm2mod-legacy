@@ -31,6 +31,7 @@ import ru.BouH_.lwjgl_vector.Vector3fLWJGL;
 import ru.BouH_.utils.ExplosionUtils;
 import ru.BouH_.utils.SoundUtils;
 
+// THE 999999s COPY OF THE SAME LOGIC! REMAKE TODO
 public class EntityGrenade extends EntityThrowableZPBase {
 
     public EntityGrenade(World p_i1776_1_) {

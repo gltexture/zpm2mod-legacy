@@ -38,13 +38,22 @@ public class LootTier2Medicine extends BlockLootCase {
     public static final Set<LootSpawnManager> lootManagerSet = new HashSet<>();
     private static final Set<ItemToSpawn> medList = new HashSet<>();
     private static final Set<ItemToSpawn> med2List = new HashSet<>();
+    private static final Set<ItemToSpawn> armorList = new HashSet<>();
 
     static {
-        lootManagerSet.add(new LootSpawnManager(LootTier2Medicine.medList, 1, 2, 0.02f, 80));
+        lootManagerSet.add(new LootSpawnManager(LootTier2Medicine.armorList, 1, 5));
+        lootManagerSet.add(new LootSpawnManager(LootTier2Medicine.medList, 1, 2, 0.02f, 75));
         lootManagerSet.add(new LootSpawnManager(LootTier2Medicine.med2List, 1, 20));
     }
 
     static {
+
+        armorList.add(new ItemToSpawn(ItemsZp.rad_helmet, 1.0f, 0.7f, 5));
+        armorList.add(new ItemToSpawn(ItemsZp.rad_chestplate, 1.0f, 0.7f, 5));
+        armorList.add(new ItemToSpawn(ItemsZp.rad_leggings, 1.0f, 0.7f, 5));
+        armorList.add(new ItemToSpawn(ItemsZp.rad_boots, 1.0f, 0.7f, 5));
+
+        armorList.add(new ItemToSpawn(ItemsZp.gasmask, 1.0f, 0.85f, 80));
 
         // Med
 
@@ -68,14 +77,14 @@ public class LootTier2Medicine extends BlockLootCase {
         med2List.add(new ItemToSpawn(ItemsZp.adrenaline, 1, 14));
         med2List.add(new ItemToSpawn(ItemsZp.ai2_kit, 1, 20));
         med2List.add(new ItemToSpawn(ItemsZp.night_vision, 1, 10));
-        med2List.add(new ItemToSpawn(ItemsZp.steroid, 1, 5));
-        med2List.add(new ItemToSpawn(ItemsZp.blind_syringe, 1, 5));
+        med2List.add(new ItemToSpawn(ItemsZp.steroid, 1, 2));
+        med2List.add(new ItemToSpawn(ItemsZp.blind_syringe, 1, 6));
         med2List.add(new ItemToSpawn(ItemsZp.antidote_syringe, 1, 10));
         med2List.add(new ItemToSpawn(ItemsZp.heroin, 1, 9));
-        med2List.add(new ItemToSpawn(ItemsZp.virus_syringe, 1, 5));
+        med2List.add(new ItemToSpawn(ItemsZp.virus_syringe, 1, 6));
         med2List.add(new ItemToSpawn(ItemsZp.coke, 1, 9));
         med2List.add(new ItemToSpawn(ItemsZp.meth, 1, 9));
-        med2List.add(new ItemToSpawn(ItemsZp.antiradiation, 1, 4));
+        med2List.add(new ItemToSpawn(ItemsZp.antiradiation, 1, 5));
     }
 
     public LootTier2Medicine(int p_i45397_1_) {

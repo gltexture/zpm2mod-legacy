@@ -109,7 +109,7 @@ public class BlockLavaZp extends BlockFluidClassic implements ITileEntityProvide
 
                 if (block.getMaterial() == Material.air) {
                     if (this.isFlammable(worldIn, x - 1, y, z) || this.isFlammable(worldIn, x + 1, y, z) || this.isFlammable(worldIn, x, y, z - 1) || this.isFlammable(worldIn, x, y, z + 1) || this.isFlammable(worldIn, x, y - 1, z) || this.isFlammable(worldIn, x, y + 1, z)) {
-                        worldIn.setBlock(x, y, z, Blocks.fire);
+                        worldIn.setBlock(x, y, z, Blocks.fire, 0, 2);
                         return;
                     }
                 } else if (block.getMaterial().blocksMovement()) {
@@ -126,7 +126,7 @@ public class BlockLavaZp extends BlockFluidClassic implements ITileEntityProvide
                     z = k1 + random.nextInt(4) - 1;
 
                     if (worldIn.isAirBlock(x, y + 1, z) && this.isFlammable(worldIn, x, y, z)) {
-                        worldIn.setBlock(x, y + 1, z, Blocks.fire);
+                        worldIn.setBlock(x, y + 1, z, Blocks.fire, 0, 2);
                     }
                 }
             }
@@ -140,18 +140,18 @@ public class BlockLavaZp extends BlockFluidClassic implements ITileEntityProvide
     private void func_149805_n(World p_149805_1_, int x, int y, int z) {
         if (p_149805_1_.getBlock(x, y, z) == this) {
             if (p_149805_1_.getBlock(x - 1, y, z).getMaterial() == Material.water || p_149805_1_.getBlock(x + 1, y, z).getMaterial() == Material.water || p_149805_1_.getBlock(x, y, z - 1).getMaterial() == Material.water || p_149805_1_.getBlock(x, y, z + 1).getMaterial() == Material.water) {
-                p_149805_1_.setBlock(x, y, z, BlocksZp.temp_stone);
+                p_149805_1_.setBlock(x, y, z, BlocksZp.temp_stone, 0, 2);
                 this.func_149799_m(p_149805_1_, x, y, z);
             } else if (p_149805_1_.getBlock(x, y - 1, z).getMaterial() == Material.water) {
-                p_149805_1_.setBlock(x, y - 1, z, BlocksZp.temp_stone);
+                p_149805_1_.setBlock(x, y - 1, z, BlocksZp.temp_stone, 0, 2);
                 this.func_149799_m(p_149805_1_, x, y - 1, z);
             } else if (p_149805_1_.getBlock(x, y + 1, z).getMaterial() == Material.water) {
                 int l = p_149805_1_.getBlockMetadata(x, y, z);
                 if (l == 0) {
                     if (Main.rand.nextFloat() <= 0.3) {
-                        p_149805_1_.setBlock(x, y, z, Blocks.obsidian);
+                        p_149805_1_.setBlock(x, y, z, Blocks.obsidian, 0, 2);
                     } else {
-                        p_149805_1_.setBlock(x, y, z, Blocks.stone);
+                        p_149805_1_.setBlock(x, y, z, Blocks.stone, 0, 2);
                     }
                 } else {
                     p_149805_1_.setBlockToAir(x, y + 1, z);

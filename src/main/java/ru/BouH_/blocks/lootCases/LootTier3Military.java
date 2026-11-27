@@ -97,11 +97,12 @@ public class LootTier3Military extends BlockLootCase {
         ammo2List.add(new ItemToSpawn(ItemsZp._5_45x39, 32, 0.88f, 14));
         ammo2List.add(new ItemToSpawn(ItemsZp._5_56x45, 32, 0.88f, 14));
         ammo2List.add(new ItemToSpawn(ItemsZp._7_62x39, 32, 0.88f, 14));
-        ammo2List.add(new ItemToSpawn(ItemsZp._7_62x54R, 24, 0.86f, 12));
+        ammo2List.add(new ItemToSpawn(ItemsZp._7_62x54R, 24, 0.86f, 10));
         ammo2List.add(new ItemToSpawn(ItemsZp._9x39, 24, 0.86f, 12));
         ammo2List.add(new ItemToSpawn(ItemsZp._308win, 12, 0.86f, 12));
         ammo2List.add(new ItemToSpawn(ItemsZp._50bmg, 6, 0.84f, 10));
         ammo2List.add(new ItemToSpawn(ItemsZp._rocket, 1, 4));
+        ammo2List.add(new ItemToSpawn(ItemsZp._javelin, 1, 2));
         ammo2List.add(new ItemToSpawn(ItemsZp._grenade40mm, 1, 4));
         ammo2List.add(new ItemToSpawn(ItemsZp._wog25, 1, 4));
 
@@ -174,10 +175,10 @@ public class LootTier3Military extends BlockLootCase {
 
         medList.add(new ItemToSpawn(ItemsZp.military_bandage, 1.0f, 0.98f, 16));
         medList.add(new ItemToSpawn(ItemsZp.antidote_syringe, 1, 18));
-        medList.add(new ItemToSpawn(ItemsZp.aid_kit, 1, 14));
-        medList.add(new ItemToSpawn(ItemsZp.ai2_kit, 1, 4));
+        medList.add(new ItemToSpawn(ItemsZp.aid_kit, 1, 15));
+        medList.add(new ItemToSpawn(ItemsZp.ai2_kit, 1, 5));
         medList.add(new ItemToSpawn(ItemsZp.blood_bag, 1, 10));
-        medList.add(new ItemToSpawn(ItemsZp.steroid, 1, 5));
+        medList.add(new ItemToSpawn(ItemsZp.steroid, 1, 3));
         medList.add(new ItemToSpawn(ItemsZp.good_vision, 1, 8));
         medList.add(new ItemToSpawn(ItemsZp.night_vision, 1, 4));
         medList.add(new ItemToSpawn(ItemsZp.morphine, 1, 20));
@@ -244,6 +245,6 @@ public class LootTier3Military extends BlockLootCase {
     }
 
     public TileEntity createNewTileEntity(World p_149915_1_, int p_149915_2_) {
-        return new TileLootCase(EnumLootGroups.Tier3Military, 0.75f, true, this.chestType);
+        return new TileLootCase(EnumLootGroups.Tier3Military, 0.8f, true, this.chestType);
     }
 }

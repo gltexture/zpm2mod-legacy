@@ -48,6 +48,7 @@ import java.util.List;
 import java.util.Random;
 
 public class StructureGenerator extends AGenerator { //TODO: Make new structure format
+    // TODO: UPD - MAKE THIS STUPID STR MANAGER MORE OPTIMIZED
     public static StructureGenerator instance = new StructureGenerator();
     public final List<AStructure> natureStructureList = new ArrayList<>();
     public final List<AStructure> tentsStructureList = new ArrayList<>();
@@ -163,8 +164,8 @@ public class StructureGenerator extends AGenerator { //TODO: Make new structure 
         this.natureStructureList.add(new NatureStructure(nature12, 1, allGenBiomesAndRadiation));
         this.natureStructureList.add(new NatureStructure(nature13, 1, allGenBiomesAndRadiation));
 
-        this.commonStructureList.add(new CommonStructure(farm1, 1, BiomeGenBase.birchForest, BiomeGenBase.birchForestHills, BiomeGenBase.plains, BiomeGenBase.forest, BiomeGenBase.forestHills, BiomeGenBase.roofedForest, BiomeGenBase.extremeHillsEdge, BiomeGenBase.extremeHillsPlus, BiomeGenBase.forestHills, BiomeGenBase.extremeHills));
-        this.commonStructureList.add(new CommonStructure(farm2, 1, BiomeGenBase.birchForest, BiomeGenBase.birchForestHills, BiomeGenBase.plains, BiomeGenBase.forest, BiomeGenBase.forestHills, BiomeGenBase.roofedForest, BiomeGenBase.extremeHillsEdge, BiomeGenBase.extremeHillsPlus, BiomeGenBase.forestHills, BiomeGenBase.extremeHills));
+        this.commonStructureList.add(new CommonStructure(farm1, 1, allGenBiomes));
+        this.commonStructureList.add(new CommonStructure(farm2, 1, allGenBiomes));
         this.commonStructureList.add(new CommonStructure(under_ground1, 8, allGenBiomes));
         this.commonStructureList.add(new CommonStructure(house1, 4, allGenBiomes));
         this.commonStructureList.add(new CommonStructure(house2, 4, allGenBiomes));
@@ -174,8 +175,8 @@ public class StructureGenerator extends AGenerator { //TODO: Make new structure 
         this.commonStructureList.add(new CommonStructure(military_tent1, 1, CommonProxy.biome_rad1, CommonProxy.biome_rad2));
         this.commonStructureList.add(new CommonStructure(military_tent2, 1, CommonProxy.biome_rad1, CommonProxy.biome_rad2));
 
-        this.decorationStructuresList.add(new CommonStructure(monument1, 1, BiomeGenBase.jungle, BiomeGenBase.jungleEdge, BiomeGenBase.jungleHills));
-        this.decorationStructuresList.add(new CommonStructure(monument2, 1, BiomeGenBase.jungle, BiomeGenBase.jungleEdge, BiomeGenBase.jungleHills));
+        this.decorationStructuresList.add(new CommonStructure(monument1, 1, allGenBiomes));
+        this.decorationStructuresList.add(new CommonStructure(monument2, 1, allGenBiomes));
 
         this.portalsStructuresList.add(new CommonStructure(portal1, 1, allGenBiomes));
         this.portalsStructuresList.add(new CommonStructure(portal2, 1, allGenBiomes));
@@ -183,8 +184,8 @@ public class StructureGenerator extends AGenerator { //TODO: Make new structure 
         this.bigBuildingsStructureList.add(new CommonStructure(desert_hunting1, Blocks.sand, Blocks.sandstone, 1, BiomeGenBase.desert, BiomeGenBase.desertHills));
         this.bigBuildingsStructureList.add(new CommonStructure(desert_hunting2, Blocks.sand, Blocks.sandstone, 1, BiomeGenBase.desert, BiomeGenBase.desertHills));
         this.bigBuildingsStructureList.add(new CommonStructure(tele1, 1, allGenBiomesAndRadiation));
-        this.bigBuildingsStructureList.add(new CommonStructure(plane1, 1, allGenBiomesAndRadiation));
-        this.bigBuildingsStructureList.add(new CommonStructure(mega_ruin1, 1, allGenBiomesAndRadiation));
+        this.bigBuildingsStructureList.add(new CommonStructure(plane1, 2, allGenBiomesAndRadiation));
+        this.bigBuildingsStructureList.add(new CommonStructure(mega_ruin1, 6, allGenBiomesAndRadiation));
 
         this.militaryStructuresList.add(new CommonStructure(military_tent1, 2, allGenBiomes));
         this.militaryStructuresList.add(new CommonStructure(military_tent2, 2, allGenBiomes));
@@ -222,6 +223,7 @@ public class StructureGenerator extends AGenerator { //TODO: Make new structure 
         return y;
     }
 
+    // THIS METHOD IS LACK OF DESIGN, BUT IT JUST DOES ITS JOB
     @Override
     public void generate(Random random, int chunkX, int chunkZ, World world, IChunkProvider chunkGenerator, IChunkProvider chunkProvider) {
         if (SpecialGenerator.getTerType(world) instanceof WorldTypeZp) {
@@ -241,12 +243,13 @@ public class StructureGenerator extends AGenerator { //TODO: Make new structure 
                 book.setTagInfo("pages", bookPages);
                 book.setItem(Items.written_book);
                 tileEntityChest.setInventorySlotContents(0, new ItemStack(ItemsZp.sodagun));
-                tileEntityChest.setInventorySlotContents(1, new ItemStack(ItemsZp.burn, 2));
-                tileEntityChest.setInventorySlotContents(2, new ItemStack(ItemsZp.burn, 2));
-                tileEntityChest.setInventorySlotContents(3, new ItemStack(ItemsZp.burn, 2));
-                tileEntityChest.setInventorySlotContents(4, new ItemStack(ItemsZp.burn, 2));
+                tileEntityChest.setInventorySlotContents(1, new ItemStack(ItemsZp.burn, 4));
+                tileEntityChest.setInventorySlotContents(2, new ItemStack(ItemsZp.burn, 4));
+                tileEntityChest.setInventorySlotContents(3, new ItemStack(ItemsZp.burn, 4));
+                tileEntityChest.setInventorySlotContents(4, new ItemStack(ItemsZp.burn, 4));
                 tileEntityChest.setInventorySlotContents(5, book);
             }
+            // :D
             for (int i = -4; i < 4; i++) {
                 for (int j = -4; j < 4; j++) {
                     int cx = (chunkX + i) * 16;
@@ -267,21 +270,25 @@ public class StructureGenerator extends AGenerator { //TODO: Make new structure 
                     flag = this.buildStructure(random, this.specialStructureList, base, world, x, y, z, random.nextInt(4));
                 } else if (f1 <= 0.72f) {
                     flag = this.buildStructure(random, this.militaryStructuresList, base, world, x, y, z, random.nextInt(4));
-                } else if (f1 <= 0.95f) {
-                    flag = this.buildStructure(random, this.commonStructureList, base, world, x, y, z, random.nextInt(4));
                 } else {
-                    flag = this.buildStructure(random, this.bigBuildingsStructureList, base, world, x, y, z, random.nextInt(4));
+                    flag = this.buildStructure(random, this.commonStructureList, base, world, x, y, z, random.nextInt(4));
                 }
                 if (flag) {
                     return;
                 }
             }
-            if (random.nextFloat() <= 0.05f) {
+            // THIS SHIT 99% NEVER SPAWNS
+            if (random.nextFloat() <= 0.25f) {
+                if (this.buildStructure(random, this.bigBuildingsStructureList, base, world, x, y, z, random.nextInt(4))) {
+                    return;
+                }
+            }
+            if (random.nextFloat() <= 0.08f) {
                 if (this.buildStructure(random, this.decorationStructuresList, base, world, x, y, z, random.nextInt(4))) {
                     return;
                 }
             }
-            if (random.nextFloat() <= 1.0e-3f) {
+            if (random.nextFloat() <= 8.0e-3f) {
                 if (this.buildStructure(random, this.portalsStructuresList, base, world, x, y, z, random.nextInt(4))) {
                     return;
                 }

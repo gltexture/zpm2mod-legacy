@@ -20,7 +20,15 @@
 
 package ru.BouH_.world.generator.cities;
 
+import net.minecraft.block.Block;
+import net.minecraft.block.BlockBush;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.init.Blocks;
+import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.world.World;
+import net.minecraft.world.gen.feature.WorldGenAbstractTree;
+import net.minecraft.world.gen.feature.WorldGenTrees;
+import ru.BouH_.hook.server.queue.WorldBlockQueue;
 
 import java.util.Random;
 
@@ -36,4 +44,21 @@ public interface ICityGen {
     void setMatrixSize(int size);
 
     int getMatrixSize(World world);
+
+    default void movePlayersAboveStructure(World world, int minX, int minY, int minZ, int maxX, int maxY, int maxZ) {
+        AxisAlignedBB structureBox = AxisAlignedBB.getBoundingBox(minX, minY, minZ, maxX + 1, maxY + 1, maxZ + 1);
+        for (Object object : world.playerEntities) {
+            EntityPlayer player = (EntityPlayer) object;
+            if (!player.boundingBox.intersectsWith(structureBox)) {
+                continue;
+            }
+            for (int offset = 1; offset <= 256; offset++) {
+                AxisAlignedBB movedBox = player.boundingBox.offset(0, offset, 0);
+                if (world.getCollidingBoundingBoxes(player, movedBox).isEmpty()) {
+                    player.setPosition(player.posX, player.posY + offset, player.posZ);
+                    break;
+                }
+            }
+        }
+    }
 }

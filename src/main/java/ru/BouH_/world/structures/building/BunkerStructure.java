@@ -85,7 +85,7 @@ public class BunkerStructure extends AStructure {
                     minY -= 1;
                 }
                 for (int k = y; k <= y + this.getStructureHolder().getMaxY(); k++) {
-                    world.setBlockToAir(i, k, j);
+                    world.setBlock(i, k, j, Blocks.air, 0, 2);
                 }
             }
         }
@@ -168,6 +168,6 @@ public class BunkerStructure extends AStructure {
         }
 
         world.setBlock(posX, posY, posZ, block, meta, 2);
-        world.setBlockMetadataWithNotify(posX, posY, posZ, meta, 2);
+        //world.setBlockMetadataWithNotify(posX, posY, posZ, meta, 2);
     }
 }

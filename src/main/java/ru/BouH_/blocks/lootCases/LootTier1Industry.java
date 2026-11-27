@@ -60,10 +60,12 @@ public class LootTier1Industry extends BlockLootCase {
         armorList.add(new ItemToSpawn(ItemsZp.rad_leggings, 1.0f, 0.84f, 9));
         armorList.add(new ItemToSpawn(ItemsZp.rad_boots, 1.0f, 0.84f, 9));
 
-        armorList.add(new ItemToSpawn(ItemsZp.aqualung_helmet, 1.0f, 0.84f, 16));
-        armorList.add(new ItemToSpawn(ItemsZp.aqualung_chestplate, 1.0f, 0.84f, 16));
-        armorList.add(new ItemToSpawn(ItemsZp.aqualung_leggings, 1.0f, 0.84f, 16));
-        armorList.add(new ItemToSpawn(ItemsZp.aqualung_boots, 1.0f, 0.84f, 16));
+        armorList.add(new ItemToSpawn(ItemsZp.aqualung_helmet, 1.0f, 0.84f, 11));
+        armorList.add(new ItemToSpawn(ItemsZp.aqualung_chestplate, 1.0f, 0.84f, 11));
+        armorList.add(new ItemToSpawn(ItemsZp.aqualung_leggings, 1.0f, 0.84f, 11));
+        armorList.add(new ItemToSpawn(ItemsZp.aqualung_boots, 1.0f, 0.84f, 11));
+
+        armorList.add(new ItemToSpawn(ItemsZp.gasmask, 1.0f, 0.85f, 20));
 
         // Tools
 
@@ -116,7 +118,7 @@ public class LootTier1Industry extends BlockLootCase {
 
         // Specials
 
-        specialList.add(new ItemToSpawn(ItemsZp.gasmask, 1.0f, 0.85f, 12));
+        specialList.add(new ItemToSpawn(ItemsZp.gasmask, 1.0f, 0.85f, 16));
         specialList.add(new ItemToSpawn(Items.glowstone_dust, 4, 0.3f, 8));
         specialList.add(new ItemToSpawn(ItemsZp.chemicals1_a, 1, 1));
         specialList.add(new ItemToSpawn(ItemsZp.chemicals1_b, 1, 1));
@@ -124,7 +126,7 @@ public class LootTier1Industry extends BlockLootCase {
         specialList.add(new ItemToSpawn(ItemsZp.toxicwater_bucket, 1, 3));
         specialList.add(new ItemToSpawn(ItemsZp.blood_material, 1, 3));
         specialList.add(new ItemToSpawn(ItemsZp.acid, 1, 20));
-        specialList.add(new ItemToSpawn(ItemsZp.holywater, 1, 22));
+        specialList.add(new ItemToSpawn(ItemsZp.holywater, 1, 18));
         specialList.add(new ItemToSpawn(ItemsZp.tnt, 1, 2));
         specialList.add(new ItemToSpawn(ItemsZp.chemres, 1, 2));
         specialList.add(new ItemToSpawn(ItemsZp.electronic, 1, 8));

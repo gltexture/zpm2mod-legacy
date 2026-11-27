@@ -39,10 +39,10 @@ public class TitanGen implements IWorldGenerator {
                 int z = chunkZ * 16 + Main.rand.nextInt(16);
                 if (world.getBlock(x, y, z) == Blocks.stone) {
                     if (world.getBlock(x - 1, y, z).getMaterial() == Material.lava || world.getBlock(x + 1, y, z).getMaterial() == Material.lava || world.getBlock(x, y, z - 1).getMaterial() == Material.lava || world.getBlock(x, y, z + 1).getMaterial() == Material.lava || world.getBlock(x, y - 1, z).getMaterial() == Material.lava || world.getBlock(x, y + 1, z).getMaterial() == Material.lava) {
-                        world.setBlock(x, y, z, BlocksZp.titan_ore);
+                        world.setBlock(x, y, z, BlocksZp.titan_ore, 0, 2);
                     }
                 } else if (world.getBlock(x, y, z) == Blocks.lava) {
-                    world.setBlock(x, y, z, BlocksZp.titan_ore);
+                    world.setBlock(x, y, z, BlocksZp.titan_ore, 0, 2);
                 }
             }
         }

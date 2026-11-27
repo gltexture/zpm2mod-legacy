@@ -155,6 +155,7 @@ public class AIAttack extends EntityAIBase {
         }
     }
 
+    // JUST A SMALL PRANK :D
     private void tryOpenTrapDoor() {
         if (attacker.ticksExisted % 200 == 0) {
             int rotation = MathHelper.floor_double((double) (this.attacker.rotationYawHead * 4.0F / 360.0F) + 0.5D) & 3;

@@ -43,6 +43,7 @@ import ru.BouH_.utils.PluginUtils;
 import ru.BouH_.utils.SoundUtils;
 import ru.BouH_.weather.base.WeatherHandler;
 
+// THE 999999s COPY OF THE SAME LOGIC! REMAKE TODO
 public class EntityFlare extends EntityThrowableZPBase {
     public boolean canStartAirdrop;
     private double startY;

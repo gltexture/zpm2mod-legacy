@@ -159,6 +159,13 @@ public class EntityZombieSwamp extends AZombieBase {
         }
     }
 
+    /*
+    Initially, I drew inspiration from the Minecraft project "Survival Minecraft Extreme."
+     The original plan was to port its features to newer versions, but over time, ZP developed its own mechanics (which I also swiped from elsewhere).
+     Looking back now, I realize that ZP2 is absolute garbage; I hate the decisions I made in that mod... Honestly,
+      I have zero desire to keep working on any of this. it would be a miracle if I ever actually finished ZP3...
+     */
+
     protected void addRandomArmor() {
         if (super.addRandomBackpack()) {
             return;

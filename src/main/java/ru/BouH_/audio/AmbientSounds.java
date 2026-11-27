@@ -130,6 +130,9 @@ public final class AmbientSounds {
         return (Minecraft.getMinecraft().theWorld.provider.dimensionId == 2) != Minecraft.getMinecraft().theWorld.isDaytime();
     }
 
+    // SUPER PUPER SOUND SYS APPROACH
+    // I HATE THIS METHOD
+    // TODO: REMASTER
     public void updateSounds() {
         Minecraft mc = Minecraft.getMinecraft();
         EntityPlayerSP player = mc.thePlayer;
@@ -284,6 +287,10 @@ public final class AmbientSounds {
             this.curse.stopSound();
         }
     }
+
+
+    // I HATE THE METHODS BELOW
+
 
     private boolean checkBlock(World world, int x, int y, int z, boolean bypassGlass) {
         Block block = world.getBlock(x, y, z);

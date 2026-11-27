@@ -188,7 +188,7 @@ public class SubmarineStructure extends AStructure {
         }
 
         world.setBlock(posX, posY, posZ, block, meta, 2);
-        world.setBlockMetadataWithNotify(posX, posY, posZ, meta, 2);
+       // world.setBlockMetadataWithNotify(posX, posY, posZ, meta, 2);
     }
 
     private boolean checkRegion(World world, int minX, int minY, int minZ, int maxX, int maxY, int maxZ) {

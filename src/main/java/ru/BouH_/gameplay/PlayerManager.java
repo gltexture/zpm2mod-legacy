@@ -60,6 +60,7 @@ import ru.BouH_.entity.ieep.Hunger;
 import ru.BouH_.entity.ieep.PlayerMiscData;
 import ru.BouH_.entity.ieep.Thirst;
 import ru.BouH_.entity.zombie.AZombieBase;
+import ru.BouH_.fun.rockets.EntityMilGasRocket;
 import ru.BouH_.init.BlocksZp;
 import ru.BouH_.init.ItemsZp;
 import ru.BouH_.init.LootCasesZp;
@@ -80,7 +81,9 @@ import ru.BouH_.proxy.CommonProxy;
 import ru.BouH_.skills.SkillManager;
 import ru.BouH_.skills.SkillZp;
 import ru.BouH_.utils.EntityUtils;
+import ru.BouH_.world.generator.cities.CityType;
 import ru.BouH_.world.generator.cities.SpecialGenerator;
+import ru.BouH_.world.generator.save.WorldSaveCity;
 import ru.BouH_.world.type.WorldTypeCrazyZp;
 import ru.BouH_.world.type.WorldTypeZp;
 
@@ -88,6 +91,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+// TODO: REMASTER
+// FUTURE DEVS, I WON'T REMASTER THIS HARDCODED PEACE OF DESIGN :). YOU SHOULD DO THAT INSTEAD OF ME! SORRY
 public class PlayerManager {
     public static final Map<Item, Integer> foodAdditionalSaturationMap = new HashMap<>();
     public static final Map<Item, Float> meleeRangeBonus = new HashMap<>();
@@ -128,26 +133,48 @@ public class PlayerManager {
         meleeSpeedBonus.put(ItemsZp.cleaver, 18);
     }
 
+    // hardcoded achievements :)
     @SubscribeEvent
     public void onCraft(cpw.mods.fml.common.gameevent.PlayerEvent.ItemCraftedEvent ev) {
         if (!ev.player.worldObj.isRemote) {
             if (ev.crafting.getItem() != null) {
-                if (ev.crafting.getItem() == Item.getItemFromBlock(Blocks.crafting_table)) {
+                Item item = ev.crafting.getItem();
+
+                if (item == Item.getItemFromBlock(Blocks.crafting_table)) {
                     AchievementManager.instance.triggerAchievement(AchievementManager.instance.workbench, ev.player);
-                } else if (ev.crafting.getItem() == Item.getItemFromBlock(Blocks.furnace)) {
+                } else if (item == Item.getItemFromBlock(Blocks.furnace)) {
                     AchievementManager.instance.triggerAchievement(AchievementManager.instance.furnace, ev.player);
+                } else if (item == ItemsZp.gauss) {
+                    AchievementManager.instance.triggerAchievement(AchievementManager.instance.gauss1, ev.player);
+                } else if (item == ItemsZp.gauss2) {
+                    AchievementManager.instance.triggerAchievement(AchievementManager.instance.gauss2, ev.player);
+                } else if (item == ItemsZp._nuclearRocket) {
+                    AchievementManager.instance.triggerAchievement(AchievementManager.instance.nuclear, ev.player);
+                } else if (item == ItemsZp.elite_crossbow) {
+                    AchievementManager.instance.triggerAchievement(AchievementManager.instance.eliteCrossbow, ev.player);
+                } else if (item == Item.getItemFromBlock(BlocksZp.concrete) || item == Item.getItemFromBlock(BlocksZp.concrete2) || item == Item.getItemFromBlock(BlocksZp.concrete_green) || item == Item.getItemFromBlock(BlocksZp.concreteStairs)) {
+                    AchievementManager.instance.triggerAchievement(AchievementManager.instance.concrete, ev.player);
                 }
             }
         }
     }
 
+    // TODO remaster this stupid hardcoded system
+    private static final long MILITARY_STRIKE_INTERVAL = 800;
+    private static final long MILITARY_STRIKE_COOLDOWN = 10000L;
+    private static final float MILITARY_STRIKE_CHANCE = 0.3F;
+    private static final int MILITARY_CITY_RANGE = 256;
+
     @SubscribeEvent
     public void onTick(TickEvent.PlayerTickEvent ev) {
-        if (ev.phase == TickEvent.Phase.END) {
-            if (!ev.player.worldObj.isRemote) {
+        if (!ev.player.worldObj.isRemote) {
+            if (ev.phase == TickEvent.Phase.END) {
                 PlayerMiscData playerMiscData = PlayerMiscData.getPlayerData(ev.player);
                 if (ev.player.inventory.hasItem(ItemsZp.uran_material) || ev.player.inventory.hasItem(Item.getItemFromBlock(BlocksZp.uranium))) {
                     AchievementManager.instance.triggerAchievement(AchievementManager.instance.uranium, ev.player);
+                }
+                if (ev.player.inventory.hasItem(ItemsZp.bio_weapon)) {
+                    AchievementManager.instance.triggerAchievement(AchievementManager.instance.bioWeapon, ev.player);
                 }
                 if (ev.player.inventory.hasItem(Items.iron_ingot)) {
                     AchievementManager.instance.triggerAchievement(AchievementManager.instance.iron, ev.player);
@@ -158,14 +185,31 @@ public class PlayerManager {
                 if (ev.player.inventory.hasItem(ItemsZp.steel_ingot)) {
                     AchievementManager.instance.triggerAchievement(AchievementManager.instance.steel, ev.player);
                 }
-                if (SpecialGenerator.instance.isPointInsideCityRange(ev.player.worldObj, null, MathHelper.floor_double(ev.player.posX), MathHelper.floor_double(ev.player.posZ), 312)) {
+                if (SpecialGenerator.instance.isPointInsideCityRange(ev.player.worldObj, CityType.COMMON, MathHelper.floor_double(ev.player.posX), MathHelper.floor_double(ev.player.posZ), 312)) {
                     AchievementManager.instance.triggerAchievement(AchievementManager.instance.city, ev.player);
+                } else if (SpecialGenerator.instance.isPointInsideCityRange(ev.player.worldObj, CityType.INDUSTRY, MathHelper.floor_double(ev.player.posX), MathHelper.floor_double(ev.player.posZ), 312)) {
+                    AchievementManager.instance.triggerAchievement(AchievementManager.instance.industryZone, ev.player);
+                } else if (SpecialGenerator.instance.isPointInsideCityRange(ev.player.worldObj, CityType.MILITARY, MathHelper.floor_double(ev.player.posX), MathHelper.floor_double(ev.player.posZ), 312)) {
+                    AchievementManager.instance.triggerAchievement(AchievementManager.instance.militaryZone, ev.player);
                 }
                 if (playerMiscData.getZombiesKilled() >= 500) {
                     AchievementManager.instance.triggerAchievement(AchievementManager.instance.antiZombie, ev.player);
                 }
                 if (ev.player.inventory.armorInventory[0] != null && ev.player.inventory.armorInventory[1] != null && ev.player.inventory.armorInventory[2] != null && ev.player.inventory.armorInventory[3] != null) {
                     AchievementManager.instance.triggerAchievement(AchievementManager.instance.armored, ev.player);
+                }
+
+                if (ev.player.inventory.armorInventory[0] != null && ev.player.inventory.armorInventory[1] != null && ev.player.inventory.armorInventory[2] != null && ev.player.inventory.armorInventory[3] != null) {
+                    Item helmet = ev.player.inventory.armorInventory[3].getItem();
+                    Item chestplate = ev.player.inventory.armorInventory[2].getItem();
+                    Item leggings = ev.player.inventory.armorInventory[1].getItem();
+                    Item boots = ev.player.inventory.armorInventory[0].getItem();
+                    if (helmet == ItemsZp.rad_helmet && chestplate == ItemsZp.rad_chestplate && leggings == ItemsZp.rad_leggings && boots == ItemsZp.rad_boots) {
+                        AchievementManager.instance.triggerAchievement(AchievementManager.instance.radArmor, ev.player);
+                    }
+                    if (chestplate == ItemsZp.rotten_chestplate && leggings == ItemsZp.rotten_leggings && boots == ItemsZp.rotten_boots) {
+                        AchievementManager.instance.triggerAchievement(AchievementManager.instance.rottenArmor, ev.player);
+                    }
                 }
                 if (SpecialGenerator.getTerType(ev.player.worldObj) instanceof WorldTypeZp || SpecialGenerator.getTerType(ev.player.worldObj) instanceof WorldTypeCrazyZp) {
                     AchievementManager.instance.triggerAchievement(AchievementManager.instance.enterWorld, ev.player);
@@ -175,6 +219,48 @@ public class PlayerManager {
                 }
                 if (!ev.player.capabilities.isCreativeMode) {
                     this.updateStats(ev.player);
+                }
+            } else {
+                if (WorldManager.instance.serverWorldTickTime != 0) {
+                    return;
+                }
+                EntityPlayer player = ev.player;
+                World world = player.worldObj;
+
+                long totalTime = world.getTotalWorldTime();
+                long worldTime = world.getWorldTime() % 24000L;
+
+                if (worldTime >= 12000L) {
+                    return;
+                }
+
+                if (totalTime % MILITARY_STRIKE_INTERVAL != 0L) {
+                    return;
+                }
+
+                WorldSaveCity.CityInfo cityInfo = SpecialGenerator.instance.getCityInfo(world, CityType.MILITARY, MathHelper.floor_double(player.posX), MathHelper.floor_double(player.posZ), MILITARY_CITY_RANGE);
+
+                if (cityInfo == null) {
+                    return;
+                }
+
+                if (cityInfo.getLastMilitaryStrikeCd() == totalTime) {
+                    return;
+                }
+
+                if (totalTime - cityInfo.getLastMilitaryStrikeCd() < MILITARY_STRIKE_COOLDOWN) {
+                    return;
+                }
+
+                if (world.rand.nextFloat() >= MILITARY_STRIKE_CHANCE) {
+                    return;
+                }
+                EntityMilGasRocket rocket = new EntityMilGasRocket(world, cityInfo.getX() + 0.5D, 512.0D, cityInfo.getZ() + 0.5D);
+                if (world.spawnEntityInWorld(rocket)) {
+                    cityInfo.setLastMilitaryStrikeCd(totalTime);
+                    if (WorldSaveCity.getStorage(world) != null) {
+                        WorldSaveCity.getStorage(world).markDirty();
+                    }
                 }
             }
         }
@@ -328,6 +414,21 @@ public class PlayerManager {
         }
     }
 
+    // :)
+    @SubscribeEvent
+    public void onPlayerLoggedIn(cpw.mods.fml.common.gameevent.PlayerEvent.PlayerLoggedInEvent event) {
+        EntityPlayer player = event.player;
+        if (player.worldObj.isRemote) {
+            return;
+        }
+        if (player.worldObj.getWorldInfo().getTerrainType() == CommonProxy.worldTypeZpPhys) {
+            ChatComponentTranslation message = new ChatComponentTranslation("message.zp.physical_world_warning");
+            message.getChatStyle().setColor(EnumChatFormatting.YELLOW);
+            player.addChatMessage(message);
+        }
+    }
+
+    // yep
     @SubscribeEvent
     public void connectEvent(cpw.mods.fml.common.gameevent.PlayerEvent.PlayerLoggedInEvent ev) {
         if (ConfigZp.enableKitStart) {
@@ -838,7 +939,7 @@ public class PlayerManager {
                             ev.drops.add(new ItemStack(Items.wheat_seeds));
                         }
                     }
-                    PlayerMiscData.getPlayerData(ev.harvester).getSkillProgressProfiler().addProgress(SkillManager.instance.farmer, ev.harvester, 0.0375f);
+                    PlayerMiscData.getPlayerData(ev.harvester).getSkillProgressProfiler().addProgress(SkillManager.instance.farmer, ev.harvester, 0.00375f);
                 }
             } else if (ev.block instanceof BlockStem) {
                 ev.drops.clear();
@@ -1097,6 +1198,15 @@ public class PlayerManager {
                 Item item = ev.item.getItem();
                 if (item == ItemsZp.coke || item == ItemsZp.heroin || item == ItemsZp.meth) {
                     AchievementManager.instance.triggerAchievement(AchievementManager.instance.dope, ev.entityPlayer);
+                }
+                if (item == ItemsZp.bichok) {
+                    AchievementManager.instance.triggerAchievement(AchievementManager.instance.bichki, ev.entityPlayer);
+                }
+                if (item == ItemsZp.steroid) {
+                    AchievementManager.instance.triggerAchievement(AchievementManager.instance.steroid, ev.entityPlayer);
+                }
+                if (item == ItemsZp.rotten_apple) {
+                    AchievementManager.instance.triggerAchievement(AchievementManager.instance.badApple, ev.entityPlayer);
                 }
                 if (item == ItemsZp.mutton || item == Items.chicken || item == Items.fish || item == Items.beef || item == Items.porkchop || (item instanceof FoodWaterFish && !((FoodWaterFish) item).cantPoisonPlayer(ev.item))) {
                     ev.entityPlayer.addPotionEffect((new PotionEffect(17, 2400)));

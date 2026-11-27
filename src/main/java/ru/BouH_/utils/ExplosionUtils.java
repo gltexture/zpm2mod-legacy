@@ -20,26 +20,46 @@
 
 package ru.BouH_.utils;
 
+import com.bloodnbonesgaming.blockphysics.BlockPhysics;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.world.Explosion;
 import net.minecraft.world.World;
 import ru.BouH_.misc.ExplosionThermobaricZp;
 import ru.BouH_.misc.ExplosionZp;
 
+// BUGGY CRASHY COMPAT CLASS
 public class ExplosionUtils {
+
     public static void makeExplosion(World world, EntityPlayer player, Entity entity, double posX, double posY, double posZ, float scale, boolean isFlaming, boolean isSmoking, boolean doExplosionB) {
-        ExplosionZp explosion = new ExplosionZp(world, player, entity, posX, posY + (double) (entity.height / 16.0F), posZ, scale);
+        Explosion explosion;
+        if (BlockPhysics.ENABLE_PHYSICS(world)) {
+            explosion = new Explosion(world, entity, posX, posY + (double) (entity.height / 16.0F), posZ, scale);
+            doExplosionB = true;
+        } else {
+            explosion = new ExplosionZp(world, player, entity, posX, posY + (double) (entity.height / 16.0F), posZ, scale);
+        }
         explosion.isFlaming = isFlaming;
         explosion.isSmoking = isSmoking;
         explosion.doExplosionA();
-        explosion.doExplosionB(doExplosionB);
+        if (doExplosionB) {
+            explosion.doExplosionB(true);
+        }
     }
 
     public static void makeExplosionThermobaric(World world, EntityPlayer player, Entity entity, double posX, double posY, double posZ, float scale, boolean doExplosionB) {
-        ExplosionThermobaricZp explosion = new ExplosionThermobaricZp(world, player, entity, posX, posY + (double) (entity.height / 16.0F), posZ, scale);
+        Explosion explosion;
+        if (BlockPhysics.ENABLE_PHYSICS(world)) {
+            explosion = new Explosion(world, entity, posX, posY + (double) (entity.height / 16.0F), posZ, scale);
+            doExplosionB = true;
+        } else {
+            explosion = new ExplosionThermobaricZp(world, player, entity, posX, posY + (double) (entity.height / 16.0F), posZ, scale);
+        }
         explosion.isFlaming = true;
         explosion.isSmoking = true;
         explosion.doExplosionA();
-        explosion.doExplosionB(doExplosionB);
+        if (doExplosionB) {
+            explosion.doExplosionB(true);
+        }
     }
 }

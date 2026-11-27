@@ -52,7 +52,7 @@ public class LootTier1MegaCity extends BlockLootCase {
 
     static {
         lootManagerSet.add(new LootSpawnManager(LootTier1MegaCity.gunList, 1, 3));
-        lootManagerSet.add(new LootSpawnManager(LootTier1MegaCity.ammoList, 1, 2, 0.1f, 3));
+        lootManagerSet.add(new LootSpawnManager(LootTier1MegaCity.ammoList, 1, 2, 0.1f, 4));
         lootManagerSet.add(new LootSpawnManager(LootTier1MegaCity.medList, 1, 3));
         lootManagerSet.add(new LootSpawnManager(LootTier1MegaCity.specialList, 1, 6));
         lootManagerSet.add(new LootSpawnManager(LootTier1MegaCity.toolList, 1, 3, 0.03f, 16));
@@ -221,8 +221,8 @@ public class LootTier1MegaCity extends BlockLootCase {
         blockList.add(new ItemToSpawn(Item.getItemFromBlock(Blocks.cobblestone), 16, 0.82f, 17));
         blockList.add(new ItemToSpawn(Item.getItemFromBlock(Blocks.torch), 4, 0.82f, 22));
         blockList.add(new ItemToSpawn(Item.getItemFromBlock(BlocksZp.torch2), 8, 0.82f, 10));
-        blockList.add(new ItemToSpawn(Item.getItemFromBlock(BlocksZp.fortified_cobble), 2, 0.5f, 2));
-        blockList.add(new ItemToSpawn(Item.getItemFromBlock(BlocksZp.wooden_stakes), 3, 0.5f, 2));
+        blockList.add(new ItemToSpawn(Item.getItemFromBlock(BlocksZp.fortified_scrap_wood), 2, 0.5f, 2));
+        blockList.add(new ItemToSpawn(Item.getItemFromBlock(BlocksZp.scrap_stakes), 3, 0.5f, 2));
     }
 
     public LootTier1MegaCity(int p_i45397_1_) {

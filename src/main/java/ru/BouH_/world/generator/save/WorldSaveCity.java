@@ -25,13 +25,13 @@ import net.minecraft.world.World;
 import net.minecraft.world.WorldSavedData;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import ru.BouH_.Main;
 import ru.BouH_.world.generator.cities.CityType;
 import ru.BouH_.world.generator.cities.SpecialGenerator;
 
 import java.io.*;
 import java.util.HashSet;
 
+// UNSAFE SHIT
 public class WorldSaveCity extends WorldSavedData {
     private static final Logger log = LogManager.getLogger(WorldSaveCity.class);
 
@@ -86,12 +86,23 @@ public class WorldSaveCity extends WorldSavedData {
         private final int x;
         private final int z;
         private final CityType cityType;
+        private long lastMilitaryStrikeCd;
 
         public CityInfo(CityType cityType, int dim, int x, int z) {
             this.cityType = cityType;
             this.dim = dim;
             this.x = x;
             this.z = z;
+            this.lastMilitaryStrikeCd = 0;
+        }
+
+        public long getLastMilitaryStrikeCd() {
+            return this.lastMilitaryStrikeCd;
+        }
+
+        public CityInfo setLastMilitaryStrikeCd(long lastMilitaryStrikeCd) {
+            this.lastMilitaryStrikeCd = lastMilitaryStrikeCd;
+            return this;
         }
 
         public CityType getCityType() {

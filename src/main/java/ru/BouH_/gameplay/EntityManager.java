@@ -73,6 +73,8 @@ import ru.BouH_.entity.ieep.PlayerMiscData;
 import ru.BouH_.entity.ieep.Thirst;
 import ru.BouH_.entity.particle.EntityParticleColoredCloud;
 import ru.BouH_.entity.particle.EntityParticleNausea;
+import ru.BouH_.entity.projectile.EntityBioWGasSource;
+import ru.BouH_.entity.projectile.EntityGasSource;
 import ru.BouH_.entity.projectile.EntityGrenadeGas;
 import ru.BouH_.entity.zombie.*;
 import ru.BouH_.gameplay.client.ClientHandler;
@@ -105,6 +107,8 @@ import ru.BouH_.weather.managers.WeatherRainManager;
 import java.util.List;
 
 
+// TODO: REMASTER
+// FUTURE DEVS, I WON'T REMASTER THIS HARDCODED PEACE OF DESIGN :). YOU SHOULD DO THAT INSTEAD OF ME! SORRY
 public class EntityManager {
     private int clientMaskCd;
 
@@ -385,6 +389,38 @@ public class EntityManager {
                     ent.setDead();
                 }
             }
+
+            boolean flag = true;
+            
+            if (EntityUtils.isInBlock(ent, FluidsZp.acidblock)) {
+                if (!(ent instanceof EntityPlayer && EntityUtils.isInArmor(ent, ItemsZp.indcostume_helmet, ItemsZp.indcostume_chestplate, ItemsZp.indcostume_leggings, ItemsZp.indcostume_boots))) {
+                    ent.getEntityData().setInteger("acid", ent.getEntityData().getInteger("acid") + 1);
+                    ent.attackEntityFrom(DamageSourceZp.acid, 1);
+                    if (!ent.worldObj.isRemote) {
+                        ent.getEntityData().setInteger("toxin", Math.min(ent.getEntityData().getInteger("toxin") + 1, 300));
+                        flag = false;
+                    }
+                } else if (ent.ticksExisted % 40 == 0) {
+                    ((EntityPlayer) ent).inventory.damageArmor(4);
+                }
+            }
+
+            if (ent.worldObj.getBiomeGenForCoords(x, z) == CommonProxy.biome_acid || EntityUtils.isInBlock(ent, BlocksZp.acidCloud)) {
+                if (!(ent instanceof EntityPlayer && EntityUtils.isInArmor(ent, ItemsZp.indcostume_helmet, ItemsZp.indcostume_chestplate, ItemsZp.indcostume_leggings, ItemsZp.indcostume_boots))) {
+                    if (ent.ticksExisted % 8 == 0) {
+                        ent.getEntityData().setInteger("acid", ent.getEntityData().getInteger("acid") + 1);
+                    }
+                    if (!ent.worldObj.isRemote) {
+                        if (ent.ticksExisted % 2 == 0) {
+                            ent.getEntityData().setInteger("toxin", Math.min(ent.getEntityData().getInteger("toxin") + 1, 300));
+                        }
+                        flag = false;
+                    }
+                } else if (ent.ticksExisted % 40 == 0) {
+                    ((EntityPlayer) ent).inventory.damageArmor(4);
+                }
+            }
+
             if (ent instanceof AZombieBase) {
                 if (!ent.worldObj.isRemote) {
                     AZombieBase aZombieBase = (AZombieBase) ent;
@@ -394,14 +430,16 @@ public class EntityManager {
                         aZombieBase.setModifierId(2);
                     }
                 }
+                if (this.isEntityInBioGasRange(ent)) {
+                    ent.getEntityData().setInteger("holy", ent.getEntityData().getInteger("holy") + 1);
+                }
             } else {
-                boolean flag = true;
                 if (EntityUtils.isInBlock(ent, BlocksZp.gas) || ent.worldObj.getBiomeGenForCoords(x, z) == CommonProxy.biome_gas || this.isEntityInGasGrenadeRange(ent)) {
                     boolean flag1 = EntityUtils.isInArmor(ent, ItemsZp.gasmask, null, null, null);
                     boolean flag2 = EntityUtils.isInArmor(ent, ItemsZp.rad_helmet, null, null, null) || EntityUtils.isInArmor(ent, ItemsZp.indcostume_helmet, null, null, null);
                     if (ent instanceof EntityPlayer && (flag1 || flag2)) {
                         EntityPlayer entityPlayer = (EntityPlayer) ent;
-                        if (entityPlayer.ticksExisted % (flag1 ? 80 : 20) == 0) {
+                        if (entityPlayer.ticksExisted % (flag1 ? 140 : 60) == 0) {
                             entityPlayer.getCurrentArmor(3).damageItem(1, entityPlayer);
                             if (entityPlayer.getCurrentArmor(3).stackSize <= 0) {
                                 entityPlayer.inventory.armorInventory[3] = null;
@@ -410,22 +448,10 @@ public class EntityManager {
                     } else {
                         if (!ent.worldObj.isRemote) {
                             ent.getEntityData().setInteger("toxin", Math.min(ent.getEntityData().getInteger("toxin") + 1, 300));
-                            ent.addPotionEffect(new PotionEffect(19, 300));
-                            ent.addPotionEffect(new PotionEffect(9, 300));
+                            ent.addPotionEffect(new PotionEffect(17, 2400, 2));
+                            ent.addPotionEffect(new PotionEffect(9, 2400));
                             flag = false;
                         }
-                    }
-                }
-                if (EntityUtils.isInBlock(ent, FluidsZp.acidblock)) {
-                    if (!(ent instanceof EntityPlayer && EntityUtils.isInArmor(ent, ItemsZp.indcostume_helmet, ItemsZp.indcostume_chestplate, ItemsZp.indcostume_leggings, ItemsZp.indcostume_boots))) {
-                        ent.getEntityData().setInteger("acid", ent.getEntityData().getInteger("acid") + 1);
-                        ent.attackEntityFrom(DamageSourceZp.acid, 1);
-                        if (!ent.worldObj.isRemote) {
-                            ent.getEntityData().setInteger("toxin", Math.min(ent.getEntityData().getInteger("toxin") + 1, 300));
-                            flag = false;
-                        }
-                    } else if (ent.ticksExisted % 40 == 0) {
-                        ((EntityPlayer) ent).inventory.damageArmor(4);
                     }
                 }
                 if (EntityUtils.isInBlock(ent, FluidsZp.toxicwater_block)) {
@@ -435,21 +461,6 @@ public class EntityManager {
                             flag = false;
                         }
                     } else if (ent.ticksExisted % 60 == 0) {
-                        ((EntityPlayer) ent).inventory.damageArmor(4);
-                    }
-                }
-                if (ent.worldObj.getBiomeGenForCoords(x, z) == CommonProxy.biome_acid || EntityUtils.isInBlock(ent, BlocksZp.acidCloud)) {
-                    if (!(ent instanceof EntityPlayer && EntityUtils.isInArmor(ent, ItemsZp.indcostume_helmet, ItemsZp.indcostume_chestplate, ItemsZp.indcostume_leggings, ItemsZp.indcostume_boots))) {
-                        if (ent.ticksExisted % 8 == 0) {
-                            ent.getEntityData().setInteger("acid", ent.getEntityData().getInteger("acid") + 1);
-                        }
-                        if (!ent.worldObj.isRemote) {
-                            if (ent.ticksExisted % 2 == 0) {
-                                ent.getEntityData().setInteger("toxin", Math.min(ent.getEntityData().getInteger("toxin") + 1, 300));
-                            }
-                            flag = false;
-                        }
-                    } else if (ent.ticksExisted % 40 == 0) {
                         ((EntityPlayer) ent).inventory.damageArmor(4);
                     }
                 }
@@ -504,7 +515,7 @@ public class EntityManager {
                     this.spawnParticlesHoly(ent);
                 }
                 if (ent instanceof AZombieBase) {
-                    ent.attackEntityFrom(DamageSource.generic, 15);
+                    ent.attackEntityFrom(DamageSource.generic, 5);
                 } else {
                     ent.heal(1.0f);
                 }
@@ -586,14 +597,77 @@ public class EntityManager {
     }
 
     @SuppressWarnings("unchecked")
-    private boolean isEntityInGasGrenadeRange(EntityLivingBase entityLivingBase) {
-        List<EntityGrenadeGas> list = entityLivingBase.worldObj.selectEntitiesWithinAABB(EntityGrenadeGas.class, entityLivingBase.boundingBox.expand(4, 4, 4), new IEntitySelector() {
-            @Override
-            public boolean isEntityApplicable(Entity p_82704_1_) {
-                return ((EntityGrenadeGas) p_82704_1_).isStarted();
+    private boolean isEntityInBioGasRange(EntityLivingBase entityLivingBase) {
+        if (entityLivingBase instanceof EntityPlayer) {
+            EntityPlayer player = (EntityPlayer) entityLivingBase;
+
+            if (player.capabilities.isCreativeMode) {
+                return false;
             }
-        });
-        return !list.isEmpty();
+        }
+
+        World world = entityLivingBase.worldObj;
+        final double BIO_RADIUS_X = 20.0D;
+        final double BIO_RADIUS_Y = 16.0D;
+        final double BIO_RADIUS_Z = 20.0D;
+
+        List<EntityBioWGasSource> sources = world.getEntitiesWithinAABB(EntityBioWGasSource.class, entityLivingBase.boundingBox.expand(BIO_RADIUS_X, BIO_RADIUS_Y, BIO_RADIUS_Z));
+        for (EntityBioWGasSource source : sources) {
+            AxisAlignedBB aabb = AxisAlignedBB.getBoundingBox(
+                    source.posX - BIO_RADIUS_X,
+                    source.posY - BIO_RADIUS_Y,
+                    source.posZ - BIO_RADIUS_Z,
+                    source.posX + BIO_RADIUS_X,
+                    source.posY + BIO_RADIUS_Y,
+                    source.posZ + BIO_RADIUS_Z
+            );
+
+            if (aabb.intersectsWith(entityLivingBase.boundingBox)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    @SuppressWarnings("unchecked")
+    private boolean isEntityInGasGrenadeRange(EntityLivingBase entityLivingBase) {
+        if (entityLivingBase instanceof EntityPlayer) {
+            EntityPlayer entityplayer = (EntityPlayer) entityLivingBase;
+            if (entityplayer.capabilities.isCreativeMode) {
+                return false;
+            }
+        }
+        World world = entityLivingBase.worldObj;
+        List<EntityGrenadeGas> grenades = world.selectEntitiesWithinAABB(EntityGrenadeGas.class, entityLivingBase.boundingBox.expand(4, 4, 4),
+                new IEntitySelector() {
+                    @Override
+                    public boolean isEntityApplicable(Entity entity) {
+                        return ((EntityGrenadeGas) entity).isStarted();
+                    }
+                }
+        );
+        if (!grenades.isEmpty()) {
+            return true;
+        }
+        List<EntityGasSource> sources = world.getEntitiesWithinAABB(EntityGasSource.class, entityLivingBase.boundingBox.expand(71.0D, 32.0D, 71.0D));
+        for (EntityGasSource source : sources) {
+            final double GAS_RADIUS_X = 100.0D;
+            final double GAS_RADIUS_Y = 48.0D;
+            final double GAS_RADIUS_Z = 100.0D;
+            AxisAlignedBB aabb = AxisAlignedBB.getBoundingBox(
+                    source.posX - GAS_RADIUS_X,
+                    source.posY - GAS_RADIUS_Y,
+                    source.posZ - GAS_RADIUS_Z,
+                    source.posX + GAS_RADIUS_X,
+                    source.posY + GAS_RADIUS_Y,
+                    source.posZ + GAS_RADIUS_Z
+            );
+            if (aabb.intersectsWith(entityLivingBase.boundingBox)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @SideOnly(Side.CLIENT)

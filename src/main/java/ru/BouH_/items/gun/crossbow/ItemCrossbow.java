@@ -32,6 +32,8 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.IIcon;
 import ru.BouH_.Main;
+import ru.BouH_.entity.projectile.EliteArrow2;
+import ru.BouH_.init.ItemsZp;
 import ru.BouH_.items.gun.ammo.AAmmo;
 import ru.BouH_.items.gun.base.AGunBase;
 import ru.BouH_.utils.RenderUtils;
@@ -57,13 +59,20 @@ public class ItemCrossbow extends AGunBase {
 
     @Override
     public void makeShot(EntityPlayer player, float rotationPitch, float rotationYaw, boolean scoping) {
-        EntityArrow arrow = new EntityArrow(player.worldObj, player, 2.6f);
+        EntityArrow arrow;
+        if (this == ItemsZp.elite_crossbow) {
+            arrow = new EliteArrow2(player.worldObj, player, 3.0f);
+        } else {
+            arrow = new EntityArrow(player.worldObj, player, 2.6f);
+        }
         ItemStack stack = player.getHeldItem();
         arrow.setIsCritical(true);
         arrow.getEntityData().setBoolean("stronger", true);
 
         int k = EnchantmentHelper.getEnchantmentLevel(Enchantment.power.effectId, stack);
-
+        if (this == ItemsZp.elite_crossbow) {
+            k += 2;
+        }
         if (k > 0) {
             arrow.setDamage(arrow.getDamage() + (double) k * 0.5D + 0.5D);
         }
@@ -99,8 +108,13 @@ public class ItemCrossbow extends AGunBase {
 
     @SideOnly(Side.CLIENT)
     public void registerIcons(IIconRegister register) {
-        this.icon = register.registerIcon(Main.MODID + ":crossbow_0");
-        this.icon2 = register.registerIcon(Main.MODID + ":crossbow_1");
+        if (this == ItemsZp.elite_crossbow) {
+            this.icon = register.registerIcon(Main.MODID + ":elite_crossbow_0");
+            this.icon2 = register.registerIcon(Main.MODID + ":elite_crossbow_1");
+        } else {
+            this.icon = register.registerIcon(Main.MODID + ":crossbow_0");
+            this.icon2 = register.registerIcon(Main.MODID + ":crossbow_1");
+        }
     }
 
     @SideOnly(Side.CLIENT)

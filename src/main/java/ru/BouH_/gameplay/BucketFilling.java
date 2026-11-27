@@ -39,8 +39,10 @@ import ru.BouH_.network.packets.particles.ParticleItemCrack;
 import ru.BouH_.utils.PluginUtils;
 
 public class BucketFilling {
+    // SINGLETON? JUST FOR 1 POTENTIAL STATIC METHOD? GREAT!
     public static BucketFilling instance = new BucketFilling();
 
+    // 100% GENIOUS CODE(NO)
     @SubscribeEvent
     public void onBucketFill(FillBucketEvent ev) {
         int i = ev.target.blockX;

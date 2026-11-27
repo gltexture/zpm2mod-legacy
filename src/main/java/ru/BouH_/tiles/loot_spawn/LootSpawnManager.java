@@ -70,17 +70,17 @@ public class LootSpawnManager {
                 list.add(lsp);
             }
         }
-        if (list.size() == 100) {
-            ItemToSpawn il = list.get(rand.nextInt(100));
+        //if (list.size() == 100) {
+            ItemToSpawn il = list.get(rand.nextInt(list.size()));
             ItemStack stack = il.getItemStack(il.getItem());
             if (stack == null) {
                 FMLLog.info("NULL STACK ");
             }
             return stack;
-        } else {
-            FMLLog.info("Wrong list size, " + list.size() + "/100 " + list.get(0).getItem().getUnlocalizedName());
-        }
-        return null;
+        //} else {
+        //    FMLLog.info("Wrong list size, " + list.size() + "/100 " + list.get(0).getItem().getUnlocalizedName());
+        //}
+        //return null;
     }
 
     public void spawnRandomItem(TileEntityChest tile) {

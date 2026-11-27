@@ -55,6 +55,7 @@ import static net.minecraftforge.event.terraingen.InitMapGenEvent.EventType.RAVI
 import static net.minecraftforge.event.terraingen.InitMapGenEvent.EventType.SCATTERED_FEATURE;
 import static net.minecraftforge.event.terraingen.PopulateChunkEvent.Populate.EventType.*;
 
+// A RANDOM COPY CLASS
 public class ChunkProviderZp implements IChunkProvider
 {
     /** RNG. */

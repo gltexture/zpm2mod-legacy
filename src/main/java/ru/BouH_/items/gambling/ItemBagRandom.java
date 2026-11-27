@@ -18,7 +18,7 @@
  *
  */
 
-package ru.BouH_.items.cases;
+package ru.BouH_.items.gambling;
 
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.EnumAction;
@@ -32,8 +32,8 @@ import ru.BouH_.tiles.loot_spawn.LootSpawnManager;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ItemFishIronCrate extends Item {
-    public ItemFishIronCrate(String unlocalizedName) {
+public class ItemBagRandom extends Item {
+    public ItemBagRandom(String unlocalizedName) {
         this.setUnlocalizedName(unlocalizedName);
 
     }
@@ -52,18 +52,20 @@ public class ItemFishIronCrate extends Item {
     }
 
     public ItemStack onItemUseFinish(ItemStack stack, World world, EntityPlayer player) {
+        ItemStack startStack = null;
         if (!world.isRemote) {
             player.getEntityData().setInteger("cdThrow", 20);
             player.worldObj.playSoundAtEntity(player, Main.MODID + ":cloth", 1.0F, 0.9f + Main.rand.nextFloat() * 0.1f);
-            for (int i = 0; i < Main.rand.nextInt(2) + 3; i++) {
-                float f1 = Main.rand.nextFloat();
-                List<LootSpawnManager> list = new ArrayList<>(f1 <= 0.1f ? EnumLootGroups.Tier1Police.getLSP() : f1 <= 0.25f ? EnumLootGroups.Tier2Ammo.getLSP() : f1 <= 0.4f ? EnumLootGroups.Tier2Medicine.getLSP() : f1 <= 0.7f ? EnumLootGroups.Tier2Industry.getLSP() : EnumLootGroups.Tier1Military.getLSP());
+            for (int i = 0; i < 36; i++) {
+                List<LootSpawnManager> list = new ArrayList<>(EnumLootGroups.getLootGroupById(Main.rand.nextInt(EnumLootGroups.values().length)).getLSP());
                 ItemStack itemStack = list.get(Main.rand.nextInt(list.size())).getRandomItemStack();
-                if (!player.inventory.addItemStackToInventory(itemStack)) {
-                    player.entityDropItem(itemStack, 1.0f);
+                if (player.inventory.currentItem == i) {
+                    startStack = itemStack;
+                } else {
+                    player.inventory.setInventorySlotContents(i, itemStack);
                 }
             }
         }
-        return null;
+        return startStack;
     }
 }

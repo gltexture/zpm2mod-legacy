@@ -56,7 +56,7 @@ public class EntityWog25 extends EntityThrowableZPBase {
 
     public void explode() {
         EntityPlayer player = this.getThrower() instanceof EntityPlayer ? (EntityPlayer) this.getThrower() : null;
-        ExplosionUtils.makeExplosion(this.worldObj, player, this, this.posX, this.posY + (double) (this.height / 16.0F), this.posZ, 6.0f, false, true, false);
+        ExplosionUtils.makeExplosion(this.worldObj, player, this, this.posX, this.posY + (double) (this.height / 16.0F), this.posZ, 8.0f, true, true, false);
         this.setDead();
     }
 

@@ -31,6 +31,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Set;
 
+// SUPER UNOPTIMIZED SHIT!!!!!!!! REMAKE TODO
 public class StructureHolder implements Serializable {
     public static HashMap<String, StructureHolder> cache = new HashMap<>();
     

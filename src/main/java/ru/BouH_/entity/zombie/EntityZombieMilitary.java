@@ -47,7 +47,7 @@ import ru.BouH_.utils.ExplosionUtils;
 import ru.BouH_.utils.SoundUtils;
 
 public class EntityZombieMilitary extends AZombieBase {
-    private final Item baseItem = ItemsZp.tnt;
+    private static final Item baseItem = ItemsZp.tnt;
     private int explodeTicks;
 
     @SuppressWarnings("unchecked")
@@ -112,7 +112,7 @@ public class EntityZombieMilitary extends AZombieBase {
         } else {
             World world = this.worldObj;
             ItemStack stack = this.getHeldItem();
-            if (stack != null && stack.getItem() == this.baseItem) {
+            if (stack != null && stack.getItem() == baseItem) {
                 if (!flag) {
                     if (this.isEntityAlive()) {
                         if (this.ticksExisted % 20 == 0 && this.getAttackTarget() != null && this.getAttackTarget().isEntityAlive() && this.getAttackTarget() instanceof EntityPlayer) {
@@ -146,7 +146,7 @@ public class EntityZombieMilitary extends AZombieBase {
         ItemStack stack1 = super.onEaten(stack);
         if (stack1 == null) {
             this.equipmentDropChances[0] = 0.0F;
-            return new ItemStack(this.baseItem);
+            return new ItemStack(baseItem);
         }
         return stack1;
     }
@@ -196,7 +196,7 @@ public class EntityZombieMilitary extends AZombieBase {
     }
 
     public IEntityLivingData onSpawnWithEgg(IEntityLivingData p_110161_1_) {
-        this.setCurrentItemOrArmor(0, new ItemStack(this.baseItem));
+        this.setCurrentItemOrArmor(0, new ItemStack(baseItem));
         this.equipmentDropChances[0] = 0.0F;
         return super.onSpawnWithEgg(p_110161_1_);
     }

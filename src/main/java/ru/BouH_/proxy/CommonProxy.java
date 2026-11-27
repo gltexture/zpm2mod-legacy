@@ -71,6 +71,7 @@ import ru.BouH_.world.generator.StructureGenerator;
 import ru.BouH_.world.generator.cities.SpecialGenerator;
 import ru.BouH_.world.type.WorldTypeCrazyZp;
 import ru.BouH_.world.type.WorldTypeHardcoreZp;
+import ru.BouH_.world.type.WorldTypePhysZp;
 import ru.BouH_.world.type.WorldTypeZp;
 import ru.BouH_.zpm_recipes.LubricantGunRecipe;
 import ru.BouH_.zpm_recipes.PoisonousFoodRecipe;
@@ -104,6 +105,7 @@ public class CommonProxy {
     public static BiomeGenBase biome_military;
 
     public static WorldType worldTypeZp = new WorldTypeZp("world_zp");
+    public static WorldType worldTypeZpPhys = new WorldTypePhysZp("world_zp_phys");
     public static WorldType worldTypeCrazyZp = new WorldTypeCrazyZp("world_crazy_zp");
     public static WorldType worldTypeHardCoreZp = new WorldTypeHardcoreZp("world_hard_zp");
 
@@ -146,6 +148,7 @@ public class CommonProxy {
         deleteCraft.add(Items.bed);
     }
 
+    // IF YOU TOUCH IT - IT BREAKS, BE CAREFUL
     public void registerEvents() {
         MinecraftForge.EVENT_BUS.register(new EntityManager());
         MinecraftForge.EVENT_BUS.register(SpecialGenerator.instance);
@@ -166,6 +169,7 @@ public class CommonProxy {
         MinecraftForge.EVENT_BUS.register(BucketFilling.instance);
     }
 
+    // IF YOU TOUCH IT - IT BREAKS, BE CAREFUL
     public void registerBaseZp() throws IllegalAccessException {
         NetworkHandler.registerPackets();
         NetworkHandler.registerPacketsClient();
@@ -275,7 +279,7 @@ public class CommonProxy {
             Items.poisonous_potato.setMaxStackSize(16);
             Items.emerald.setMaxStackSize(16);
             Items.spider_eye.setMaxStackSize(16);
-            Items.rotten_flesh.setMaxStackSize(16);
+            Items.rotten_flesh.setMaxStackSize(64);
             Items.cooked_chicken.setMaxStackSize(16);
             Items.chicken.setMaxStackSize(16);
             Items.cooked_beef.setMaxStackSize(16);
@@ -410,10 +414,8 @@ public class CommonProxy {
         PoisonousFoodRecipe.addPoisonRecipe(CraftingManager.getInstance(), new ItemStack(Items.pumpkin_pie));
 
         GameRegistry.addRecipe(new ItemStack(ItemsZp.table), "II", "FF", 'F', Blocks.planks, 'I', Items.stick);
-        GameRegistry.addRecipe(new ItemStack(BlocksZp.wooden_stakes, 4), "FFF", "FFF", "III", 'F', Items.stick, 'I', Blocks.planks);
 
         GameRegistry.addRecipe(new ItemStack(Blocks.crafting_table, 1), "IR", "SS", 'I', ItemsZp.chisel, 'R', ItemsZp.shelves, 'S', new ItemStack(Blocks.log, 1, OreDictionary.WILDCARD_VALUE));
-
         GameRegistry.addRecipe(new ItemStack(Blocks.crafting_table, 1), "IR", "SS", 'I', ItemsZp.chisel, 'R', ItemsZp.shelves, 'S', new ItemStack(Blocks.log2, 1, OreDictionary.WILDCARD_VALUE));
 
         GameRegistry.addShapelessRecipe(new ItemStack(ItemsZp.pnv), new ItemStack(ItemsZp.pnv, 1, OreDictionary.WILDCARD_VALUE), ItemsZp.battery);
@@ -503,8 +505,6 @@ public class CommonProxy {
 
         GameRegistry.addRecipe(new ItemStack(Blocks.beacon, 1), "FFF", "FSF", "WIW", 'I', BlocksZp.lamp, 'F', BlocksZp.armored_glass, 'S', Items.nether_star, 'W', Blocks.obsidian);
 
-        GameRegistry.addRecipe(new ItemStack(Items.brewing_stand, 1), "GIG", "ISI", "YTY", 'G', ItemsZp.chemicals1, 'I', ItemsZp.chemicals2, 'S', Items.blaze_rod, 'T', ItemsZp.chemicals1_c, 'Y', ItemsZp.titan_ingot);
-
         GameRegistry.addRecipe(new ItemStack(Items.blaze_rod, 1), "ITI", "WSW", "ITI", 'I', Items.blaze_powder, 'W', ItemsZp.acid, 'T', Items.lava_bucket, 'S', ItemsZp.uran_material);
 
         GameRegistry.addRecipe(new ItemStack(ItemsZp.antivirus_syringe, 2), "RI ", "ISI", " IT", 'R', Items.golden_apple, 'I', Blocks.glass, 'T', ItemsZp.blood_material, 'S', ItemsZp.antidote_syringe);
@@ -520,7 +520,6 @@ public class CommonProxy {
         GameRegistry.addRecipe(new ItemStack(ItemsZp.steel_material, 1), "WQW", "QWQ", 'Q', Items.coal, 'W', Items.iron_ingot);
         GameRegistry.addRecipe(new ItemStack(ItemsZp.steel_material, 1), "QWQ", "WQW", 'Q', Items.coal, 'W', Items.iron_ingot);
         GameRegistry.addRecipe(new ItemStack(ItemsZp.brass_material, 1), "QW", 'Q', Items.iron_ingot, 'W', ItemsZp.copper_ingot);
-        GameRegistry.addRecipe(new ItemStack(BlocksZp.fortified_cobble, 4), "WQW", "QWQ", "WQW", 'Q', Blocks.planks, 'W', Blocks.cobblestone);
 
         GameRegistry.addSmelting(new ItemStack(Items.egg), new ItemStack(ItemsZp.boiled_egg), 0.1f);
 
@@ -582,12 +581,26 @@ public class CommonProxy {
         RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(ItemsZp.copper_spear, 1), new RecipeMaster.SpecialRecipePair(SkillManager.instance.hunter, 1), "F", "F", "I", 'F', Items.stick, 'I', ItemsZp.copper_ingot);
         RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(ItemsZp.steel_spear, 1), new RecipeMaster.SpecialRecipePair(SkillManager.instance.hunter, 4), "F", "F", "I", 'F', Items.stick, 'I', ItemsZp.steel_ingot);
 
-        RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(ItemsZp._gauss, 6), new RecipeMaster.SpecialRecipePair(SkillManager.instance.gunSmith, 1), "F", "F", 'F', ItemsZp.steel_ingot);
+        RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(ItemsZp._elite_crossbow, 3), new RecipeMaster.SpecialRecipePair(SkillManager.instance.gunSmith, 3), "F", 'F', ItemsZp.armature);
+        RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(ItemsZp._gauss, 12), new RecipeMaster.SpecialRecipePair(SkillManager.instance.gunSmith, 1), "F", "F", 'F', ItemsZp.steel_ingot);
         RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(ItemsZp._custom2, 16), new RecipeMaster.SpecialRecipePair(SkillManager.instance.gunSmith, 1), " F ", " F ", "TIT", 'I', ItemsZp.custom_gunpowder, 'T', ItemsZp.manyscrap, 'F', Items.flint);
         RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(ItemsZp.custom_revolver, 1), new RecipeMaster.SpecialRecipePair(SkillManager.instance.gunSmith, 1), "IFC", "DDF", " RD", 'I', ItemsZp.armature, 'F', Items.iron_ingot, 'D', Blocks.planks, 'C', Blocks.lever, 'R', ItemsZp.scrap_material);
         RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(ItemsZp.custom_rifle, 1), new RecipeMaster.SpecialRecipePair(SkillManager.instance.gunSmith, 2), "ISC", "DDS", " WD", 'W', Blocks.lever, 'I', ItemsZp.armature, 'S', Items.iron_ingot, 'D', Blocks.planks, 'C', BlocksZp.wire);
         RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(ItemsZp.custom_sniper, 1), new RecipeMaster.SpecialRecipePair(SkillManager.instance.gunSmith, 3), "IIC", " SF", " WD", 'W', Blocks.lever, 'I', ItemsZp.armature, 'S', Items.iron_ingot, 'F', ItemsZp.steel_ingot, 'D', Blocks.planks, 'C', BlocksZp.wire);
         RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(ItemsZp.custom_shotgun, 1), new RecipeMaster.SpecialRecipePair(SkillManager.instance.gunSmith, 4), "IIW", " DC", "  F", 'W', Blocks.lever, 'I', ItemsZp.armature, 'F', ItemsZp.steel_ingot, 'D', Blocks.planks, 'C', ItemsZp.manyscrap);
+        RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(ItemsZp.gauss, 1), new RecipeMaster.SpecialRecipePair(SkillManager.instance.gunSmith, 6), "FFF", "TTT", "IIU", 'I', ItemsZp.steel_ingot, 'T', ItemsZp.electronic, 'F', ItemsZp.coils, 'U', ItemsZp.battery);
+        RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(ItemsZp.gauss2, 10), new RecipeMaster.SpecialRecipePair(SkillManager.instance.gunSmith, 10), "FFF", "ITI", "GUZ", 'I', ItemsZp.titan_ingot, 'T', ItemsZp.uran_material, 'F', ItemsZp.coils, 'U', ItemsZp.battery, 'G', Blocks.redstone_torch, 'Z', ItemsZp.electrician_kit);
+
+       // RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(BlocksZp.fortified_cobble, 6), new RecipeMaster.SpecialRecipePair(SkillManager.instance.survivor, 1), "WQW", "QWQ", "WQW", 'Q', Blocks.planks, 'W', Blocks.cobblestone);
+        RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(BlocksZp.wooden_stakes, 6), new RecipeMaster.SpecialRecipePair(SkillManager.instance.survivor, 1), "FFF", "FFF", "III", 'F', Items.stick, 'I', Blocks.planks);
+
+        RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(BlocksZp.fortified_cobble, 6), new RecipeMaster.SpecialRecipePair(SkillManager.instance.survivor, 1), "WQW", "QWQ", "WQW", 'Q', Blocks.planks, 'W', Blocks.cobblestone);
+        RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(BlocksZp.fortified_scrap_wood, 8), new RecipeMaster.SpecialRecipePair(SkillManager.instance.survivor, 3), "WQ", "QW", 'Q', Blocks.planks, 'W', ItemsZp.manyscrap);
+        RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(BlocksZp.fortified_iron_wood, 16), new RecipeMaster.SpecialRecipePair(SkillManager.instance.survivor, 5), "WQW", "QWQ", "WQW", 'W', Blocks.planks, 'Q', Items.iron_ingot);
+        RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(BlocksZp.fortified_steel_cobble, 8), new RecipeMaster.SpecialRecipePair(SkillManager.instance.survivor, 7), "WQ", "QW", 'Q', Blocks.planks, 'W', ItemsZp.steel_ingot);
+
+        RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(BlocksZp.scrap_stakes, 8), new RecipeMaster.SpecialRecipePair(SkillManager.instance.survivor, 4), " I ", "FIF", 'F', ItemsZp.manyscrap, 'I', ItemsZp.scrap_material);
+        RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(BlocksZp.steel_stakes, 12), new RecipeMaster.SpecialRecipePair(SkillManager.instance.survivor, 6), " F ", "FFF", 'F', ItemsZp.steel_ingot);
 
         RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(BlocksZp.lamp), new RecipeMaster.SpecialRecipePair(SkillManager.instance.survivor, 1), "FSY", 'F', Items.glowstone_dust, 'S', BlocksZp.lamp_off, 'Y', new ItemStack(ItemsZp.electrician_kit, 1, Short.MAX_VALUE));
         RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(BlocksZp.block_lamp), new RecipeMaster.SpecialRecipePair(SkillManager.instance.survivor, 1), "FSY", 'F', Items.glowstone_dust, 'S', BlocksZp.block_lamp_off, 'Y', new ItemStack(ItemsZp.electrician_kit, 1, Short.MAX_VALUE));
@@ -627,20 +640,24 @@ public class CommonProxy {
         RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(ItemsZp._7_62x25, 14), new RecipeMaster.SpecialRecipePair(SkillManager.instance.gunSmith, 5), " I ", "SDF", "XXX", 'X', ItemsZp.brass_nugget, 'I', ItemsZp._7_62x25, 'S', Items.iron_ingot, 'F', Items.gunpowder, 'D', new ItemStack(ItemsZp.ammo_press, 1, OreDictionary.WILDCARD_VALUE));
         RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(ItemsZp._45acp, 14), new RecipeMaster.SpecialRecipePair(SkillManager.instance.gunSmith, 5), " I ", "SDF", "XXX", 'X', ItemsZp.brass_nugget, 'I', ItemsZp._45acp, 'S', Items.iron_ingot, 'F', Items.gunpowder, 'D', new ItemStack(ItemsZp.ammo_press, 1, OreDictionary.WILDCARD_VALUE));
         RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(ItemsZp._12, 8), new RecipeMaster.SpecialRecipePair(SkillManager.instance.gunSmith, 6), " I ", "SDF", "XXX", 'X', ItemsZp.brass_nugget, 'I', ItemsZp._12, 'S', Items.iron_ingot, 'F', Items.gunpowder, 'D', new ItemStack(ItemsZp.ammo_press, 1, OreDictionary.WILDCARD_VALUE));
-        RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(ItemsZp.solid_fuel, 2), new RecipeMaster.SpecialRecipePair(SkillManager.instance.gunSmith, 7), "FF", "FI", 'I', ItemsZp.chemres, 'F', ItemsZp.custom_gunpowder);
+        RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(ItemsZp.solid_fuel, 2), new RecipeMaster.SpecialRecipePair(SkillManager.instance.miner, 7), "FF", "FI", 'I', ItemsZp.chemres, 'F', ItemsZp.custom_gunpowder);
         RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(ItemsZp._customRocket, 1), new RecipeMaster.SpecialRecipePair(SkillManager.instance.gunSmith, 7), "IF ", "FIF", " FY", 'I', Items.gunpowder, 'F', Items.iron_ingot, 'Y', ItemsZp.solid_fuel);
-        RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(BlocksZp.wire, 4), new RecipeMaster.SpecialRecipePair(SkillManager.instance.hunter, 3), " I ", "I I", " I ", 'I', Items.iron_ingot);
+        RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(BlocksZp.wire, 6), new RecipeMaster.SpecialRecipePair(SkillManager.instance.hunter, 3), " I ", "I I", " I ", 'I', Items.iron_ingot);
         RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(ItemsZp.lucille), new RecipeMaster.SpecialRecipePair(SkillManager.instance.hunter, 1), "FS", 'F', ItemsZp.bat, 'S', BlocksZp.wire);
         RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(ItemsZp.crossbow, 1), new RecipeMaster.SpecialRecipePair(SkillManager.instance.hunter, 2), " I ", "IFC", " CD", 'I', Blocks.planks, 'F', Items.bow, 'D', Blocks.tripwire_hook, 'C', Blocks.lever);
+        RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(ItemsZp.elite_crossbow, 1), new RecipeMaster.SpecialRecipePair(SkillManager.instance.hunter, 7), " IC", "IFD", "CDH", 'I', ItemsZp.steel_ingot, 'F', Items.string, 'D', ItemsZp.electronic, 'C', Blocks.lever, 'H', ItemsZp.battery);
         RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(ItemsZp.mjolnir), new RecipeMaster.SpecialRecipePair(SkillManager.instance.hunter, 3), "FS ", "FWT", "FS ", 'F', Items.redstone, 'S', ItemsZp.electronic, 'W', ItemsZp.sledgehammer, 'T', ItemsZp.battery);
         RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(ItemsZp.inferno), new RecipeMaster.SpecialRecipePair(SkillManager.instance.hunter, 5), "FFF", "TWS", " Y ", 'Y', ItemsZp.electronic, 'F', Blocks.redstone_torch, 'S', ItemsZp.coils, 'W', ItemsZp.crowbar, 'T', ItemsZp.battery);
         RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(BlocksZp.mine, 1), new RecipeMaster.SpecialRecipePair(SkillManager.instance.hunter, 5), "IFI", "SSS", 'I', ItemsZp.manyscrap, 'F', Item.getItemFromBlock(BlocksZp.wire), 'S', ItemsZp.custom_gunpowder);
         RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(ItemsZp.ripper), new RecipeMaster.SpecialRecipePair(SkillManager.instance.hunter, 6), " FS", "TWY", " FS", 'S', Items.redstone, 'F', ItemsZp.battery, 'W', ItemsZp.iron_club, 'T', Items.iron_ingot, 'Y', ItemsZp.electronic);
         RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(BlocksZp.wire_reinforced, 1), new RecipeMaster.SpecialRecipePair(SkillManager.instance.hunter, 4), "FI", 'I', BlocksZp.wire, 'F', ItemsZp.armature);
 
-        RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(ItemsZp.tnt), new RecipeMaster.SpecialRecipePair(SkillManager.instance.miner, 2), "XUX", "III", "XXX", 'I', Items.gunpowder, 'X', Blocks.sand, 'U', Items.string);
-        RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(Blocks.tnt), new RecipeMaster.SpecialRecipePair(SkillManager.instance.miner, 4), "UUU", "III", 'I', ItemsZp.tnt, 'U', Items.string);
-        RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(ItemsZp.stimulator), new RecipeMaster.SpecialRecipePair(SkillManager.instance.miner, 5), " I ", "XYX", "SDF", 'Y', Items.glowstone_dust, 'X', Items.redstone, 'I', Blocks.brown_mushroom, 'S', new ItemStack(ItemsZp.fish_zp, 1, 3), 'F', new ItemStack(ItemsZp.fish_zp, 1, 4), 'D', Items.potionitem);
+        RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(ItemsZp.tnt), new RecipeMaster.SpecialRecipePair(SkillManager.instance.miner, 2), "XUX", "III", " X ", 'I', Items.gunpowder, 'X', Blocks.sand, 'U', Items.string);
+        RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(ItemsZp.tnt), new RecipeMaster.SpecialRecipePair(SkillManager.instance.miner, 4), "XUX", "III", "IXI", 'I', ItemsZp.custom_gunpowder, 'X', Blocks.sand, 'U', Items.string);
+        RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(Blocks.tnt), new RecipeMaster.SpecialRecipePair(SkillManager.instance.miner, 5), "UUU", "III", 'I', ItemsZp.tnt, 'U', Items.string);
+        RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(ItemsZp.stimulator), new RecipeMaster.SpecialRecipePair(SkillManager.instance.miner, 3), " I ", "XYX", "SDF", 'Y', Items.glowstone_dust, 'X', Items.redstone, 'I', Blocks.brown_mushroom, 'S', new ItemStack(ItemsZp.fish_zp, 1, 3), 'F', new ItemStack(ItemsZp.fish_zp, 1, 4), 'D', Items.potionitem);
+        RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(ItemsZp._nuclearRocket), new RecipeMaster.SpecialRecipePair(SkillManager.instance.miner, 10), "TKT", "KUF", "TFC", 'T', ItemsZp.titan_ingot, 'U', ItemsZp.uran_material, 'K', ItemsZp.chemicals1_c, 'F', ItemsZp.solid_fuel, 'C', ItemsZp.chemicals2);
+        RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(Items.brewing_stand, 1), new RecipeMaster.SpecialRecipePair(SkillManager.instance.miner, 10), "GIG", "ISI", "YTY", 'G', ItemsZp.chemicals1, 'I', ItemsZp.chemicals2, 'S', Items.blaze_rod, 'T', ItemsZp.chemicals1_c, 'Y', ItemsZp.titan_ingot);
 
         RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(Items.golden_carrot), new RecipeMaster.SpecialRecipePair(SkillManager.instance.farmer, 1)," I ", "ISI", " I ", 'I', Items.gold_ingot, 'S', Items.carrot);
         RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(Items.golden_apple), new RecipeMaster.SpecialRecipePair(SkillManager.instance.farmer, 3)," I ", "ISI", " I ", 'I', Items.gold_ingot, 'S', Items.apple);
@@ -651,8 +668,6 @@ public class CommonProxy {
         RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(ItemsZp.rotten_chestplate, 1), new RecipeMaster.SpecialRecipePair(SkillManager.instance.survivor, 1), "I I", "IWI", "III", 'W', Items.string, 'I', Items.rotten_flesh);
         RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(ItemsZp.rotten_leggings, 1), new RecipeMaster.SpecialRecipePair(SkillManager.instance.farmer, 1), "IWI", "I I", "I I", 'W', Items.string, 'I', Items.rotten_flesh);
         RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(ItemsZp.rotten_boots, 1), new RecipeMaster.SpecialRecipePair(SkillManager.instance.gunSmith, 1), "I I", "I I", 'I', Items.rotten_flesh);
-
-        RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(ItemsZp.gauss, 1), new RecipeMaster.SpecialRecipePair(SkillManager.instance.hunter, 5), "FFF", "TTT", "IIU", 'I', ItemsZp.steel_ingot, 'T', ItemsZp.electronic, 'F', ItemsZp.coils, 'U', ItemsZp.battery);
 
         RecipeMaster.instance.formRecipeMap(CraftingManager.getInstance().getRecipeList());
         RecipeMaster.instance.formSmeltingMap(FurnaceRecipes.instance().getSmeltingList());

@@ -20,6 +20,8 @@
 
 package ru.BouH_.gameplay;
 
+import cpw.mods.fml.common.Mod;
+import cpw.mods.fml.common.event.FMLServerStoppingEvent;
 import cpw.mods.fml.common.eventhandler.Event;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
@@ -32,6 +34,7 @@ import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.*;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.realms.RealmsMth;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.EnumDifficulty;
 import net.minecraft.world.World;
@@ -43,24 +46,38 @@ import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.world.ChunkEvent;
 import net.minecraftforge.event.world.WorldEvent;
 import ru.BouH_.ConfigZp;
+import ru.BouH_.entity.ai.ZPGlobalBlocksDestroyMemory;
 import ru.BouH_.gameplay.client.ClientHandler;
+import ru.BouH_.hook.server.queue.WorldBlockQueue;
 import ru.BouH_.init.ItemsZp;
 import ru.BouH_.network.NetworkHandler;
 import ru.BouH_.network.packets.misc.PacketDay;
 import ru.BouH_.network.packets.misc.sound.PacketSound;
 import ru.BouH_.network.packets.nbt.PacketMiscPlayerNbtInfo;
 import ru.BouH_.weather.base.WeatherHandler;
+import ru.BouH_.world.generator.cities.CityType;
 import ru.BouH_.world.generator.cities.SpecialGenerator;
+import ru.BouH_.world.generator.save.WorldSaveCity;
 import ru.BouH_.world.type.WorldTypeHardcoreZp;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
+import java.util.WeakHashMap;
 
+// TODO: REMASTER
+// FUTURE DEVS, I WON'T REMASTER THIS HARDCODED PEACE OF DESIGN :). YOU SHOULD DO THAT INSTEAD OF ME! SORRY
 public class WorldManager {
     public static WorldManager instance = new WorldManager();
     public static int maxMonsterType;
     public long serverWorldTickTime;
     public long currentTime;
+
+    private final Map<World, ZPGlobalBlocksDestroyMemory> destroyMemories = new WeakHashMap<>();
+
+    public ZPGlobalBlocksDestroyMemory getDestroyMemory(World world) {
+        return this.destroyMemories.get(world);
+    }
 
     public static boolean isSp() {
         return (MinecraftServer.getServer() != null && MinecraftServer.getServer().worldServers != null && MinecraftServer.getServer().worldServers.length > 0);
@@ -87,6 +104,7 @@ public class WorldManager {
         }
     }
 
+    // I WAS TOO LAZY TO MAKE NORMAL CONFIGS, OR ANOTHER SETTING STUFF. SORRY GUYS :(
     @SubscribeEvent
     public void onWorldLoad(WorldEvent.Load ev) {
         if (!ev.world.getGameRules().hasRule("changeChestsToLootCases")) {
@@ -131,9 +149,18 @@ public class WorldManager {
         if (!ev.world.getGameRules().hasRule("keepSkillsAfterDeath")) {
             ev.world.getGameRules().addGameRule("keepSkillsAfterDeath", "false");
         }
+        if (!ev.world.getGameRules().hasRule("disableBlockPhysics")) {
+            ev.world.getGameRules().addGameRule("disableBlockPhysics", "false");
+        }
         if (!ev.world.provider.hasNoSky) {
             WorldSaveDay.getStorage(ev.world);
         }
+
+        World world = ev.world;
+        if (world.isRemote) {
+            return;
+        }
+        this.destroyMemories.put(world, new ZPGlobalBlocksDestroyMemory());
     }
 
     @SubscribeEvent
@@ -204,6 +231,64 @@ public class WorldManager {
         }
     }
 
+    // I DONT CARE ABOUT CODE DESIGN, I JUST WANT TO RELEASE UPDATE AND FORGET ABOUT THAT MOD
+    private static int ticks = 0;
+    private static long lastTime = System.currentTimeMillis();
+    private static double tps = 20.0;
+
+    @SubscribeEvent
+    public void onWorldTick(TickEvent.WorldTickEvent event) {
+        if (event.phase != TickEvent.Phase.END || event.world.isRemote) {
+            return;
+        }
+        ZPGlobalBlocksDestroyMemory memory = this.destroyMemories.get(event.world);
+        if (memory != null) {
+            memory.refreshMemory(event.world);
+        }
+
+        if (event.world.provider.dimensionId != 0) {
+            return;
+        }
+        ticks++;
+        long currentTime = System.currentTimeMillis();
+        if (currentTime - lastTime >= 1000) {
+            tps = ticks * 1000.0 / (currentTime - lastTime);
+            ticks = 0;
+            lastTime = currentTime;
+        }
+        final int maxBlocks = 7200;
+        WorldBlockQueue queue = WorldBlockQueue.get(event.world);
+        queue.process(event.world, (int) Math.min(Math.max(maxBlocks * (tps / 20.0), 128), maxBlocks));
+        if (queue.size() == 0) {
+            queue.processPostDecorations(1);
+        }
+    }
+
+    @SubscribeEvent
+    public void onWorldUnload(WorldEvent.Unload event) {
+        if (event.world.isRemote) {
+            return;
+        }
+        World world = event.world;
+        WorldBlockQueue queue = WorldBlockQueue.get(event.world);
+        queue.process(event.world, -1);
+        queue.forceProcessPostDecorations();
+
+        this.destroyMemories.remove(world);
+    }
+
+    @Mod.EventHandler
+    public void onServerStopping(FMLServerStoppingEvent event) {
+      // MinecraftServer server = MinecraftServer.getServer();
+      // for (WorldServer world : server.worldServers) {
+      //     WorldBlockQueue queue = WorldBlockQueue.get(world);
+      //     queue.process(world, -1);
+      // }
+        this.destroyMemories.clear();
+    }
+
+    // TODO REMASTER
+    // FUN FACT: I RELEASED ABOUT 20 PATCHES(REALLY!!) TO TRY TO FIX THIS FUCKING WEAK UNSAFE CRASHING PEACE OF CODE
     @SubscribeEvent
     public void onServerTick(TickEvent.ServerTickEvent ev) {
         WorldServer world1 = DimensionManager.getWorld(0);
@@ -261,6 +346,7 @@ public class WorldManager {
                     final int nightT = 13500;
                     final int dayT = 23500;
 
+                    // NET PACKETS TO DO SOUND? GREAT IDEA!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
                     if (world1.getWorldTime() % 24000 == dayT) {
                         NetworkHandler.NETWORK.sendToDimension(new PacketSound(4), 0);
                         WorldSaveDay saveDay = WorldSaveDay.getStorage(world1);
@@ -328,10 +414,12 @@ public class WorldManager {
         }
     }
 
+    // BUGGY!!!!!!!!!
     public static boolean is7NightEnabled() {
         return ConfigZp.night7;
     }
 
+    // BUGGY!!!!!!!!!
     public static boolean is7Night(World world) {
         if (world.isRemote) {
             return ClientHandler.is7nightEnabled && (ClientHandler.day > 0 && ClientHandler.day % 7 == 0) || SpecialGenerator.getTerType(world) instanceof WorldTypeHardcoreZp;
@@ -350,14 +438,17 @@ public class WorldManager {
         return false;
     }
 
+    // BUGGY!!!!!!!!!
     public int getMidNightTime(World world) {
         return 18000;
     }
 
+    // BUGGY!!!!!!!!!
     private boolean shouldSlowDownTime(World world) {
         return !(SpecialGenerator.getTerType(world) instanceof WorldTypeHardcoreZp) && ((ConfigZp.longDays && world.provider.isDaytime()) || (ConfigZp.longNights && !world.provider.isDaytime()));
     }
 
+    // BUGGY!!!!!!!!!
     private void slowDownTime(World world) {
         if (this.shouldSlowDownTime(world)) {
             world.setWorldTime(world.getWorldTime() - 1);
@@ -365,6 +456,7 @@ public class WorldManager {
         }
     }
 
+    // UNSAFE STUPID BUGGY BAD CODE
     public static class WorldSaveDay extends WorldSavedData {
         public int day;
 

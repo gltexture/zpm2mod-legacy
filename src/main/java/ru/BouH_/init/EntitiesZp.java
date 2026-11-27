@@ -30,6 +30,7 @@ import net.minecraft.block.BlockDispenser;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.entity.EntityClientPlayerMP;
 import net.minecraft.client.entity.EntityOtherPlayerMP;
+import net.minecraft.client.renderer.entity.Render;
 import net.minecraft.client.renderer.tileentity.TileEntityRendererDispatcher;
 import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
 import net.minecraft.entity.Entity;
@@ -132,6 +133,8 @@ public class EntitiesZp {
         EntitiesZp.addEntity(EntityJavelinRocket.class, "javelin");
         EntitiesZp.addEntity(EntityIglaRocket.class, "igla");
 
+        EntitiesZp.addEntity(EntityFireThing.class, "fire_Thing");
+
         EntitiesZp.addEntity(EntityCustomRocket.class, "customrocket");
         EntitiesZp.addEntity(EntityGeran2.class, "geran2");
         EntitiesZp.addEntity(EntitySolncepekRocket.class, "solncepek_rocket");
@@ -140,6 +143,13 @@ public class EntitiesZp {
         EntitiesZp.addEntity(EntityKalibrRocket.class, "kalibr_rocket");
         EntitiesZp.addEntity(EntityKalibrGuidedRocket.class, "kalibr_guided_rocket");
         EntitiesZp.addEntity(EntityIskanderRocket.class, "iskander_rocket");
+        EntitiesZp.addEntity(EntityMilGasRocket.class, "gas_mil_missile");
+        EntitiesZp.addEntity(EntityNuclearRocket.class, "nuclear_rocket");
+        EntitiesZp.addEntity(EntityBioWeapon.class, "bio_weapon");
+
+        EntitiesZp.addEntity(EntityGasSource.class, "gas_mil_source");
+        EntitiesZp.addEntity(EntityBioWGasSource.class, "bio_gas_source");
+
         EntitiesZp.addEntity(EntityC300Rocket.class, "c300_rocket");
         EntitiesZp.addEntity(EntityR27Rocket.class, "r27_rocket");
         EntitiesZp.addEntity(EntityOvodRocket.class, "ovod_rocket");
@@ -148,6 +158,7 @@ public class EntitiesZp {
         EntitiesZp.addEntity(EntityBastionRocket.class, "bastion_rocket");
         EntitiesZp.addEntity(EntityUraganRocket.class, "uragan_rocket");
         EntitiesZp.addEntity(EntityKinzhalRocket.class, "kinchal_rocket");
+        EntitiesZp.addEntity(EliteArrow2.class, "elite_arrow");
 
         EntitiesZp.addEntity(EntityGrenade40.class, "weaponGrenade");
         EntitiesZp.addEntity(EntityTnt.class, "tnt");
@@ -164,8 +175,9 @@ public class EntitiesZp {
         EntitiesZp.addEntity(EntityGrenade.class, "grenade");
         EntitiesZp.addEntity(EntityWog25.class, "wog25");
 
-        EntitiesZp.addEntity(EntityRot.class, "rot");
+        EntitiesZp.addEntity(EntityRot.class, "rot"); //brainrot
 
+        // JUST SKIP IT, DONT RESEARCH
         if (EntitiesZp.class.getResourceAsStream("/assets/" + Main.MODID + "/structures/misc/rbush1.struct") != null) {
             EntitiesZp.addEntity(EntityModZombie.class, "particle_1");
         }
@@ -190,6 +202,7 @@ public class EntitiesZp {
         EntitiesZp.addEntityZombieMob(EntityZombieNewYear.class, "new_year", 1,  0x6B8E23, 0x8FBC8F);
     }
 
+    // DAMN
     @SuppressWarnings("unchecked")
     public static void addEntityZombieMob(Class<? extends AZombieBase> enClass, String skinName, int skinCount, int color1, int color2) {
         int entityId = EntityRegistry.findGlobalUniqueEntityId();
@@ -226,10 +239,38 @@ public class EntitiesZp {
     @SuppressWarnings("unchecked")
     @SideOnly(Side.CLIENT)
     public static void addEntityRender() {
+        // BAD CODE !WARN!
+        RenderingRegistry.registerEntityRenderingHandler(EntityBioWGasSource.class, new Render() {
+            @Override
+            public void doRender(Entity p_76986_1_, double p_76986_2_, double p_76986_4_, double p_76986_6_, float p_76986_8_, float p_76986_9_) {
+            }
+
+            @Override
+            protected ResourceLocation getEntityTexture(Entity p_110775_1_) {
+                return null;
+            }
+        });
+
+        RenderingRegistry.registerEntityRenderingHandler(EntityGasSource.class, new Render() {
+            @Override
+            public void doRender(Entity p_76986_1_, double p_76986_2_, double p_76986_4_, double p_76986_6_, float p_76986_8_, float p_76986_9_) {
+            }
+
+            @Override
+            protected ResourceLocation getEntityTexture(Entity p_110775_1_) {
+                return null;
+            }
+        });
+
+        // TODO: REMASTER RENDER MANAGEMENT
+        // SORRY, BUT THEN I WAS DEVELOPING THE MOD, I WAS DRUNK IDK, BUT THIS WHOLE METHOD AND RENDERERS SHOULD BE REMASTERED!!!!!!!!!
+        // THE PROBLEM IS - THEY ALL USING THE 99% SAME LOGIC(AND SMTMS TEXTURES)...
+
         RenderingRegistry.registerEntityRenderingHandler(EntityItem.class, new RenderItemZp());
         RenderingRegistry.registerEntityRenderingHandler(EntityRocket.class, new RenderProjectile("rocket"));
         RenderingRegistry.registerEntityRenderingHandler(EntityCustomRocket.class, new RenderCustomRProjectile());
         RenderingRegistry.registerEntityRenderingHandler(EntityFlare.class, new RenderFlareProjectile());
+        RenderingRegistry.registerEntityRenderingHandler(EliteArrow2.class, new RenderEliteArrowProjectile());
         RenderingRegistry.registerEntityRenderingHandler(EntityFlare2.class, new RenderFlare2Projectile());
         RenderingRegistry.registerEntityRenderingHandler(EntityJavelinRocket.class, new RenderJavelinProjectile());
         RenderingRegistry.registerEntityRenderingHandler(EntityIglaRocket.class, new RenderIglaProjectile());
@@ -243,6 +284,8 @@ public class EntitiesZp {
         RenderingRegistry.registerEntityRenderingHandler(EntityKalibrRocket.class, new RenderKalibrProjectile());
         RenderingRegistry.registerEntityRenderingHandler(EntityKalibrGuidedRocket.class, new RenderKalibrProjectile());
         RenderingRegistry.registerEntityRenderingHandler(EntityIskanderRocket.class, new RenderIskanderProjectile());
+        RenderingRegistry.registerEntityRenderingHandler(EntityMilGasRocket.class, new RenderIskanderProjectile());
+        RenderingRegistry.registerEntityRenderingHandler(EntityNuclearRocket.class, new RenderNuclearProjectile());
         RenderingRegistry.registerEntityRenderingHandler(EntityC300Rocket.class, new RenderC300Projectile());
         RenderingRegistry.registerEntityRenderingHandler(EntityR27Rocket.class, new RenderR27Projectile());
         RenderingRegistry.registerEntityRenderingHandler(EntityOvodRocket.class, new RenderOvodProjectile());
@@ -285,6 +328,7 @@ public class EntitiesZp {
         RenderingRegistry.registerEntityRenderingHandler(EntityZombieSprinter.class, new RenderZombieCrouchedZp());
         RenderingRegistry.registerEntityRenderingHandler(EntityZombieWolf.class, new RenderZombieWolfZp(new ModelWolfZombie(0.5f)));
 
+        RenderingRegistry.registerEntityRenderingHandler(EntityFireThing.class, new RenderThrowable(Items.fire_charge));
         RenderingRegistry.registerEntityRenderingHandler(EntityRot.class, new RenderThrowable(ItemsZp.rot_mass));
         RenderingRegistry.registerEntityRenderingHandler(EntityTrapGrenade.class, new RenderThrowable(ItemsZp.trap_grenade));
         RenderingRegistry.registerEntityRenderingHandler(EntityAcid.class, new RenderThrowable(ItemsZp.acid));
@@ -292,6 +336,7 @@ public class EntitiesZp {
         RenderingRegistry.registerEntityRenderingHandler(EntityPlate.class, new RenderThrowable(ItemsZp.plate));
         RenderingRegistry.registerEntityRenderingHandler(EntityRock.class, new RenderThrowable(ItemsZp.rock));
         RenderingRegistry.registerEntityRenderingHandler(EntityHolywater.class, new RenderThrowable(ItemsZp.holywater));
+        RenderingRegistry.registerEntityRenderingHandler(EntityBioWeapon.class, new RenderThrowable(ItemsZp.bio_weapon));
 
         RenderingRegistry.registerEntityRenderingHandler(EntityTnt.class, new RenderThrowable(ItemsZp.tnt));
         RenderingRegistry.registerEntityRenderingHandler(EntityGlassBottle.class, new RenderThrowable(Items.glass_bottle));
@@ -329,6 +374,7 @@ public class EntitiesZp {
         BlockDispenser.dispenseBehaviorRegistry.putObject(ItemsZp._katyushaRocket, new ProjectileKatyushaRocket());
         BlockDispenser.dispenseBehaviorRegistry.putObject(ItemsZp._kalibrRocket, new ProjectileKalibrRocket());
         BlockDispenser.dispenseBehaviorRegistry.putObject(ItemsZp._iskanderRocket, new ProjectileIskanderRocket());
+        BlockDispenser.dispenseBehaviorRegistry.putObject(ItemsZp._nuclearRocket, new ProjectileNuclearRocket());
         BlockDispenser.dispenseBehaviorRegistry.putObject(ItemsZp._c300Rocket, new ProjectileC300Rocket());
         BlockDispenser.dispenseBehaviorRegistry.putObject(ItemsZp._r27Rocket, new ProjectileR27Rocket());
         BlockDispenser.dispenseBehaviorRegistry.putObject(ItemsZp._ovodRocket, new ProjectileOvodRocket());

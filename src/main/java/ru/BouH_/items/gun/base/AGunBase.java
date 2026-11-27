@@ -787,8 +787,18 @@ public abstract class AGunBase extends Item {
     @SideOnly(Side.CLIENT)
     @SuppressWarnings("unchecked")
     public void addInformation(ItemStack stack, EntityPlayer playerIn, List tooltip, boolean advanced) {
-        if (stack.hasTagCompound() && stack.getTagCompound().getCompoundTag(Main.MODID).getInteger("reserveShots") > 0) {
-            tooltip.add(EnumChatFormatting.DARK_PURPLE + I18n.format("weapon.misc.lubricate"));
+        if (stack.hasTagCompound()) {
+            NBTTagCompound modTag = stack.getTagCompound().getCompoundTag(Main.MODID);
+
+            int repairCount = modTag.getInteger("repairCount");
+
+            if (repairCount > 0) {
+                tooltip.add(EnumChatFormatting.GRAY + I18n.format("weapon.misc.repairs") + " " + repairCount);
+            }
+
+            if (modTag.getInteger("reserveShots") > 0) {
+                tooltip.add(EnumChatFormatting.DARK_PURPLE + I18n.format("weapon.misc.lubricate"));
+            }
         }
         tooltip.add(String.format("%s: %s", I18n.format("weapon.gui.desc.ammoType") + EnumChatFormatting.GRAY, new ItemStack(this.getAmmo()).getDisplayName()));
         tooltip.add(String.format("%s: %s %s", I18n.format("weapon.gui.desc.magCapacity") + EnumChatFormatting.GRAY, this.getMaxAmmo(), I18n.format("weapon.gui.desc.ammo")));

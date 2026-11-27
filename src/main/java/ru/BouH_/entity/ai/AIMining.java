@@ -33,6 +33,7 @@ import net.minecraft.world.EnumDifficulty;
 import net.minecraft.world.World;
 import ru.BouH_.Main;
 import ru.BouH_.entity.zombie.AZombieBase;
+import ru.BouH_.gameplay.WorldManager;
 import ru.BouH_.init.BlocksZp;
 import ru.BouH_.network.NetworkHandler;
 import ru.BouH_.network.packets.particles.ParticleZombieBlockCrack;
@@ -101,6 +102,7 @@ public class AIMining extends EntityAIBase {
         return block.getBlockHardness(world, x, y, z) >= 0 && !AIMining.globalBlocksBlackList.contains(block) && block.getBlockHardness(world, x, y, z) <= this.getMobStrength(block);
     }
 
+    // DONT ASK ME HOW DOES THIS WORK... JUST... DONT TOUCH ANYTHING, OK??
     protected BlockPos getDigPos(World world, int x, int y, int z, int plX, int plY, int plZ, int atY, Way way) {
         if (this.taskOwner.isOnLadder()) {
             if (this.checkBlock(world, plX, plY + 2, plZ) && this.canDig(world, plX, plY + 2, plZ)) {
@@ -232,26 +234,29 @@ public class AIMining extends EntityAIBase {
         return Math.max(this.mobStrength, this.mobStrength * this.getMobToolStrength(block) * 12.0f);
     }
 
-    protected int getBlockHardness(World world, int x, int y, int z) {
-        Block block = world.getBlock(x, y, z);
-        if (SettingsZombieMiningZp.minigMap.containsKey(block.getUnlocalizedName())) {
-            return SettingsZombieMiningZp.minigMap.get(block.getUnlocalizedName());
-        }
-        if (block == Blocks.wooden_door) {
-            return 100;
-        }
-        float f1 = block.getBlockHardness(world, x, y, z);
-        if (f1 <= 0.0f) {
-            return 0;
-        }
-        float hardness = Math.min(f1, 500);
-        double salt = Math.sqrt(hardness * 0.4f);
-        if (hardness >= 1.0f) {
-            salt = Math.max(Math.sqrt(hardness * 0.2f), 1.0f);
-        }
-        int init = this.taskOwner.worldObj.difficultySetting == EnumDifficulty.HARD ? 160 : 180;
-        return (int) ((init - this.getMobToolStrength(block) * 3.0f) * salt - this.mobStrength * 2.0f);
-    }
+    //protected int getBlockHardness(World world, int x, int y, int z) {
+    //    Block block = world.getBlock(x, y, z);
+    //    if (SettingsZombieMiningZp.minigMap.containsKey(block.getUnlocalizedName())) {
+    //        return SettingsZombieMiningZp.minigMap.get(block.getUnlocalizedName());
+    //    }
+    //    if (block == Blocks.wooden_door) {
+    //        return 100;
+    //    }
+    //    float f1 = block.getBlockHardness(world, x, y, z);
+    //    if (f1 < 0.0f) {
+    //        return -1;
+    //    }
+    //    if (f1 == 0.0f) {
+    //        return 1;
+    //    }
+    //    float hardness = Math.min(f1, 7200);
+    //    double salt = Math.sqrt(hardness * 0.5f);
+    //    if (hardness >= 1.0f) {
+    //        salt = Math.max(Math.sqrt(hardness * 0.3f), 1.0f);
+    //    }
+    //    int init = this.taskOwner.worldObj.difficultySetting == EnumDifficulty.HARD ? 160 : 180;
+    //    return (int) ((init - this.getMobToolStrength(block) * 3.0f) * salt - this.mobStrength * 2.0f);
+    //}
 
     @SuppressWarnings("unchecked")
     public boolean shouldExecute() {
@@ -353,30 +358,28 @@ public class AIMining extends EntityAIBase {
             int x = newPos.x;
             int y = newPos.y;
             int z = newPos.z;
+
             Block block = world.getBlock(x, y, z);
-            if (!PluginUtils.isInPrivate2(this.taskOwner.worldObj, x, y, z)) {
-                if (this.mineProgress++ >= 0) {
-                    if (this.mineProgress >= 10) {
-                        if (ent.ticksExisted % 5 == 0) {
-                            ent.swingItem();
-                            if (block == Blocks.trapdoor || block == Blocks.wooden_door || block == Blocks.fence_gate) {
-                                world.playSoundAtEntity(ent, "mob.zombie.wood", 0.5F, 0.8F + Main.rand.nextFloat() * 0.2f);
-                            } else {
-                                world.playSoundAtEntity(ent, block.stepSound.getStepSound(), 0.5F, 0.5F);
-                            }
-                            NetworkHandler.NETWORK.sendToAllAround(new ParticleZombieBlockCrack(x, y, z), new NetworkRegistry.TargetPoint(this.taskOwner.dimension, x, y, z, 86));
-                        }
+
+            if (!PluginUtils.isInPrivate2(world, x, y, z)) {
+                ZPGlobalBlocksDestroyMemory memory = WorldManager.instance.getDestroyMemory(world);
+
+                if (memory != null) {
+                    if (memory.addProgress(this.taskOwner.worldObj, this.taskOwner, x, y, z, 1.0F, this.mobStrength, 200)) {
+                        this.mineProgress = 0;
                     }
-                    if (this.mineProgress >= this.getBlockHardness(world, x, y, z)) {
-                        if (block == Blocks.trapdoor || block == Blocks.wooden_door || block == Blocks.fence_gate) {
-                            world.playSoundAtEntity(ent, "mob.zombie.woodbreak", 0.5F, 0.8F + Main.rand.nextFloat() * 0.2f);
-                        }
-                        world.breakBlock(x, y, z, false);
-                        ent.swingItem();
-                        this.mineProgress = block.getBlockHardness(world, x, y, z) > 0 ? (int) Math.max(this.mineProgress * -0.15f, -50) : 0;
-                    }
-                    this.doNotMiningCd = 100;
                 }
+
+                if (ent.ticksExisted % 5 == 0) {
+                    ent.swingItem();
+                    if (block == Blocks.trapdoor || block == Blocks.wooden_door || block == Blocks.fence_gate) {
+                        world.playSoundAtEntity(ent, "mob.zombie.wood", 0.5F, 0.8F + Main.rand.nextFloat() * 0.2F);
+                    } else {
+                        world.playSoundAtEntity(ent, block.stepSound.getStepSound(), 0.5F, 0.5F);
+                    }
+                    NetworkHandler.NETWORK.sendToAllAround(new ParticleZombieBlockCrack(x, y, z), new NetworkRegistry.TargetPoint(this.taskOwner.dimension, x, y, z, 86));
+                }
+                this.doNotMiningCd = 100;
             }
         }
     }

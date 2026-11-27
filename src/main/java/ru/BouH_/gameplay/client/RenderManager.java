@@ -102,6 +102,7 @@ public class RenderManager {
     public static IIcon shell;
     public static IIcon hole;
 
+    // XD... STITCH
     @SubscribeEvent
     public void onTextureStitch(TextureStitchEvent.Pre ev) {
         if (ev.map.getTextureType() == 0) {

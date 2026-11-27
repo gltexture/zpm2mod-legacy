@@ -27,6 +27,8 @@ import ru.BouH_.entity.projectile.EntityRocketZPBase;
 import ru.BouH_.network.NetworkHandler;
 import ru.BouH_.network.packets.fun.PacketRocketOwner;
 
+// IF YOU LOOK CLOSELY, YOU WILL SEE TONS OF THE SAME ROCKET CLASSES... RIT SHOULD BE REMASTERED
+// TODO REMASTER
 public abstract class EntityRocketOwnable extends EntityRocketZPBase implements IOwner {
     private String owner = "";
 

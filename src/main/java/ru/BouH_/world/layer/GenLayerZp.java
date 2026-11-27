@@ -46,7 +46,7 @@ public class GenLayerZp extends GenLayer {
     //-2603855873415445945
     //-104 100 1317
     public static GenLayer[] initializeAllBiomeGenerators(long p_75901_0_, WorldType p_75901_2_) {
-        GenLayerIsland genlayerisland = new GenLayerIsland(1000L);
+        GenLayerIsland2 genlayerisland = new GenLayerIsland2(1000L);
         GenLayerFuzzyZoom genlayerfuzzyzoom = new GenLayerFuzzyZoom(2000L, genlayerisland);
         GenLayerAddIsland genlayeraddisland = new GenLayerAddIsland(1L, genlayerfuzzyzoom);
         GenLayerZoom genlayerzoom = new GenLayerZoom(2001L, genlayeraddisland);
@@ -55,7 +55,7 @@ public class GenLayerZp extends GenLayer {
         genlayeraddisland = new GenLayerAddIsland(70L, genlayeraddisland);
         genlayeraddisland = new GenLayerAddIsland(170L, genlayeraddisland);
         genlayeraddisland = new GenLayerAddIsland(470L, genlayeraddisland);
-        GenLayerRemoveTooMuchOcean genlayerremovetoomuchocean = new GenLayerRemoveTooMuchOcean(123120L, genlayeraddisland);
+        GenLayerRemoveTooMuchOcean2 genlayerremovetoomuchocean = new GenLayerRemoveTooMuchOcean2(123120L, genlayeraddisland);
         byte b0 = getModdedBiomeSize(p_75901_2_, (byte) 4);
         GenLayer genlayer12 = GenLayerZoom.magnify(1200L, genlayerremovetoomuchocean, b0);
 

@@ -60,7 +60,7 @@ public class EntityCustomRocket extends EntityRocketZPBase {
 
     public void explode() {
         EntityPlayer player = this.getThrower() instanceof EntityPlayer ? (EntityPlayer) this.getThrower() : null;
-        ExplosionUtils.makeExplosion(this.worldObj, player, this, this.posX, this.posY + (double) (this.height / 16.0F), this.posZ, 4.0f, false, true, false);
+        ExplosionUtils.makeExplosion(this.worldObj, player, this, this.posX, this.posY + (double) (this.height / 16.0F), this.posZ, 8.0f, false, true, false);
         this.setDead();
     }
 

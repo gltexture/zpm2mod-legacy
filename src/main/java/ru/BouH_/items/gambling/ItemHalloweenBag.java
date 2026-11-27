@@ -18,7 +18,7 @@
  *
  */
 
-package ru.BouH_.items.cases;
+package ru.BouH_.items.gambling;
 
 import net.minecraft.entity.item.EntityFireworkRocket;
 import net.minecraft.entity.passive.EntityBat;
@@ -29,6 +29,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.world.World;
 import ru.BouH_.Main;
+import ru.BouH_.achievements.AchievementManager;
 import ru.BouH_.blocks.lootCases.EnumLootGroups;
 import ru.BouH_.entity.zombie.EntityZombieWolf;
 import ru.BouH_.init.ItemsZp;
@@ -58,6 +59,7 @@ public class ItemHalloweenBag extends Item {
 
     public ItemStack onItemUseFinish(ItemStack stack, World world, EntityPlayer player) {
         if (!world.isRemote) {
+            AchievementManager.instance.triggerAchievement(AchievementManager.instance.gambling, player);
             player.getEntityData().setInteger("cdThrow", 20);
             player.worldObj.playSoundAtEntity(player, Main.MODID + ":cloth", 1.0F, 0.9f + Main.rand.nextFloat() * 0.1f);
             if (Main.rand.nextFloat() <= 0.1f) {

@@ -156,6 +156,6 @@ public class LootTier1Police extends BlockLootCase {
     }
 
     public TileEntity createNewTileEntity(World p_149915_1_, int p_149915_2_) {
-        return new TileLootCase(EnumLootGroups.Tier1Police, 0.6f, true, this.chestType);
+        return new TileLootCase(EnumLootGroups.Tier1Police, 0.65f, true, this.chestType);
     }
 }

@@ -41,6 +41,8 @@ import ru.BouH_.utils.SoundUtils;
 
 import java.util.List;
 
+// IF YOU LOOK CLOSELY, YOU WILL SEE TONS OF THE SAME ROCKET CLASSES... RIT SHOULD BE REMASTERED
+// TODO REMASTER
 public abstract class EntityRocketZPBase extends Entity implements IProjectile {
     public int throwableShake;
     public boolean isCharging = true;

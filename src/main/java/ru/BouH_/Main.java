@@ -20,6 +20,8 @@
 
 package ru.BouH_;
 
+import com.bloodnbonesgaming.blockphysics.BlockPhysics;
+import com.bloodnbonesgaming.blockphysics.ModBlockPhysicsCompat;
 import cpw.mods.fml.common.FMLLog;
 import cpw.mods.fml.common.Mod;
 import cpw.mods.fml.common.Mod.EventHandler;
@@ -47,11 +49,21 @@ import java.io.File;
 import java.util.Calendar;
 import java.util.Random;
 
+
+/*
+!!!!WARNING!!!!
+As a developer, I must point out that the code for this mod is of very poor quality (legacy code). If you intend to use it seriously in your own projects, be sure to thoroughly check critical structures for bugs and backdoors. Good luck!
+!!!!WARNING!!!!v
+
+26.11.26: FUTURE MODDERS, THIS MOD SHOULD BE 70% REWRITTEN (AT LEAST)!
+26.11.26: I FELL IN NOSTALGIC, RETROSPECTED THE CODE.... AND MADE SOME COMMS IN ZP2 PROJ... :D
+ */
+
 @Mod(modid = Main.MODID, name = Main.MODNAME, version = Main.VERSION)
 public class Main implements Thread.UncaughtExceptionHandler {
     public static final String MODNAME = "Zombie Plague Mod 2";
     public static final String MODID = "zombieplague2";
-    public static final String VERSION = "1.6.35_1";
+    public static final String VERSION = "1.7.0";
     public static SettingsZp settingsZp;
     public static SettingsZombieMiningZp settingsZombieMiningZp;
     public static ConfigZp configZp = new ConfigZp();
@@ -62,7 +74,7 @@ public class Main implements Thread.UncaughtExceptionHandler {
     public static Main instance;
     public static Random rand = new Random();
     static String[] nothingToSeeHere = new String[7];
-    public static ModStatus modStatus = ModStatus.UNSTABLE;
+    public static ModStatus modStatus = ModStatus.DEV;
 
     static {
         nothingToSeeHere[0] = "****************************************";
@@ -93,10 +105,14 @@ public class Main implements Thread.UncaughtExceptionHandler {
         if (FMLLaunchHandler.side() == Side.CLIENT && Minecraft.getMinecraft().gameSettings.renderDistanceChunks > 16) {
             Minecraft.getMinecraft().gameSettings.renderDistanceChunks = 16;
         }
+        // IN ~2023 I WAS VERY PROUD ABOUT THIS SYSTEM....
         WeatherHandler.instance.rainManagerMap.put(0, new WeatherRainManager("0_rain", 0));
         WeatherHandler.instance.fogManagerMap.put(0, new WeatherFogManager("0_fog", 0));
         WeatherHandler.instance.rainManagerMap.put(2, new WeatherRainManager("2_rain", 2));
         WeatherHandler.instance.fogManagerMap.put(2, new WeatherFogManager("2_fog", 2));
+
+
+        // DONT TOUCH THE ORDER!!!! ITLL BREAK
         configZp.register();
         proxy.registerStackData();
         proxy.registerBaseZp();
@@ -108,6 +124,11 @@ public class Main implements Thread.UncaughtExceptionHandler {
         proxy.registerCrafts();
         proxy.registerKeyBindings();
         proxy.registerTileEntities();
+
+        {
+            BlockPhysics.initialize(event);
+            ModBlockPhysicsCompat.register();
+        }
     }
 
     @EventHandler
@@ -148,6 +169,7 @@ public class Main implements Thread.UncaughtExceptionHandler {
 
     @EventHandler
     public void postInit(FMLPostInitializationEvent event) throws InterruptedException {
+        // THIS IS TIER S THREAD MANAGEMENT 10/10
         synchronized (CommonProxy.MONITOR) {
             if (!CommonProxy.structuresLoaded) {
                 CommonProxy.MONITOR.wait();

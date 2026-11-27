@@ -30,6 +30,7 @@ import net.minecraft.world.gen.feature.WorldGenAbstractTree;
 import net.minecraft.world.gen.feature.WorldGenTrees;
 import ru.BouH_.Main;
 import ru.BouH_.blocks.BlockLayer;
+import ru.BouH_.hook.server.queue.WorldBlockQueue;
 import ru.BouH_.init.BlocksZp;
 import ru.BouH_.world.automata.Automata;
 import ru.BouH_.world.automata.MilitaryGenAutomata;
@@ -167,49 +168,86 @@ public class MilitaryGenerator implements ICityGen {
         int maxX = x + this.getScale(world) * (this.getMatrixSize(world) - 1);
         int maxZ = z + this.getScale(world) * (this.getMatrixSize(world) - 1);
         int wider = this.getScale(world) / 2 + 2;
-        for (int i = x - wider; i <= maxX + wider; i++) {
-            for (int o = z - wider; o <= maxZ + wider; o++) {
-                if (!((i == x - wider || i == maxX + wider || o == z - wider || o == maxZ + wider) && random.nextBoolean())) {
-                    for (int startY = this.findY(world, i, o); startY >= minY; startY--) {
+
+        int xMin = x - wider - 4;
+        int xMax = maxX + wider + 4;
+        int zMin = z - wider - 4;
+        int zMax = maxZ + wider + 4;
+
+        for (int i = xMin; i <= xMax; i++) {
+            for (int o = zMin; o <= zMax; o++) {
+                if (!((i == xMin || i == xMax || o == zMin || o == zMax) && random.nextBoolean())) {
+                    for (int startY = this.findY(world, i, o);
+                         startY >= minY;
+                         startY--) {
                         if (world.getBlock(i, minY + 1, o) instanceof BlockLayer || world.getBlock(i, startY + 1, o) instanceof BlockBush) {
                             world.setBlockToAir(i, startY + 1, o);
                         }
                         world.setBlockToAir(i, startY, o);
                     }
-                    world.setBlock(i, minY, o, this.footing);
+                    world.setBlock(i, minY, o, this.footing, 0, 2);
                     int startY2 = minY - 1;
                     while (!world.getBlock(i, startY2, o).isOpaqueCube()) {
-                        world.setBlock(i, startY2, o, this.footing2);
-                        startY2 -= 1;
+                        world.setBlock(i, startY2, o, this.footing2, 0, 2);
+                        startY2--;
                     }
                 }
             }
         }
-        for (int i = x - wider + 1; i <= maxX + wider - 1; i++) {
-            for (int j = 1; j < 7; j++) {
-                if (j > 2 && random.nextFloat() <= 0.05f) {
-                    break;
+
+        generateFence(world, xMin, xMax, zMin, zMax, minY);
+        generateFence(world, xMin + 3, xMax - 3, zMin + 3, zMax - 3, minY);
+
+        for (int i = xMin + 1; i < xMax - 1; i++) {
+            for (int offset = 1; offset <= 2; offset++) {
+                if (random.nextFloat() <= 0.45F) {
+                    Block stakes = random.nextFloat() <= 0.65F ? BlocksZp.scrap_stakes : BlocksZp.scrap_stakes_stage2;
+
+                    world.setBlock(i, minY + 1, zMin + offset, stakes, 0, 2);
+                    world.setBlock(i, minY + 1, zMax - offset, stakes, 0, 2);
                 }
-                Block block = (j <= 3 ? BlocksZp.concrete_f : j < 6 ? Blocks.iron_bars : (random.nextFloat() <= 0.7f ? BlocksZp.wire_stage2 : BlocksZp.wire));
-                world.setBlock(i, minY + j, z - wider + 1, block);
-                world.setBlock(i, minY + j, maxZ + wider - 1, block);
             }
         }
-        for (int i = z - wider + 1; i <= maxZ + wider - 1; i++) {
-            for (int j = 1; j < 7; j++) {
-                if (j > 3 && random.nextFloat() <= 0.05f) {
-                    break;
+
+        for (int i = zMin + 1; i < zMax - 1; i++) {
+            for (int offset = 1; offset <= 2; offset++) {
+                if (random.nextFloat() <= 0.45F) {
+                    Block stakes = random.nextFloat() <= 0.65F ? BlocksZp.scrap_stakes : BlocksZp.scrap_stakes_stage2;
+                    world.setBlock(xMin + offset, minY + 1, i, stakes, 0, 2);
+                    world.setBlock(xMax - offset, minY + 1, i, stakes, 0, 2);
                 }
-                Block block = (j <= 3 ? BlocksZp.concrete_f : j < 6 ? Blocks.iron_bars : (random.nextFloat() <= 0.7f ? BlocksZp.wire_stage2 : BlocksZp.wire));
-                world.setBlock(x - wider + 1, minY + j, i, block);
-                world.setBlock(maxX + wider - 1, minY + j, i, block);
             }
         }
     }
 
-    private void finalDecorate(Random random, World world, int x, int minY, int z) {
-        int maxX = x + this.getScale(world) * (this.getMatrixSize(world) - 1);
-        int maxZ = z + this.getScale(world) * (this.getMatrixSize(world) - 1);
+    private void generateFence(World world, int minX, int maxX, int minZ, int maxZ, int minY) {
+        for (int i = minX; i <= maxX; i++) {
+            generateFenceSegment(world, i, minZ, 0, 1, minY);
+            generateFenceSegment(world, i, maxZ, 0, -1, minY);
+        }
+
+        for (int i = minZ + 1; i < maxZ; i++) {
+            generateFenceSegment(world, minX, i, 1, 0, minY);
+            generateFenceSegment(world, maxX, i, -1, 0, minY);
+        }
+    }
+
+    private void generateFenceSegment(World world, int x, int z, int inwardX, int inwardZ, int minY) {
+        for (int y = -5; y <= 3; y++) {
+            world.setBlock(x, minY + y, z, BlocksZp.concrete_f, 0, 2);
+        }
+
+        for (int y = 4; y <= 6; y++) {
+            world.setBlock(x, minY + y, z, Blocks.iron_bars, 0, 2);
+        }
+        world.setBlock(x, minY + 7, z, BlocksZp.wire_stage2, 0, 2);
+        world.setBlock(x - inwardX, minY + 6, z - inwardZ, BlocksZp.wire, 0, 2);
+        world.setBlock(x + inwardX, minY + 6, z + inwardZ, BlocksZp.wire, 0, 2);
+    }
+
+    private void finalDecorate(Random random, World world, int x, int minY, int z, int matSize) {
+        int maxX = x + this.getScale(world) * (matSize - 1);
+        int maxZ = z + this.getScale(world) * (matSize - 1);
         int wider = this.getScale(world) / 2;
         for (int i = x; i <= maxX; i++) {
             for (int o = z; o <= maxZ; o++) {
@@ -264,18 +302,32 @@ public class MilitaryGenerator implements ICityGen {
     }
 
     public void genCity(Random random, World world, int x, int y, int z) {
-        this.clearRegion(random, world, x, y, z);
-        for (Object o : world.playerEntities) {
-            EntityPlayer entityPlayer = (EntityPlayer) o;
-            if (entityPlayer.posX >= x && entityPlayer.posZ >= z && entityPlayer.posX <= x + (this.getScale(world) * this.getMatrixSize(world)) && entityPlayer.posZ <= z + (this.getScale(world) * this.getMatrixSize(world))) {
-                entityPlayer.setPosition(x, this.findY(world, x, z), z);
-            }
+        WorldBlockQueue queue = WorldBlockQueue.get(world);
+        try {
+            this.clearRegion(random, world, x, y, z);
+           //for (Object o : world.playerEntities) {
+           //    EntityPlayer entityPlayer = (EntityPlayer) o;
+           //    if (entityPlayer.posX >= x && entityPlayer.posZ >= z && entityPlayer.posX <= x + (this.getScale(world) * this.getMatrixSize(world)) && entityPlayer.posZ <= z + (this.getScale(world) * this.getMatrixSize(world))) {
+           //        entityPlayer.setPosition(x, this.findY(world, x, z), z);
+           //    }
+           //}
+            MilitaryGenAutomata militaryGenAutomata = new MilitaryGenAutomata(this.getMatrixSize(world));
+            militaryGenAutomata.generate();
+            this.genRoads(random, militaryGenAutomata, world, x, y, z);
+            queue.beginGeneration();
+            this.genBuildings(random, militaryGenAutomata, world, x, y, z);
+            queue.endGeneration();
+            WorldBlockQueue.get(world).enqueuePostDecoration(() -> {
+                int maxX = x + this.getScale(world) * (this.getMatrixSize(world) - 1);
+                int maxZ = z + this.getScale(world) * (this.getMatrixSize(world) - 1);
+                int wider = this.getScale(world) / 2;
+                int minY = y;
+                finalDecorate(random, world, x, y, z, this.getMatrixSize(world));
+                movePlayersAboveStructure(world, x - wider, minY, z - wider, maxX + wider, minY + 1, maxZ + wider);
+            });
+        } finally {
+            queue.endGeneration();
         }
-        MilitaryGenAutomata militaryGenAutomata = new MilitaryGenAutomata(this.getMatrixSize(world));
-        militaryGenAutomata.generate();
-        this.genRoads(random, militaryGenAutomata, world, x, y, z);
-        this.genBuildings(random, militaryGenAutomata, world, x, y, z);
-        this.finalDecorate(random, world, x, y, z);
     }
 
     private void genRoads(Random random, Automata automata, World world, int x, int y, int z) {

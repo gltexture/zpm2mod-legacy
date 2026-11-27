@@ -43,6 +43,8 @@ import ru.BouH_.audio.AmbientSounds;
 import ru.BouH_.entity.ieep.PlayerMiscData;
 import ru.BouH_.entity.particle.EntityParticleColoredCloud;
 import ru.BouH_.entity.particle.EntityParticleLeaf;
+import ru.BouH_.entity.projectile.EntityBioWGasSource;
+import ru.BouH_.entity.projectile.EntityGasSource;
 import ru.BouH_.entity.zombie.EntityModZombie;
 import ru.BouH_.entity.zombie.EntityModZombie2;
 import ru.BouH_.gameplay.WorldManager;
@@ -57,6 +59,10 @@ import ru.BouH_.utils.TraceUtils;
 import ru.BouH_.weather.base.WeatherHandler;
 import ru.BouH_.weather.managers.WeatherRainManager;
 
+import java.util.List;
+
+// TODO: REMASTER
+// FUTURE DEVS, I WON'T REMASTER THIS HARDCODED PEACE OF DESIGN :). YOU SHOULD DO THAT INSTEAD OF ME! SORRY
 @SideOnly(Side.CLIENT)
 public class ClientHandler {
     public static int day;
@@ -71,11 +77,77 @@ public class ClientHandler {
     public boolean wasTesterSeen;
     public float nightBrightConstant = 0.0f;
 
+    // TODO REMAKE...
+    // I PASTE "REMAKE" ABOUT EVERYWHERE... DAMN
+    @SubscribeEvent
+    public void onTick2(TickEvent.ClientTickEvent ev) {
+        if (ev.phase != TickEvent.Phase.END) {
+            return;
+        }
+        Minecraft mc = Minecraft.getMinecraft();
+        EntityPlayerSP player = mc.thePlayer;
+        if (player == null || mc.theWorld == null) {
+            return;
+        }
+        for (Object entity : player.worldObj.loadedEntityList) {
+            if (entity instanceof EntityGasSource) {
+                EntityGasSource source = (EntityGasSource) entity;
+                final double GAS_RADIUS_X = 100.0D;
+                final double GAS_RADIUS_Y = 48.0D;
+                final double GAS_RADIUS_Z = 100.0D;
+                AxisAlignedBB aabb = AxisAlignedBB.getBoundingBox(
+                        source.posX - GAS_RADIUS_X,
+                        source.posY - GAS_RADIUS_Y,
+                        source.posZ - GAS_RADIUS_Z,
+                        source.posX + GAS_RADIUS_X,
+                        source.posY + GAS_RADIUS_Y,
+                        source.posZ + GAS_RADIUS_Z
+                );
+                for (int i = 0; i < 2; i++) {
+                    if (player.worldObj.rand.nextFloat() > 0.7F) {
+                        continue;
+                    }
+                    double x = aabb.minX + player.worldObj.rand.nextDouble() * (aabb.maxX - aabb.minX);
+                    double y = aabb.minY + player.worldObj.rand.nextDouble() * (aabb.maxY - aabb.minY);
+                    double z = aabb.minZ + player.worldObj.rand.nextDouble() * (aabb.maxZ - aabb.minZ);
+                    float scale = 1.5F + player.worldObj.rand.nextFloat() * 1.8F;
+                    Minecraft.getMinecraft().effectRenderer.addEffect(new EntityParticleColoredCloud(player.worldObj, x, y, z, (player.worldObj.rand.nextDouble() - 0.5D) * 0.025D, 0.015D + player.worldObj.rand.nextDouble() * 0.035D, (player.worldObj.rand.nextDouble() - 0.5D) * 0.025D, new float[]{0.20F, 0.30F, 0.08F}, scale));
+                }
+            } else if (entity instanceof EntityBioWGasSource) {
+                EntityBioWGasSource source = (EntityBioWGasSource) entity;
+
+                final double BIO_RADIUS_X = 20.0D;
+                final double BIO_RADIUS_Y = 16.0D;
+                final double BIO_RADIUS_Z = 20.0D;
+
+                AxisAlignedBB aabb = AxisAlignedBB.getBoundingBox(
+                        source.posX - BIO_RADIUS_X,
+                        source.posY - BIO_RADIUS_Y,
+                        source.posZ - BIO_RADIUS_Z,
+                        source.posX + BIO_RADIUS_X,
+                        source.posY + BIO_RADIUS_Y,
+                        source.posZ + BIO_RADIUS_Z
+                );
+                for (int i = 0; i < 2; i++) {
+                    if (player.worldObj.rand.nextFloat() > 0.7F) {
+                        continue;
+                    }
+                    double x = aabb.minX + player.worldObj.rand.nextDouble() * (aabb.maxX - aabb.minX);
+                    double y = aabb.minY + player.worldObj.rand.nextDouble() * (aabb.maxY - aabb.minY);
+                    double z = aabb.minZ + player.worldObj.rand.nextDouble() * (aabb.maxZ - aabb.minZ);
+                    float scale = 1.5F + player.worldObj.rand.nextFloat() * 1.8F;
+                    Minecraft.getMinecraft().effectRenderer.addEffect(new EntityParticleColoredCloud(player.worldObj, x, y, z, (player.worldObj.rand.nextDouble() - 0.5D) * 0.025D, 0.015D + player.worldObj.rand.nextDouble() * 0.035D, (player.worldObj.rand.nextDouble() - 0.5D) * 0.025D, new float[]{0.9F, 1.0F, 1.0F}, scale));
+                }
+            }
+        }
+    }
+
     @SubscribeEvent
     public void onTick(TickEvent.ClientTickEvent ev) {
         Minecraft mc = Minecraft.getMinecraft();
         EntityPlayerSP player = mc.thePlayer;
         //TODO: Remake this shit
+        // UPD: IT DEFINITELY SHOULD BE REMADE
         if (player != null && !mc.isGamePaused()) {
             if (ev.phase == TickEvent.Phase.START) {
                 float f2 = 0.0f;
@@ -304,6 +376,7 @@ public class ClientHandler {
                     }
                 }
             }
+            // I REALLY LIKE THAT SIMPLE PARTICLE
             if (Main.settingsZp.fancyLeaf.isFlag()) {
                 if (block instanceof BlockLeaves) {
                     if (world.getBlockMetadata(i1, j1, k1) != 1 && world.isAirBlock(i1, j1 - 1, k1)) {

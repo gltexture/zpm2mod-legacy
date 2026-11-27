@@ -71,6 +71,9 @@ import ru.BouH_.utils.SoundUtils;
 
 import java.util.List;
 
+// TODO ERASE AND DESTROY THIS FUCKING CRAP CLASS
+// I BELIEVE, THAT THIS IS THE WORST CLASS IN ZP2... SORRY, BUT 5YRS AGO I KNEW NOTHING ABOUT OPENGL AND RENDERING... YES, THIS CLASS I DEV 99% RANDOMLY :D
+// @JustK1ller, THIS CLASS - IS THE REASON, WHY IT IS UNREAL TO DO JSON ON RENDERER :)
 public final class GunItemRender implements IItemRenderer {
     private static final ResourceLocation flash = new ResourceLocation(Main.MODID + ":textures/misc/flash.png");
     private static final ResourceLocation[] muzzleFlash = new ResourceLocation[]{new ResourceLocation(Main.MODID + ":textures/misc/muzzleflash1.png"), new ResourceLocation(Main.MODID + ":textures/misc/muzzleflash2.png"), new ResourceLocation(Main.MODID + ":textures/misc/muzzleflash3.png"), new ResourceLocation(Main.MODID + ":textures/misc/muzzleflash4.png"), new ResourceLocation(Main.MODID + ":textures/misc/muzzleflash5.png"), new ResourceLocation(Main.MODID + ":textures/misc/muzzleflash6.png")};
@@ -232,6 +235,8 @@ public final class GunItemRender implements IItemRenderer {
         return false;
     }
 
+    // TODO REMAKE REMAKE!!!!!!!!!!!!!
+    // THE PROBLEMO IS.... JUST LOOK BELOW....
     @Override
     public void renderItem(ItemRenderType type, ItemStack itemRendering, Object... data) {
         Tessellator tessellator = Tessellator.instance;

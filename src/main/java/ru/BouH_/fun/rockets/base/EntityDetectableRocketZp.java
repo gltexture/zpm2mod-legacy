@@ -23,6 +23,8 @@ package ru.BouH_.fun.rockets.base;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.world.World;
 
+// IF YOU LOOK CLOSELY, YOU WILL SEE TONS OF THE SAME ROCKET CLASSES... RIT SHOULD BE REMASTERED
+// TODO REMASTER
 public abstract class EntityDetectableRocketZp extends EntityRocketOwnable {
     protected EntityDefenceRocketZp homingRocket;
     private int seekPunishment;

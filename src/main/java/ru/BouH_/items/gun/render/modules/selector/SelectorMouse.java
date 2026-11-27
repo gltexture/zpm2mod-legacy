@@ -29,6 +29,7 @@ import ru.BouH_.items.gun.render.slot.SlotInfo;
 
 import java.util.List;
 
+// AT LEAST, I USED INTERFACE...
 public class SelectorMouse implements ISelector {
     private final List<ModuleSection> moduleSectionList;
     private final GuiModules guiModules;

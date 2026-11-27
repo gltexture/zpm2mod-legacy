@@ -30,49 +30,68 @@ import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.IChunkProvider;
+import net.minecraftforge.event.world.WorldEvent;
 import ru.BouH_.ConfigZp;
 import ru.BouH_.Main;
 import ru.BouH_.entity.projectile.EntityFlare2;
+import ru.BouH_.entity.zombie.*;
 import ru.BouH_.gameplay.WorldManager;
 import ru.BouH_.network.NetworkHandler;
 import ru.BouH_.network.packets.misc.sound.PacketSound;
 import ru.BouH_.world.generator.cities.SpecialGenerator;
+import ru.BouH_.world.generator.save.WorldSaveEvents;
 import ru.BouH_.world.structures.base.AStructure;
 import ru.BouH_.world.structures.base.StructureHolder;
-import ru.BouH_.world.structures.building.EventStructure;
+import ru.BouH_.world.structures.building.HeliEventStructure;
 import ru.BouH_.world.type.WorldTypeZp;
 
 import java.io.Serializable;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Random;
-import java.util.Set;
+import java.util.*;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 
 public class DynamicEventsGenerator extends AGenerator {
     public static DynamicEventsGenerator instance = new DynamicEventsGenerator();
-    public Set<Target> targets;
-    private AStructure heliCrash;
+    public List<Target> targets;
+    private List<AStructure> heliCrash;
 
     protected DynamicEventsGenerator() {
         super(3);
-        this.targets = new HashSet<>();
+        this.targets = new ArrayList<>();
     }
 
     @Override
     public void loadStructures() {
-        StructureHolder dynamic_helicrash1 = StructureHolder.create("dynamic/dynamic_helicrash1");
-        this.heliCrash = new EventStructure(dynamic_helicrash1, 1);
+        StructureHolder dynamic_helicrash1 = StructureHolder.create("dynamic/dynamic_heli1");
+        StructureHolder dynamic_helicrash2 = StructureHolder.create("dynamic/dynamic_heli2");
+        StructureHolder dynamic_helicrash3 = StructureHolder.create("dynamic/dynamic_heli3");
+        this.heliCrash = new ArrayList<AStructure>() {{
+            add(new HeliEventStructure(dynamic_helicrash1, 1));
+            add(new HeliEventStructure(dynamic_helicrash2, 1));
+            add(new HeliEventStructure(dynamic_helicrash3, 1));
+        }};
+    }
+
+    @SubscribeEvent
+    public void onWorldLoad(WorldEvent.Load ev) {
+        WorldSaveEvents.getStorage(ev.world);
+    }
+
+    @SubscribeEvent
+    public void onWorldSave(WorldEvent.Save ev) {
+        Objects.requireNonNull(WorldSaveEvents.getStorage(ev.world)).markDirty();
     }
 
     @SubscribeEvent
     public void onWorldTick(TickEvent.WorldTickEvent ev) {
         if (ConfigZp.dynamicEvents && SpecialGenerator.getTerType(ev.world) instanceof WorldTypeZp) {
             if (ev.phase == TickEvent.Phase.END) {
-                if (WorldManager.instance.serverWorldTickTime >= 2) {
+                if (WorldManager.instance.serverWorldTickTime == 0) {
                     int day = (int) (ev.world.getTotalWorldTime() / 24000);
                     if (day > 0) {
                         if (day % 3 == 0) {
-                            if (ev.world.getWorldTime() % 24000 == 6800) {
+                            //System.out.println(ev.world.getWorldTime() % 24000);
+                            if (ev.world.getWorldTime() % 24000 == 3000) {
                                 for (Object o : ev.world.playerEntities) {
                                     EntityPlayer entityPlayer = (EntityPlayer) o;
                                     if (Main.rand.nextFloat() <= 0.15f) {
@@ -82,7 +101,7 @@ public class DynamicEventsGenerator extends AGenerator {
                                 this.targets.removeIf(Target::isGenerated);
                             }
                         }
-                        if (day % 5 == 0) {
+                        if (day % 7 == 0) {
                             if (ev.world.getWorldTime() % 24000 == 3200) {
                                 for (Object o : ev.world.playerEntities) {
                                     EntityPlayer entityPlayer = (EntityPlayer) o;
@@ -106,22 +125,67 @@ public class DynamicEventsGenerator extends AGenerator {
     }
 
     private void tryGenHeliCrash(EntityPlayer entityPlayer, World world) {
-        Iterator<Target> iterator = this.targets.iterator();
-        for (Target target : this.targets) {
+        /*
+                for (Target target : this.targets) {
             if (target.getStructure() == this.heliCrash && target.isGenerated() && entityPlayer.getDistance(target.x, entityPlayer.posY, target.z) <= 400) {
                 return;
             }
         }
+         */
+        Collections.shuffle(this.targets);
+        Iterator<Target> iterator = this.targets.iterator();
         while (iterator.hasNext()) {
             Target target = iterator.next();
             if (!target.isGenerated()) {
+                AStructure structure = this.heliCrash.get(target.getId());
                 if (entityPlayer.getDistance(target.x, entityPlayer.posY, target.z) > 86 && entityPlayer.getDistance(target.x, entityPlayer.posY, target.z) <= 318) {
-                    if (this.checkStructureRegion(world, target.getX(), target.getY(), target.getZ(), target.getX() + target.getStructure().getStructureHolder().getMaxX(), target.getY() + target.getStructure().getStructureHolder().getMaxY(), target.getZ() + target.getStructure().getStructureHolder().getMaxZ())) {
-                        System.out.println(target.getX() + " " + target.getZ());
-                        NetworkHandler.NETWORK.sendToAllAround(new PacketSound(0), new NetworkRegistry.TargetPoint(0, target.x, entityPlayer.posY, target.z, 324));
-                        target.getStructure().runGenerator(world, target.getX(), target.getY(), target.getZ(), 0);
-                        target.setGenerated(true);
-                        break;
+                    if (this.checkStructureRegion(world, target.getX(), target.getY(), target.getZ(), target.getX() + structure.getStructureHolder().getMaxX(), target.getY() + structure.getStructureHolder().getMaxY(), target.getZ() + structure.getStructureHolder().getMaxZ())) {
+                        if (structure.runGenerator(world, target.getX(), target.getY(), target.getZ(), 0)) {
+                            System.out.println(target.getX() + " " + target.getZ());
+                            NetworkHandler.NETWORK.sendToAllAround(new PacketSound(0), new NetworkRegistry.TargetPoint(0, target.x, entityPlayer.posY, target.z, 324));
+                            target.setGenerated(true);
+
+                            {
+                                int minX = target.getX();
+                                int minZ = target.getZ();
+                                int maxX = minX + structure.getStructureHolder().getMaxX();
+                                int maxZ = minZ + structure.getStructureHolder().getMaxZ();
+                                for (int i = 0; i < 6; i++) {
+                                    AZombieBase zombie;
+                                    if (i == 0) {
+                                        zombie = new EntityZombieTank(world);
+                                    } else {
+                                        zombie = world.rand.nextFloat() < 0.75F ? new EntityZombieMilitary(world) : new EntityZombieCitizen(world);
+                                    }
+                                    int side = world.rand.nextInt(4);
+                                    double x;
+                                    double z;
+                                    switch (side) {
+                                        case 0:
+                                            x = (minX + maxX + 1) / 2.0;
+                                            z = minZ - 1;
+                                            break;
+                                        case 1:
+                                            x = (minX + maxX + 1) / 2.0;
+                                            z = maxZ + 1;
+                                            break;
+                                        case 2:
+                                            x = minX - 1;
+                                            z = (minZ + maxZ + 1) / 2.0;
+                                            break;
+                                        default:
+                                            x = maxX + 1;
+                                            z = (minZ + maxZ + 1) / 2.0;
+                                            break;
+                                    }
+                                    zombie.setPosition(x + 0.5, target.getY() + 2, z + 0.5);
+                                    zombie.onSpawnWithEgg(null);
+                                    zombie.lockUnloadingTicks = 3600;
+                                    world.spawnEntityInWorld(zombie);
+                                }
+                            }
+                            break;
+                        }
                     } else {
                         iterator.remove();
                     }
@@ -135,10 +199,16 @@ public class DynamicEventsGenerator extends AGenerator {
         int x = chunkX * 16 + 8;
         int z = chunkZ * 16 + 8;
         int y = this.findY(world, x, z);
-        AStructure aStructure = this.heliCrash;
-        if (SpecialGenerator.getTerType(world) instanceof WorldTypeZp) {
-            if (this.checkRegion(world, aStructure, x, y, z)) {
-                this.targets.add(new Target(aStructure, x, y, z));
+
+        List<Integer> list = IntStream.rangeClosed(0, this.heliCrash.size() - 1).boxed().collect(Collectors.toList());
+        Collections.shuffle(list);
+        for (int i : list) {
+            AStructure aStructure = this.heliCrash.get(i);
+            if (SpecialGenerator.getTerType(world) instanceof WorldTypeZp) {
+                if (this.checkRegion(world, aStructure, x, y, z)) {
+                    this.targets.add(new Target(i, x, y, z));
+                    return;
+                }
             }
         }
     }
@@ -186,15 +256,15 @@ public class DynamicEventsGenerator extends AGenerator {
         private final int x;
         private final int y;
         private final int z;
-        private final AStructure aStructure;
+        private final int id;
         private boolean isGenerated;
 
-        public Target(AStructure aStructure, int x, int y, int z) {
+        public Target(int id, int x, int y, int z) {
             this.x = x;
             this.y = y;
             this.z = z;
             this.isGenerated = false;
-            this.aStructure = aStructure;
+            this.id = id;
         }
 
         public int getX() {
@@ -217,8 +287,8 @@ public class DynamicEventsGenerator extends AGenerator {
             this.isGenerated = generated;
         }
 
-        public AStructure getStructure() {
-            return this.aStructure;
+        public int getId() {
+            return this.id;
         }
     }
 }

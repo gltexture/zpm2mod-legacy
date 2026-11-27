@@ -48,6 +48,6 @@ public class ItemWrench extends Item {
     }
 
     public float getStrVsBlock(ItemStack p_150893_1_, Block block) {
-        return block == BlocksZp.scrap ? 6.0f : (block instanceof BlockWorkbench || block instanceof BlockFurnace) ? 2.0f : 1.0f;
+        return block == BlocksZp.scrap ? 12.0f : (block instanceof BlockWorkbench || block instanceof BlockFurnace) ? 2.0f : 1.0f;
     }
 }

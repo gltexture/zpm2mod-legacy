@@ -32,6 +32,7 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.entity.item.EntityItem;
+import net.minecraft.entity.item.EntityTNTPrimed;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.projectile.EntityArrow;
 import net.minecraft.init.Blocks;
@@ -55,6 +56,7 @@ import ru.BouH_.Main;
 import ru.BouH_.achievements.AchievementManager;
 import ru.BouH_.blocks.BlockLayer;
 import ru.BouH_.entity.particle.EntityParticleColoredCloud;
+import ru.BouH_.hook.server.queue.WorldBlockQueue;
 import ru.BouH_.init.BlocksZp;
 import ru.BouH_.init.FluidsZp;
 import ru.BouH_.init.ItemsZp;
@@ -76,6 +78,23 @@ import java.util.Random;
 import static net.minecraftforge.common.util.ForgeDirection.UP;
 
 public class BlockHook {
+    @Hook(returnCondition = ReturnCondition.ON_TRUE)
+    public static boolean setBlock(World world, int x, int y, int z, Block blockIn, int metadataIn, int flags) {
+        WorldBlockQueue queue = WorldBlockQueue.get(world);
+        if (!world.isRemote && queue.isGenerationActive() && !queue.isProcessing()) {
+            queue.enqueue(x, y, z, blockIn, metadataIn, flags);
+            return true;
+        }
+        return false;
+    }
+
+    @Hook(returnCondition = ReturnCondition.ALWAYS)
+    public static void explode(EntityTNTPrimed primed)
+    {
+        float f = 9.0F;
+        primed.worldObj.createExplosion(primed, primed.posX, primed.posY, primed.posZ, f, true);
+    }
+
     @Hook(returnCondition = ReturnCondition.ALWAYS)
     public static void onEntityCollidedWithBlock(BlockPortal por, World p_149670_1_, int p_149670_2_, int p_149670_3_, int p_149670_4_, Entity p_149670_5_) {
         if (p_149670_5_ instanceof EntityPlayer && p_149670_5_.ridingEntity == null) {
@@ -238,7 +257,7 @@ public class BlockHook {
                                     if (player.worldObj.isAirBlock(enchantment.posX - (x - enchantment.posX) / 2 + k, y, enchantment.posZ - (z - enchantment.posZ) / 2 + j)) {
                                         if (player.worldObj.getBlock(x, y, z) == Blocks.bookshelf) {
                                             NetworkHandler.NETWORK.sendToAllAround(new ParticleBookExplode(x + Main.rand.nextFloat(), y + Main.rand.nextFloat(), z + Main.rand.nextFloat()), new NetworkRegistry.TargetPoint(player.dimension, x, y, z, 64));
-                                            player.worldObj.setBlock(x, y, z, BlocksZp.empty_bookshelf);
+                                            player.worldObj.setBlock(x, y, z, BlocksZp.empty_bookshelf, 0, 2);
                                             player.worldObj.setBlockMetadataWithNotify(x, y, z, Main.rand.nextInt(3), 0);
                                             if (++summary >= max) {
                                                 break loop1;
@@ -401,7 +420,7 @@ public class BlockHook {
             tileEntityFurnace.setInventorySlotContents(0, null);
             return true;
         } else if (tileEntityFurnace.getStackInSlot(0) != null && tileEntityFurnace.getStackInSlot(0).getItem() == Item.getItemFromBlock(BlocksZp.uranium)) {
-            if (Main.rand.nextFloat() <= 0.95f) {
+            if (Main.rand.nextFloat() <= 0.85f) {
                 --tileEntityFurnace.getStackInSlot(0).stackSize;
                 if (tileEntityFurnace.getStackInSlot(0).stackSize <= 0) {
                     tileEntityFurnace.setInventorySlotContents(0, null);
@@ -417,7 +436,7 @@ public class BlockHook {
                 return true;
             }
         } else if (tileEntityFurnace.getStackInSlot(0) != null && tileEntityFurnace.getStackInSlot(0).getItem() == Items.rotten_flesh) {
-            if (Main.rand.nextFloat() <= 0.6f) {
+            if (Main.rand.nextFloat() <= 0.65f) {
                 --tileEntityFurnace.getStackInSlot(0).stackSize;
                 if (tileEntityFurnace.getStackInSlot(0).stackSize <= 0) {
                     tileEntityFurnace.setInventorySlotContents(0, null);

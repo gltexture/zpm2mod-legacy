@@ -121,7 +121,7 @@ public class NatureStructure extends AStructure {
 
                     if (this.footing2 != null) {
                         while (!world.getBlock(i, minY, j).isOpaqueCube() && minY > 0) {
-                            world.setBlock(i, minY, j, this.footing2);
+                            world.setBlock(i, minY, j, this.footing2, 0, 2);
                             minY -= 1;
                         }
                     }
@@ -186,7 +186,7 @@ public class NatureStructure extends AStructure {
         }
 
         world.setBlock(posX, posY, posZ, block, meta, 2);
-        world.setBlockMetadataWithNotify(posX, posY, posZ, meta, 2);
+        //world.setBlockMetadataWithNotify(posX, posY, posZ, meta, 2);
     }
 
     private boolean checkRegion(World world, int minX, int minY, int minZ, int maxX, int maxY, int maxZ) {

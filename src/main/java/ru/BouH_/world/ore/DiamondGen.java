@@ -38,7 +38,7 @@ public class DiamondGen implements IWorldGenerator {
                 int z = chunkZ * 16 + Main.rand.nextInt(16);
                 if (world.getBlock(x, y, z) == Blocks.stone) {
                     if (world.isAirBlock(x - 1, y, z) || world.isAirBlock(x + 1, y, z) || world.isAirBlock(x, y, z - 1) || world.isAirBlock(x, y, z + 1) || world.isAirBlock(x, y - 1, z) || world.isAirBlock(x, y + 1, z)) {
-                        world.setBlock(x, y, z, Blocks.diamond_ore);
+                        world.setBlock(x, y, z, Blocks.diamond_ore, 0, 2);
                     }
                 }
             }

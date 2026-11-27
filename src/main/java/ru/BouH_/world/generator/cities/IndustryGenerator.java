@@ -30,6 +30,7 @@ import net.minecraft.world.gen.feature.WorldGenAbstractTree;
 import net.minecraft.world.gen.feature.WorldGenTrees;
 import ru.BouH_.Main;
 import ru.BouH_.blocks.BlockLayer;
+import ru.BouH_.hook.server.queue.WorldBlockQueue;
 import ru.BouH_.init.BlocksZp;
 import ru.BouH_.init.FluidsZp;
 import ru.BouH_.world.automata.Automata;
@@ -146,7 +147,7 @@ public class IndustryGenerator implements ICityGen {
 
     @Override
     public int defaultMatrixSize() {
-        return 4;
+        return 5;
     }
 
     @Override
@@ -201,9 +202,9 @@ public class IndustryGenerator implements ICityGen {
         }
     }
 
-    private void finalDecorate(Random random, World world, int x, int minY, int z) {
-        int maxX = x + this.getScale(world) * (this.getMatrixSize(world) - 1);
-        int maxZ = z + this.getScale(world) * (this.getMatrixSize(world) - 1);
+    private void finalDecorate(Random random, World world, int x, int minY, int z, int matSize) {
+        int maxX = x + this.getScale(world) * (matSize - 1);
+        int maxZ = z + this.getScale(world) * (matSize - 1);
         int wider = this.getScale(world) / 2;
         for (int i = x; i <= maxX; i++) {
             for (int o = z; o <= maxZ; o++) {
@@ -252,18 +253,32 @@ public class IndustryGenerator implements ICityGen {
     }
 
     public void genCity(Random random, World world, int x, int y, int z) {
-        this.clearRegion(random, world, x, y, z);
-        for (Object o : world.playerEntities) {
-            EntityPlayer entityPlayer = (EntityPlayer) o;
-            if (entityPlayer.posX >= x && entityPlayer.posZ >= z && entityPlayer.posX <= x + (this.getScale(world) * this.getMatrixSize(world)) && entityPlayer.posZ <= z + (this.getScale(world) * this.getMatrixSize(world))) {
-                entityPlayer.setPosition(x, this.findY(world, x, z), z);
-            }
+        WorldBlockQueue queue = WorldBlockQueue.get(world);
+        try {
+            this.clearRegion(random, world, x, y, z);
+           //for (Object o : world.playerEntities) {
+           //    EntityPlayer entityPlayer = (EntityPlayer) o;
+           //    if (entityPlayer.posX >= x && entityPlayer.posZ >= z && entityPlayer.posX <= x + (this.getScale(world) * this.getMatrixSize(world)) && entityPlayer.posZ <= z + (this.getScale(world) * this.getMatrixSize(world))) {
+           //        entityPlayer.setPosition(x, this.findY(world, x, z), z);
+           //    }
+           //}
+            IndustryGenAutomata industryGenAutomata = new IndustryGenAutomata(this.getMatrixSize(world));
+            industryGenAutomata.generate();
+            this.genRoads(random, industryGenAutomata, world, x, y, z);
+            queue.beginGeneration();
+            this.genBuildings(random, industryGenAutomata, world, x, y, z);
+            queue.endGeneration();
+            WorldBlockQueue.get(world).enqueuePostDecoration(() -> {
+                int maxX = x + this.getScale(world) * (this.getMatrixSize(world) - 1);
+                int maxZ = z + this.getScale(world) * (this.getMatrixSize(world) - 1);
+                int wider = this.getScale(world) / 2;
+                int minY = y;
+                finalDecorate(random, world, x, y, z, this.getMatrixSize(world));
+                movePlayersAboveStructure(world, x - wider, minY, z - wider, maxX + wider, minY + 1, maxZ + wider);
+            });
+        } finally {
+            queue.endGeneration();
         }
-        IndustryGenAutomata industryGenAutomata = new IndustryGenAutomata(this.getMatrixSize(world));
-        industryGenAutomata.generate();
-        this.genRoads(random, industryGenAutomata, world, x, y, z);
-        this.genBuildings(random, industryGenAutomata, world, x, y, z);
-        this.finalDecorate(random, world, x, y, z);
     }
 
     private void genRoads(Random random, Automata automata, World world, int x, int y, int z) {

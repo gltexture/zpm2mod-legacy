@@ -45,6 +45,7 @@ public class GuiMainZp extends GuiScreen implements GuiYesNoCallback {
     private final LinkButton buttonDiscord;
     private final LinkButton buttonModrinth;
     private final LinkButton buttonGit;
+    private final LinkButton buttonZP3;
     private final ResourceLocation[] resourceLocations = new ResourceLocation[backgroundCount + 1];
     private final ResourceLocation background = new ResourceLocation(Main.MODID + ":textures/misc/zpm.png");
     private int currentBackground = Main.rand.nextInt(backgroundCount + 1);
@@ -55,6 +56,7 @@ public class GuiMainZp extends GuiScreen implements GuiYesNoCallback {
         this.buttonDiscord = new LinkButton(new ResourceLocation(Main.MODID + ":textures/misc/discord.png"), "https://discord.gg/bb6AaU6Taw", 2, 2);
         this.buttonModrinth = new LinkButton(new ResourceLocation(Main.MODID + ":textures/misc/modrinth.png"), "https://modrinth.com/mod/zombie-plague-2-hardcore-zombie-apocalypse", 2, 28);
         this.buttonGit = new LinkButton(new ResourceLocation(Main.MODID + ":textures/misc/github.png"), "https://github.com/alfabouh/zpm2mod-legacy", 2, 54);
+        this.buttonZP3 = new LinkButton(new ResourceLocation(Main.MODID + ":textures/misc/ZP3.jpg"), "https://www.curseforge.com/minecraft/mc-mods/zombie-plague-3", 2, 106);
 
         for (int i = 0; i < this.backgroundCount + 1; i++) {
             this.resourceLocations[i] = new ResourceLocation(Main.MODID + ":textures/misc/background/background" + i + ".png");
@@ -106,6 +108,7 @@ public class GuiMainZp extends GuiScreen implements GuiYesNoCallback {
         this.buttonDiscord.update(mX, mY);
         this.buttonModrinth.update(mX, mY);
         this.buttonGit.update(mX, mY);
+        this.buttonZP3.update(mX, mY);
     }
 
     protected void mouseClicked(int mouseX, int mouseY, int mouseButton) {
@@ -114,6 +117,7 @@ public class GuiMainZp extends GuiScreen implements GuiYesNoCallback {
             this.buttonDiscord.onClick();
             this.buttonModrinth.onClick();
             this.buttonGit.onClick();
+            this.buttonZP3.onClick();
         }
     }
 
@@ -170,16 +174,20 @@ public class GuiMainZp extends GuiScreen implements GuiYesNoCallback {
         {
             switch (Minecraft.getMinecraft().gameSettings.language) {
                 case "zh_CN": {
-                    RenderUtils.drawStringInSquare("Chinese translation made by: @Bucket_Wang", 2, this.height - 40, 0x00ff00);
+                    RenderUtils.drawStringInSquare("Chinese translation made by: @Bucket_Wang", 2, this.height - 50, 0x00ff00);
                     break;
                 }
                 case "ko_KR": {
-                    RenderUtils.drawStringInSquare("Korean translation made by: @youza121", 2, this.height - 40, 0x00ff00);
+                    RenderUtils.drawStringInSquare("Korean translation made by: @youza121", 2, this.height - 50, 0x00ff00);
                     break;
                 }
             }
         }
 
+        {
+            String physicsInfo = "Integrated: BlockPhysics (@bloodnbonesgaming), ClientFixer (@gamerforEA)";
+            RenderUtils.drawStringInSquare(physicsInfo, 2, this.height - 40, 0xffff00);
+        }
         String s = "Minecraft";
         String s1 = "Copyright Mojang AB";
         RenderUtils.drawStringInSquare(s, 2, this.height - 30, -1);

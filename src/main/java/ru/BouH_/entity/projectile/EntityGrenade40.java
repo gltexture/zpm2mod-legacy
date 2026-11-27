@@ -32,6 +32,7 @@ import net.minecraft.world.World;
 import ru.BouH_.entity.particle.EntityParticleGunSmoke;
 import ru.BouH_.utils.ExplosionUtils;
 
+// THE 999999s COPY OF THE SAME LOGIC! REMAKE TODO
 public class EntityGrenade40 extends EntityThrowableZPBase {
     public final float gravity = 0.03f;
 
@@ -56,7 +57,7 @@ public class EntityGrenade40 extends EntityThrowableZPBase {
 
     public void explode() {
         EntityPlayer player = this.getThrower() instanceof EntityPlayer ? (EntityPlayer) this.getThrower() : null;
-        ExplosionUtils.makeExplosion(this.worldObj, player, this, this.posX, this.posY + (double) (this.height / 16.0F), this.posZ, 6.0f, false, true, false);
+        ExplosionUtils.makeExplosion(this.worldObj, player, this, this.posX, this.posY + (double) (this.height / 16.0F), this.posZ, 8.0f, true, true, false);
         this.setDead();
     }
 

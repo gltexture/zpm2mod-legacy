@@ -28,6 +28,7 @@ import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.gen.feature.WorldGenAbstractTree;
 import net.minecraft.world.gen.feature.WorldGenTrees;
+import ru.BouH_.hook.server.queue.WorldBlockQueue;
 import ru.BouH_.init.BlocksZp;
 import ru.BouH_.world.automata.Automata;
 import ru.BouH_.world.automata.Structures;
@@ -374,11 +375,11 @@ public class CityGenerator implements ICityGen {
         }
     }
 
-    private void finalDecorate(Random random, World world, int x, int minY, int z) {
+    private void finalDecorate(Random random, World world, int x, int minY, int z, int matSize) {
         //-8712810937854479305
         //1350 -2300
-        int maxX = x + this.getScale(world) * (this.getMatrixSize(world) - 1);
-        int maxZ = z + this.getScale(world) * (this.getMatrixSize(world) - 1);
+        int maxX = x + this.getScale(world) * (matSize - 1);
+        int maxZ = z + this.getScale(world) * (matSize - 1);
         int wider = this.getScale(world) / 2;
         for (int i = x - wider; i <= maxX + wider; i++) {
             for (int o = z - wider; o <= maxZ + wider; o++) {
@@ -422,18 +423,32 @@ public class CityGenerator implements ICityGen {
     }
 
     public void genCity(Random random, World world, int x, int y, int z) {
-        this.clearRegion(random, world, x, y, z);
-        for (Object o : world.playerEntities) {
-            EntityPlayer entityPlayer = (EntityPlayer) o;
-            if (entityPlayer.posX >= x && entityPlayer.posZ >= z && entityPlayer.posX <= x + (this.getScale(world) * this.getMatrixSize(world)) && entityPlayer.posZ <= z + (this.getScale(world) * this.getMatrixSize(world))) {
-                entityPlayer.setPosition(x, this.findY(world, x, z), z);
-            }
+        WorldBlockQueue queue = WorldBlockQueue.get(world);
+        try {
+            this.clearRegion(random, world, x, y, z);
+            //for (Object o : world.playerEntities) {
+            //    EntityPlayer entityPlayer = (EntityPlayer) o;
+            //    if (entityPlayer.posX >= x && entityPlayer.posZ >= z && entityPlayer.posX <= x + (this.getScale(world) * this.getMatrixSize(world)) && entityPlayer.posZ <= z + (this.getScale(world) * this.getMatrixSize(world))) {
+            //        entityPlayer.setPosition(x, this.findY(world, x, z), z);
+            //    }
+            //}
+            TownGenAutomata townGenAutomata = new TownGenAutomata(this.getMatrixSize(world));
+            townGenAutomata.generate();
+            this.genRoads(random, townGenAutomata, world, x, y, z);
+            queue.beginGeneration();
+            this.genBuildings(random, townGenAutomata, world, x, y, z);
+            queue.endGeneration();
+            WorldBlockQueue.get(world).enqueuePostDecoration(() -> {
+                int maxX = x + this.getScale(world) * (this.getMatrixSize(world) - 1);
+                int maxZ = z + this.getScale(world) * (this.getMatrixSize(world) - 1);
+                int wider = this.getScale(world) / 2;
+                int minY = y;
+                finalDecorate(random, world, x, y, z, this.getMatrixSize(world));
+                movePlayersAboveStructure(world, x - wider, minY, z - wider, maxX + wider, minY + 1, maxZ + wider);
+            });
+        } finally {
+            queue.endGeneration();
         }
-        TownGenAutomata townGenAutomata = new TownGenAutomata(this.getMatrixSize(world));
-        townGenAutomata.generate();
-        this.genRoads(random, townGenAutomata, world, x, y, z);
-        this.genBuildings(random, townGenAutomata, world, x, y, z);
-        this.finalDecorate(random, world, x, y, z);
     }
 
     private void genRoads(Random random, Automata automata, World world, int x, int y, int z) {

@@ -37,6 +37,7 @@ import ru.BouH_.lwjgl_vector.Vector3fLWJGL;
 import ru.BouH_.utils.ExplosionUtils;
 import ru.BouH_.utils.SoundUtils;
 
+// THE 999999s COPY OF THE SAME LOGIC! REMAKE TODO
 public class EntityTnt extends EntityThrowableZPBase {
 
     public EntityTnt(World p_i1776_1_) {
@@ -57,7 +58,7 @@ public class EntityTnt extends EntityThrowableZPBase {
 
     private void doeExp() {
         EntityPlayer player = this.getThrower() instanceof EntityPlayer ? (EntityPlayer) this.getThrower() : null;
-        ExplosionUtils.makeExplosion(this.worldObj, player, this, this.posX, this.posY + (double) (this.height / 16.0F), this.posZ, 3.0f, false, true, false);
+        ExplosionUtils.makeExplosion(this.worldObj, player, this, this.posX, this.posY + (double) (this.height / 16.0F), this.posZ, 5.0f, false, true, false);
         this.setDead();
     }
 

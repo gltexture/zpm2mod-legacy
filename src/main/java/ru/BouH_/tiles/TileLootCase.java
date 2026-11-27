@@ -42,6 +42,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+// TODO: JSON?????? NAH
 public class TileLootCase extends TileEntityChest {
     public static final Set<ItemToSpawn> trashCommonSpawnList = new HashSet<>();
     public static final Set<ItemToSpawn> trashDecorSpawnList = new HashSet<>();
@@ -74,8 +75,9 @@ public class TileLootCase extends TileEntityChest {
         trashSpecialSpawnList.add(new ItemToSpawn(ItemsZp.custom_pistol, 0.3f, 0.5f, 12));
         trashSpecialSpawnList.add(new ItemToSpawn(ItemsZp.custom_revolver, 0.3f, 0.5f, 10));
         trashSpecialSpawnList.add(new ItemToSpawn(ItemsZp.custom_rifle, 0.3f, 0.5f, 12));
-        trashSpecialSpawnList.add(new ItemToSpawn(ItemsZp.custom_sniper, 0.3f, 0.5f, 10));
+        trashSpecialSpawnList.add(new ItemToSpawn(ItemsZp.custom_sniper, 0.3f, 0.5f, 9));
         trashSpecialSpawnList.add(new ItemToSpawn(ItemsZp.custom_shotgun, 0.3f, 0.5f, 6));
+        trashSpecialSpawnList.add(new ItemToSpawn(ItemsZp.bichok, 1, 2));
 
         trashDecorSpawnList.add(new ItemToSpawn(Item.getItemFromBlock(Blocks.red_flower), new ItemToSpawn.IntRange(0, 16), 1, 5));
         trashDecorSpawnList.add(new ItemToSpawn(Item.getItemFromBlock(Blocks.yellow_flower), 1, 5));
@@ -264,16 +266,16 @@ public class TileLootCase extends TileEntityChest {
                 list.add(lsp);
             }
         }
-        if (list.size() == 100) {
-            LootSpawnManager lsp = list.get(Main.rand.nextInt(100));
+        //if (list.size() == 100) {
+            LootSpawnManager lsp = list.get(Main.rand.nextInt(list.size()));
             if (lsp != null) {
                 return lsp;
             } else {
                 FMLLog.info("Wrong list: NULL " + this.enumLootGroups);
             }
-        } else {
-            FMLLog.info("Wrong list size, " + list.size() + "/100 " + this.enumLootGroups.name());
-        }
+       // } else {
+       //     FMLLog.info("Wrong list size, " + list.size() + "/100 " + this.enumLootGroups.name());
+       // }
         return null;
     }
 

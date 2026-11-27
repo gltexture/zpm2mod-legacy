@@ -213,7 +213,8 @@ public class GameHud {
                     }
 
                     for (int i = 0; i < danger; i++) {
-                        mc.fontRendererObj.drawStringWithShadow(I18n.format("misc.hazard"), scaledWidth / 2 + 37, scaledHeight - 48, 0xff1c1c);
+                        // STUPID HUGE TEXT... WHY DID I DO THAT
+                       // mc.fontRendererObj.drawStringWithShadow(I18n.format("misc.hazard"), scaledWidth / 2 + 37, scaledHeight - 48, 0xff1c1c);
                         mc.getTextureManager().bindTexture(GameHud.components);
                         GL11.glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
                         mc.ingameGUI.drawTexturedModalRect(scaledWidth / 2 + 37 + i * 11, scaledHeight - 38, 11, 194, 10, 10);

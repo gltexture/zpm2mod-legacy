@@ -69,6 +69,14 @@ public class TileChestRenderer extends TileEntitySpecialRenderer {
         }
     }
 
+    private void safeBindTexture(ResourceLocation texture) {
+        if (texture != null) {
+            this.bindTexture(texture);
+        } else {
+            this.bindTexture(textureNormal);
+        }
+    }
+
     public void renderTileEntityAt(TileEntityChest p_147500_1_, double p_147500_2_, double p_147500_4_, double p_147500_6_, float p_147500_8_) {
         int i;
         if (!p_147500_1_.hasWorldObj()) {
@@ -96,37 +104,37 @@ public class TileChestRenderer extends TileEntitySpecialRenderer {
                 modelchest = this.simpleChest;
                 if (p_147500_1_ instanceof TileFakeChest) {
                     TileFakeChest tileFakeChest = (TileFakeChest) p_147500_1_;
-                    this.bindTexture(textureTier[Math.max(tileFakeChest.getType() - 2, 0)]);
+                    this.safeBindTexture(textureTier[Math.max(tileFakeChest.getType() - 2, 0)]);
                 } else if (p_147500_1_ instanceof TileLootCase) {
-                    this.bindTexture(textureTier[Math.max(p_147500_1_.getChestType() - 2, 0)]);
+                    this.safeBindTexture(textureTier[Math.max(p_147500_1_.getChestType() - 2, 0)]);
                 } else {
                     if (p_147500_1_.getChestType() == 1) {
-                        this.bindTexture(textureTrapped);
+                        this.safeBindTexture(textureTrapped);
                     } else if (p_147500_1_.getChestType() == 0) {
                         if (this.isChristmas) {
-                            this.bindTexture(textureChristmas);
+                            this.safeBindTexture(textureChristmas);
                         } else if (this.isHalloween) {
-                            this.bindTexture(textureHalloween);
+                            this.safeBindTexture(textureHalloween);
                         } else {
-                            this.bindTexture(textureNormal);
+                            this.safeBindTexture(textureNormal);
                         }
                     }
                 }
             } else {
                 modelchest = this.largeChest;
                 if (p_147500_1_.getChestType() == 1) {
-                    this.bindTexture(textureTrappedDouble);
+                    this.safeBindTexture(textureTrappedDouble);
                 } else if (p_147500_1_.getChestType() == 0) {
                     if (this.isChristmas) {
-                        this.bindTexture(textureChristmasDouble);
+                        this.safeBindTexture(textureChristmasDouble);
                     } else if (this.isHalloween) {
-                        this.bindTexture(textureHalloweenDouble);
+                        this.safeBindTexture(textureHalloweenDouble);
                     } else {
-                        this.bindTexture(textureNormalDouble);
+                        this.safeBindTexture(textureNormalDouble);
                     }
                 } else {
                     if (p_147500_1_ instanceof TileLootCase) {
-                        this.bindTexture(textureTierDouble[Math.max(p_147500_1_.getChestType() - 2, 0)]);
+                        this.safeBindTexture(textureTierDouble[Math.max(p_147500_1_.getChestType() - 2, 0)]);
                     }
                 }
             }
