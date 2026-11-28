@@ -55,7 +55,14 @@ public class ModuleWorldClass implements IClassTransformerModule
 
 		ASMPlugin.log.info("Transforming class: " + transformedName);
 
-		// "<init>", "(Lnet/minecraft/world/storage/ISaveHandler;Ljava/lang/String;Lnet/minecraft/world/WorldProvider;Lnet/minecraft/world/WorldSettings;Lnet/minecraft/profiler/Profiler;)V"
+		for (Object m : classNode.methods) {
+			MethodNode method = (MethodNode) m;
+			if ("<init>".equals(method.name)) {
+				ASMPlugin.log.info("[BP DEBUG] World constructor: " + method.desc);
+			}
+		}
+
+		// Constructor 1
 		MethodNode methodNode = BPASMHelper.findMethodNodeOfClass(
 				classNode,
 				"<init>",
@@ -65,10 +72,10 @@ public class ModuleWorldClass implements IClassTransformerModule
 		if (methodNode != null) {
 			this.transformInit1(methodNode);
 		} else {
-			ASMPlugin.log.debug("Could not find <init>1 method in " + transformedName + ". This must be a dedicated server.");
+			ASMPlugin.log.debug("Could not find <init>1 method in " + transformedName);
 		}
 
-		// "<init>", "(Lnet/minecraft/world/storage/ISaveHandler;Ljava/lang/String;Lnet/minecraft/world/WorldSettings;Lnet/minecraft/world/WorldProvider;Lnet/minecraft/profiler/Profiler;)V"
+		// Constructor 2
 		methodNode = BPASMHelper.findMethodNodeOfClass(
 				classNode,
 				"<init>",
@@ -78,10 +85,10 @@ public class ModuleWorldClass implements IClassTransformerModule
 		if (methodNode != null) {
 			this.transformInit2(methodNode);
 		} else {
-			throw new RuntimeException("Could not find <init>2 method in " + transformedName);
+			ASMPlugin.log.warn("Could not find <init>2 method in " + transformedName);
 		}
 
-		// "newExplosion", "(Lnet/minecraft/entity/Entity;DDDFZZ)Lnet/minecraft/world/Explosion;"
+		// newExplosion
 		methodNode = ModuleEntityTrackerClass.findMappedMethod(
 				classNode,
 				"func_72885_a",
@@ -91,7 +98,7 @@ public class ModuleWorldClass implements IClassTransformerModule
 		if (methodNode != null) {
 			this.transformNewExplosion(methodNode);
 		} else {
-			throw new RuntimeException("Could not find newExplosion method in " + transformedName);
+			ASMPlugin.log.warn("Could not find newExplosion method in " + transformedName);
 		}
 
 		return ASMHelper.writeClassToBytes(classNode);

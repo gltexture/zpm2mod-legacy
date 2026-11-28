@@ -37,10 +37,10 @@ public final class BPASMHelper {
 
         String alternativeName = SrgMappings.getAlternativeMethodName(classNode.name, methodName, methodDesc);
 
-        if (alternativeName == null) {
+        if (alternativeName == null || alternativeName.equals(methodName)) {
             return null;
         }
 
-        return BPASMHelper.findMethodNodeOfClass(classNode, alternativeName, methodDesc);
+        return ASMHelper.findMethodNodeOfClass(classNode, alternativeName, methodDesc);
     }
 }

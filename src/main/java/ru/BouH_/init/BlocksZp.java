@@ -287,13 +287,13 @@ public class BlocksZp {
         concrete = new BlockConcrete();
         concrete.setCreativeTab(TabsZP.blocks);
         concrete.setUnlocalizedName("concrete");
-        concrete.setHardness(150.0f);
+        concrete.setHardness(140.0f);
         concrete.setResistance(17.0f);
 
         concrete2 = new BlockConcrete();
         concrete2.setCreativeTab(TabsZP.blocks);
         concrete2.setUnlocalizedName("concrete2");
-        concrete2.setHardness(300.0f);
+        concrete2.setHardness(280.0f);
         concrete2.setResistance(22.0f);
 
         concreteStairs = new BlockConcreteStairs(concrete, 0);

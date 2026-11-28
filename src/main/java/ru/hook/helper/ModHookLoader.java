@@ -21,15 +21,39 @@
 package ru.hook.helper;
 
 import cpw.mods.fml.relauncher.FMLLaunchHandler;
+import cpw.mods.fml.relauncher.IFMLLoadingPlugin;
 import ru.hook.minecraft.HookLoader;
 import ru.hook.minecraft.PrimaryClassTransformer;
 
+import java.util.Map;
+
+@IFMLLoadingPlugin.TransformerExclusions({"squeek.asmhelper."})
 public class ModHookLoader extends HookLoader {
+
     public static boolean GRAVITY_FIX_DISABLE_FALL_HOOK = false;
+    public static boolean BNB_LIBRARY_LOADED = false;
 
     @Override
     public String[] getASMTransformerClass() {
-        return new String[]{PrimaryClassTransformer.class.getName(), com.bloodnbonesgaming.blockphysics.asm.ClassTransformer.class.getName()};
+        boolean bnbLoaded = isBnbLibraryAvailable();
+        BNB_LIBRARY_LOADED = bnbLoaded;
+        if (bnbLoaded) {
+            return new String[] {
+                    PrimaryClassTransformer.class.getName(),
+                    "com.bloodnbonesgaming.blockphysics.asm.ClassTransformer"
+            };
+        }
+        System.out.println("[ZP2] BNBGamingLib not found. BlockPhysics disabled.");
+        return new String[] {PrimaryClassTransformer.class.getName()};
+    }
+
+    private boolean isBnbLibraryAvailable() {
+        try {
+            Class.forName("com.bloodnbonesgaming.blockphysics.asm.ClassTransformer", false, getClass().getClassLoader());
+            return true;
+        } catch (ClassNotFoundException | LinkageError e) {
+            return false;
+        }
     }
 
     @Override
@@ -42,22 +66,20 @@ public class ModHookLoader extends HookLoader {
             registerHookContainer("ru.BouH_.hook.client.ModelHook");
             registerHookContainer("ru.BouH_.hook.client.RenderBlockHook");
         }
+
         registerHookContainer("ru.BouH_.hook.server.MiscHook");
         registerHookContainer("ru.BouH_.hook.server.ItemHook");
         registerHookContainer("ru.BouH_.hook.server.EntityHook");
         registerHookContainer("ru.BouH_.hook.server.VillagerHook");
         registerHookContainer("ru.BouH_.hook.server.BlockHook");
-        //try {
-        //    Class.forName("com.bloodnbonesgaming.blockphysics.asm.modules.ModuleWorldClass");
-        //} catch (Exception e) {
-       // registerHookContainer("ru.BouH_.hook.server.ExplosionHook");
-        //}
+
         try {
             Class.forName("com.hbm.dim.CelestialBody");
-            ModHookLoader.GRAVITY_FIX_DISABLE_FALL_HOOK = true;
-        } catch (Exception e) {
-            ModHookLoader.GRAVITY_FIX_DISABLE_FALL_HOOK = false;
+            GRAVITY_FIX_DISABLE_FALL_HOOK = true;
+        } catch (ClassNotFoundException ignored) {
+            GRAVITY_FIX_DISABLE_FALL_HOOK = false;
         }
+
         registerHookContainer("ru.BouH_.hook.both.MathHook");
     }
 }

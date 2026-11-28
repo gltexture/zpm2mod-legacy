@@ -67,7 +67,7 @@ public class GuiAchievementsZp extends GuiScreen {
     public void drawScreen(int mouseX, int mouseY, float partialTicks) {
         this.list.drawScreen(mouseX, mouseY, partialTicks);
         EntityPlayerSP entityPlayerSp = Minecraft.getMinecraft().thePlayer;
-        this.drawCenteredString(this.fontRendererObj, I18n.format("achievement.zp.menuTitle"), this.width / 2, 16, 0xffffff);
+        this.drawCenteredString(this.fontRendererObj, I18n.format("achievement.zp.menuTitle"), this.width / 2 - 1, 16, 0xffffff);
         String s1 = String.format("%s %s/%s", I18n.format("achievement.zp.percent"), AchievementManager.instance.calcAchievements(entityPlayerSp), AchievementManager.instance.getAchievementZpList().size());
         GuiAchievementsZp.this.drawString(GuiAchievementsZp.this.fontRendererObj, s1, this.width / 2 - GuiAchievementsZp.this.fontRendererObj.getStringWidth(s1) / 2, this.height - 56, 0xdefac3);
         super.drawScreen(mouseX, mouseY, partialTicks);

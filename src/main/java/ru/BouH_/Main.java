@@ -44,6 +44,7 @@ import ru.BouH_.world.ore.CopperGen;
 import ru.BouH_.world.ore.DiamondGen;
 import ru.BouH_.world.ore.TitanGen;
 import ru.BouH_.world.ore.UranGen;
+import ru.hook.helper.ModHookLoader;
 
 import java.io.File;
 import java.util.Calendar;
@@ -126,8 +127,10 @@ public class Main implements Thread.UncaughtExceptionHandler {
         proxy.registerTileEntities();
 
         {
-            BlockPhysics.initialize(event);
-            ModBlockPhysicsCompat.register();
+            if (ModHookLoader.BNB_LIBRARY_LOADED) {
+                BlockPhysics.initialize(event);
+                ModBlockPhysicsCompat.register();
+            }
         }
     }
 

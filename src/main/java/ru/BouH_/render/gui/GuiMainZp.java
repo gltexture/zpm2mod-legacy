@@ -32,6 +32,7 @@ import org.lwjgl.opengl.GL11;
 import ru.BouH_.Main;
 import ru.BouH_.options.gui.GuiMenuOptionsZp;
 import ru.BouH_.utils.RenderUtils;
+import ru.hook.helper.ModHookLoader;
 
 import java.awt.*;
 import java.io.IOException;
@@ -56,7 +57,7 @@ public class GuiMainZp extends GuiScreen implements GuiYesNoCallback {
         this.buttonDiscord = new LinkButton(new ResourceLocation(Main.MODID + ":textures/misc/discord.png"), "https://discord.gg/bb6AaU6Taw", 2, 2);
         this.buttonModrinth = new LinkButton(new ResourceLocation(Main.MODID + ":textures/misc/modrinth.png"), "https://modrinth.com/mod/zombie-plague-2-hardcore-zombie-apocalypse", 2, 28);
         this.buttonGit = new LinkButton(new ResourceLocation(Main.MODID + ":textures/misc/github.png"), "https://github.com/alfabouh/zpm2mod-legacy", 2, 54);
-        this.buttonZP3 = new LinkButton(new ResourceLocation(Main.MODID + ":textures/misc/ZP3.jpg"), "https://www.curseforge.com/minecraft/mc-mods/zombie-plague-3", 2, 106);
+        this.buttonZP3 = new LinkButton(new ResourceLocation(Main.MODID + ":textures/misc/ZP3.jpg"), "https://www.curseforge.com/minecraft/mc-mods/zombie-plague-3", 2, 80);
 
         for (int i = 0; i < this.backgroundCount + 1; i++) {
             this.resourceLocations[i] = new ResourceLocation(Main.MODID + ":textures/misc/background/background" + i + ".png");
@@ -169,6 +170,11 @@ public class GuiMainZp extends GuiScreen implements GuiYesNoCallback {
                 String s = "SGVyb2JyaW5lLi4u";
                 RenderUtils.drawStringInSquare(s, this.width / 2 - this.fontRendererObj.getStringWidth(s) / 2, 120, 0xff0000);
             }
+        }
+
+        if (!ModHookLoader.BNB_LIBRARY_LOADED) {
+            String s = I18n.format("message.zp.bnb_missing");
+            RenderUtils.drawStringInSquare(s, this.width / 2 - this.fontRendererObj.getStringWidth(s) / 2, 140, 0xff0000);
         }
 
         {
