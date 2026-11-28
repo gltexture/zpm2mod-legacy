@@ -55,6 +55,8 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.stream.Collectors;
 
+import static ru.BouH_.hook.server.BlockHook.*;
+
 @SideOnly(Side.CLIENT)
 public class GuiContainerRecipes extends GuiScreen {
     private final boolean onlySpecial;
@@ -297,15 +299,15 @@ public class GuiContainerRecipes extends GuiScreen {
                 GL11.glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
                 mc.getTextureManager().bindTexture(NotificationHud.component);
                 GuiContainerRecipes.this.drawTexturedModalRect(this.width / 2 - 118, p_148126_3_, 26, flag ? 228 : 202, 52, 26);
-                if (isClosed) {
+                //if (isClosed) {
                     RecipeMaster.SpecialRecipePair specialRecipePair = RecipeMaster.instance.getSpecialMap().get(stack);
                     GuiContainerRecipes.this.drawTexturedModalRect(this.width / 2 - 146, p_148126_3_, 26, 202, 52, 26);
                     //String s1 = specialRecipePair.getSkillZp().getName();
                     String s2 = "Lvl " + specialRecipePair.getLvl();
                     //GuiContainerRecipes.this.drawString(GuiContainerRecipes.this.fontRendererObj, s1, this.width / 2 - 148 - GuiContainerRecipes.this.fontRendererObj.getStringWidth(s1), p_148126_3_ + 4, 0xff0000);
-                    GuiContainerRecipes.this.drawString(GuiContainerRecipes.this.fontRendererObj, s2, this.width / 2 - 146 - GuiContainerRecipes.this.fontRendererObj.getStringWidth(s2), p_148126_3_ + 9, 0xff0000);
+                    GuiContainerRecipes.this.drawString(GuiContainerRecipes.this.fontRendererObj, s2, this.width / 2 - 146 - GuiContainerRecipes.this.fontRendererObj.getStringWidth(s2), p_148126_3_ + 9, isClosed ? 0xff0000 : 0x00ff00);
                     RenderUtils.renderIcon((double) this.width / 2 - 141, p_148126_3_ + 5, new ItemStack(specialRecipePair.getSkillZp().getLogo()));
-                }
+                //}
                 if (isClosed) {
                     if (stack.getItem() instanceof ItemBlock) {
                         RenderUtils.renderIconBlockBlack((double) this.width / 2 - 113, p_148126_3_ + 5, stack);
@@ -315,7 +317,16 @@ public class GuiContainerRecipes extends GuiScreen {
                 } else {
                     RenderUtils.renderIcon((double) this.width / 2 - 113, p_148126_3_ + 5, stack);
                 }
-                GuiContainerRecipes.this.drawString(GuiContainerRecipes.this.fontRendererObj, isClosed ? "???" : stack.getDisplayName(), this.width / 2 - 92, p_148126_3_ + 9, flag ? 0x00ff00 : this.currentSelected2 == stack ? 0xff00ff : (isClosed ? 0xff0000 : RecipeMaster.instance.getSpecialMap().containsKey(stack) ? 0xa1dfff : 0xffffff));
+                {
+                    String displayName = isClosed ? "???" : stack.getDisplayName();
+                    java.util.List<String> lines = GuiContainerRecipes.this.fontRendererObj.listFormattedStringToWidth(displayName, 150);
+                    int textY = p_148126_3_ + (lines.size() > 1 ? 4 : 9);
+                    int color = flag ? 0x00ff00 : this.currentSelected2 == stack ? 0xff00ff : isClosed ? 0xff0000 : RecipeMaster.instance.getSpecialMap().containsKey(stack) ? 0xa1dfff : 0xffffff;
+                    for (String line : lines) {
+                        GuiContainerRecipes.this.drawString(GuiContainerRecipes.this.fontRendererObj, line, GuiContainerRecipes.this.width / 2 - 92, textY, color);
+                        textY += GuiContainerRecipes.this.fontRendererObj.FONT_HEIGHT;
+                    }
+                }
                 GL11.glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
             }
         }
@@ -338,7 +349,7 @@ public class GuiContainerRecipes extends GuiScreen {
                 GuiContainerRecipes.this.drawString(GuiContainerRecipes.this.fontRendererObj, I18n.format("recipes.zp.lvl_required"), x + 16, y - 12, 0xff0000);
             } else {
                 RenderUtils.renderIcon(x + 16, y - 35, itemStack);
-                GuiContainerRecipes.this.drawString(GuiContainerRecipes.this.fontRendererObj, itemStack.getDisplayName(), x + 16, y - 12, RecipeMaster.instance.getSpecialMap().containsKey(itemStack) ? 0xa1dfff : 0x00ff00);
+                //GuiContainerRecipes.this.drawString(GuiContainerRecipes.this.fontRendererObj, itemStack.getDisplayName(), x + 16, y - 12, RecipeMaster.instance.getSpecialMap().containsKey(itemStack) ? 0xa1dfff : 0x00ff00);
                 GuiContainerRecipes.this.drawString(GuiContainerRecipes.this.fontRendererObj, aRecipeContainer.getStackSize() + "x", x + 36, y - 24, 0x00ff00);
                 GL11.glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
                 ArrayList<ItemStack> itemStackList = new ArrayList<>();
@@ -406,12 +417,14 @@ public class GuiContainerRecipes extends GuiScreen {
                         GuiContainerRecipes.this.drawString(GuiContainerRecipes.this.fontRendererObj, ">>>", x + 81, y + 20, 0x00ff00);
                         Item item = stack.getItem();
                         String s2 = null;
+                        // ANOTHER HARDCODED SHIT I HATE
+                        //TODO REMAKE
                         if (item == ItemsZp.scrap_material) {
-                            s2 = "30%";
+                            s2 = (1.f - SCRAP_CONSUME_CHANCE) * 100.0f + "%";
                         } else if (item == Item.getItemFromBlock(BlocksZp.uranium)) {
-                            s2 = "5%";
+                            s2 = (1.f - URAN_CONSUME_CHANCE) * 100.0f + "%";
                         } else if (item == Items.rotten_flesh) {
-                            s2 = "40%";
+                            s2 = (1.f - ROTTEN_FLESH_CONSUME_CHANCE) * 100.0f + "%";
                         }
                         if (s2 != null) {
                             GuiContainerRecipes.this.drawString(GuiContainerRecipes.this.fontRendererObj, s2, x + 128, y + 20, 0xffffff);
@@ -437,7 +450,12 @@ public class GuiContainerRecipes extends GuiScreen {
                 y = 36;
                 itemStackList.sort(Comparator.comparing(e -> Item.getIdFromItem(e.getItem())));
                 for (ItemStack stack : itemStackList) {
-                    GuiContainerRecipes.this.drawString(GuiContainerRecipes.this.fontRendererObj, stack.getDisplayName(), x + 37, y + 19, 0xffffff);
+                    java.util.List<String> lines = GuiContainerRecipes.this.fontRendererObj.listFormattedStringToWidth(stack.getDisplayName(), 150);
+                    int textY = y + (lines.size() > 1 ? 14 : 19);
+                    for (String line : lines) {
+                        GuiContainerRecipes.this.drawString(GuiContainerRecipes.this.fontRendererObj, line, x + 37, textY, 0xffffff);
+                        textY += GuiContainerRecipes.this.fontRendererObj.FONT_HEIGHT;
+                    }
                     mc.getTextureManager().bindTexture(NotificationHud.component);
                     GuiContainerRecipes.this.drawTexturedModalRect(x + 11, y + 11, 26, 202, 52, 26);
                     RenderUtils.renderIcon(x + 16, y + 16, stack);

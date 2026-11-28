@@ -412,6 +412,10 @@ public class BlockHook {
         }
     }
 
+    public static final float URAN_CONSUME_CHANCE = 0.85f;
+    public static final float SCRAP_CONSUME_CHANCE = 0.70f;
+    public static final float ROTTEN_FLESH_CONSUME_CHANCE = 0.65f;
+
     @Hook(returnCondition = ReturnCondition.ON_TRUE)
     public static boolean smeltItem(TileEntityFurnace tileEntityFurnace) {
         if (tileEntityFurnace.getStackInSlot(0) != null && tileEntityFurnace.getStackInSlot(0).getItem() instanceof AGunBase) {
@@ -420,7 +424,7 @@ public class BlockHook {
             tileEntityFurnace.setInventorySlotContents(0, null);
             return true;
         } else if (tileEntityFurnace.getStackInSlot(0) != null && tileEntityFurnace.getStackInSlot(0).getItem() == Item.getItemFromBlock(BlocksZp.uranium)) {
-            if (Main.rand.nextFloat() <= 0.85f) {
+            if (Main.rand.nextFloat() <= URAN_CONSUME_CHANCE) {
                 --tileEntityFurnace.getStackInSlot(0).stackSize;
                 if (tileEntityFurnace.getStackInSlot(0).stackSize <= 0) {
                     tileEntityFurnace.setInventorySlotContents(0, null);
@@ -428,7 +432,7 @@ public class BlockHook {
                 return true;
             }
         } else if (tileEntityFurnace.getStackInSlot(0) != null && tileEntityFurnace.getStackInSlot(0).getItem() == ItemsZp.scrap_material) {
-            if (Main.rand.nextFloat() <= 0.7f) {
+            if (Main.rand.nextFloat() <= SCRAP_CONSUME_CHANCE) {
                 --tileEntityFurnace.getStackInSlot(0).stackSize;
                 if (tileEntityFurnace.getStackInSlot(0).stackSize <= 0) {
                     tileEntityFurnace.setInventorySlotContents(0, null);
@@ -436,7 +440,7 @@ public class BlockHook {
                 return true;
             }
         } else if (tileEntityFurnace.getStackInSlot(0) != null && tileEntityFurnace.getStackInSlot(0).getItem() == Items.rotten_flesh) {
-            if (Main.rand.nextFloat() <= 0.65f) {
+            if (Main.rand.nextFloat() <= ROTTEN_FLESH_CONSUME_CHANCE) {
                 --tileEntityFurnace.getStackInSlot(0).stackSize;
                 if (tileEntityFurnace.getStackInSlot(0).stackSize <= 0) {
                     tileEntityFurnace.setInventorySlotContents(0, null);
