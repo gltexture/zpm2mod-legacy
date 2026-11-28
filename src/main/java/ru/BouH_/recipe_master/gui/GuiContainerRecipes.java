@@ -37,6 +37,7 @@ import net.minecraft.item.ItemBlock;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.MathHelper;
 import org.lwjgl.input.Keyboard;
+import org.lwjgl.input.Mouse;
 import org.lwjgl.opengl.GL11;
 import ru.BouH_.gameplay.client.NotificationHud;
 import ru.BouH_.init.BlocksZp;
@@ -52,6 +53,7 @@ import ru.BouH_.skills.gui.GuiSkillsZp;
 import ru.BouH_.utils.RenderUtils;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.stream.Collectors;
 
@@ -320,7 +322,7 @@ public class GuiContainerRecipes extends GuiScreen {
                 }
                 {
                     String displayName = isClosed ? "???" : stack.getDisplayName();
-                    java.util.List<String> lines = GuiContainerRecipes.this.fontRendererObj.listFormattedStringToWidth(displayName, 150);
+                    java.util.List<String> lines = GuiContainerRecipes.this.fontRendererObj.listFormattedStringToWidth(displayName, 180);
                     int textY = p_148126_3_ + (lines.size() > 1 ? 4 : 9);
                     int color = flag ? 0x00ff00 : this.currentSelected2 == stack ? 0xff00ff : isClosed ? 0xff0000 : RecipeMaster.instance.getSpecialMap().containsKey(stack) ? 0xa1dfff : 0xffffff;
                     for (String line : lines) {
@@ -340,12 +342,12 @@ public class GuiContainerRecipes extends GuiScreen {
             int x = this.width / 2 + 120;
             int y = 76;
             mc.getTextureManager().bindTexture(NotificationHud.component);
-            GuiContainerRecipes.this.drawTexturedModalRect(x + 11, 36, 26, 228, 52, 26);
+            GuiContainerRecipes.this.drawTexturedModalRect(x + 11, 52, 26, 228, 52, 26);
             if (isClosed) {
                 if (itemStack.getItem() instanceof ItemBlock) {
-                    RenderUtils.renderIconBlockBlack(x + 16, y - 35, itemStack);
+                    RenderUtils.renderIconBlockBlack(x + 16, y - 17, itemStack);
                 } else {
-                    RenderUtils.renderIconBlack(x + 16, y - 35, itemStack);
+                    RenderUtils.renderIconBlack(x + 16, y - 17, itemStack);
                 }
                 GuiContainerRecipes.this.drawString(GuiContainerRecipes.this.fontRendererObj, I18n.format("recipes.zp.lvl_required"), x + 16, y - 12, 0xff0000);
             } else {
@@ -450,17 +452,64 @@ public class GuiContainerRecipes extends GuiScreen {
                 x = 2;
                 y = 36;
                 itemStackList.sort(Comparator.comparing(e -> Item.getIdFromItem(e.getItem())));
-                for (ItemStack stack : itemStackList) {
-                    java.util.List<String> lines = GuiContainerRecipes.this.fontRendererObj.listFormattedStringToWidth(stack.getDisplayName(), 150);
-                    int textY = y + (lines.size() > 1 ? 14 : 19);
-                    for (String line : lines) {
-                        GuiContainerRecipes.this.drawString(GuiContainerRecipes.this.fontRendererObj, line, x + 37, textY, 0xffffff);
-                        textY += GuiContainerRecipes.this.fontRendererObj.FONT_HEIGHT;
+                //for (ItemStack stack : itemStackList) {
+                //    java.util.List<String> lines = GuiContainerRecipes.this.fontRendererObj.listFormattedStringToWidth(stack.getDisplayName(), 180);
+                //    int textY = y + (lines.size() > 1 ? 14 : 19);
+                //    for (String line : lines) {
+                //        GuiContainerRecipes.this.drawString(GuiContainerRecipes.this.fontRendererObj, line, x + 37, textY, 0xffffff);
+                //        textY += GuiContainerRecipes.this.fontRendererObj.FONT_HEIGHT;
+                //    }
+                //    mc.getTextureManager().bindTexture(NotificationHud.component);
+                //    GuiContainerRecipes.this.drawTexturedModalRect(x + 11, y + 11, 26, 202, 52, 26);
+                //    RenderUtils.renderIcon(x + 16, y + 16, stack);
+                //    y += 28;
+                //}
+                drawCraftingMatrixTooltips(aRecipeContainer, Mouse.getX() * this.width / GuiContainerRecipes.this.mc.displayWidth, this.height - Mouse.getY() * this.height / GuiContainerRecipes.this.mc.displayHeight - 1);
+            }
+        }
+
+        private void drawCraftingMatrixTooltips(ARecipeContainer recipe, int mouseX, int mouseY) {
+            int x = this.width / 2 + 120;
+            int y = 76;
+            if (recipe.getType() == RecipeType.SHAPED) {
+                CommonRecipeContainer container = (CommonRecipeContainer) recipe;
+                for (int i = 0; i < container.getHeight(); i++) {
+                    for (int j = 0; j < container.getWidth(); j++) {
+                        ItemStack stack = container.getArrayList().get(i * container.getWidth() + j);
+                        if (stack == null) {
+                            continue;
+                        }
+                        int slotX = x + 11 + j * 26;
+                        int slotY = y + 11 + i * 26;
+                        if (mouseX >= slotX && mouseX < slotX + 26 && mouseY >= slotY && mouseY < slotY + 26) {
+                            GuiContainerRecipes.this.drawHoveringText(Collections.singletonList(stack.getDisplayName()), mouseX, mouseY, fontRendererObj);
+                            return;
+                        }
                     }
-                    mc.getTextureManager().bindTexture(NotificationHud.component);
-                    GuiContainerRecipes.this.drawTexturedModalRect(x + 11, y + 11, 26, 202, 52, 26);
-                    RenderUtils.renderIcon(x + 16, y + 16, stack);
-                    y += 28;
+                }
+            } else if (recipe.getType() == RecipeType.SHAPELESS) {
+                ShapelessRecipeContainer container = (ShapelessRecipeContainer) recipe;
+                for (int i = 0; i < container.getArrayList().size(); i++) {
+                    ItemStack stack = container.getArrayList().get(i);
+                    if (stack == null) {
+                        continue;
+                    }
+                    int slotX = x + 11 + (i % 3) * 28;
+                    int slotY = y + 11 + (i / 3) * 28;
+                    if (mouseX >= slotX && mouseX < slotX + 26 && mouseY >= slotY && mouseY < slotY + 26) {
+                        GuiContainerRecipes.this.drawHoveringText(Collections.singletonList(stack.getDisplayName()), mouseX, mouseY, fontRendererObj);
+                        return;
+                    }
+                }
+            } else if (recipe.getType() == RecipeType.FURNACE) {
+                FurnaceRecipeContainer container = (FurnaceRecipeContainer) recipe;
+                ItemStack stack = container.getArrayList().get(0);
+                if (stack != null) {
+                    int slotX = x + 11;
+                    int slotY = y + 11;
+                    if (mouseX >= slotX && mouseX < slotX + 26 && mouseY >= slotY && mouseY < slotY + 26) {
+                        GuiContainerRecipes.this.drawHoveringText(Collections.singletonList(stack.getDisplayName()), mouseX, mouseY, fontRendererObj);
+                    }
                 }
             }
         }
