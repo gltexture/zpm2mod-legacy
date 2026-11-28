@@ -351,7 +351,7 @@ public class GuiContainerRecipes extends GuiScreen {
                 }
                 GuiContainerRecipes.this.drawString(GuiContainerRecipes.this.fontRendererObj, I18n.format("recipes.zp.lvl_required"), x + 16, y - 12, 0xff0000);
             } else {
-                RenderUtils.renderIcon(x + 16, y - 35, itemStack);
+                RenderUtils.renderIcon(x + 16, y - 17, itemStack);
                 //GuiContainerRecipes.this.drawString(GuiContainerRecipes.this.fontRendererObj, itemStack.getDisplayName(), x + 16, y - 12, RecipeMaster.instance.getSpecialMap().containsKey(itemStack) ? 0xa1dfff : 0x00ff00);
                 GuiContainerRecipes.this.drawString(GuiContainerRecipes.this.fontRendererObj, aRecipeContainer.getStackSize() + "x", x + 36, y - 24, 0x00ff00);
                 GL11.glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
