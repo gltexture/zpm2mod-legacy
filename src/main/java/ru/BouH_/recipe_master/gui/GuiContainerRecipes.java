@@ -57,6 +57,7 @@ import java.util.stream.Collectors;
 
 import static ru.BouH_.hook.server.BlockHook.*;
 
+// TODO REMAKE THIS HORRIBLE GUI
 @SideOnly(Side.CLIENT)
 public class GuiContainerRecipes extends GuiScreen {
     private final boolean onlySpecial;
