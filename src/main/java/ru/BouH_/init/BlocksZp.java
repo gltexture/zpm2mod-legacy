@@ -369,27 +369,27 @@ public class BlocksZp {
         scrap_stakes = new BlockStakes(false);
         scrap_stakes.setCreativeTab(TabsZP.blocks);
         scrap_stakes.setUnlocalizedName("scrap_stakes");
-        scrap_stakes.setStepSound(Block.soundTypeWood);
+        scrap_stakes.setStepSound(Block.soundTypeMetal);
         scrap_stakes.setHardness(3.0f);
         scrap_stakes.setResistance(2.5f);
 
         scrap_stakes_stage2 = new BlockStakes(true);
         scrap_stakes_stage2.setCreativeTab(TabsZP.blocks);
         scrap_stakes_stage2.setUnlocalizedName("scrap_stakes_stage2");
-        scrap_stakes_stage2.setStepSound(Block.soundTypeWood);
+        scrap_stakes_stage2.setStepSound(Block.soundTypeMetal);
         scrap_stakes_stage2.setHardness(2.5f);
         scrap_stakes_stage2.setResistance(2.5f);
 
         steel_stakes = new BlockStakes(false);
         steel_stakes.setCreativeTab(TabsZP.blocks);
         steel_stakes.setUnlocalizedName("steel_stakes");
-        steel_stakes.setStepSound(Block.soundTypeWood);
+        steel_stakes.setStepSound(Block.soundTypeMetal);
         steel_stakes.setHardness(7.0f);
         steel_stakes.setResistance(7.5f);
 
         steel_stakes_stage2 = new BlockStakes(true);
         steel_stakes_stage2.setCreativeTab(TabsZP.blocks);
-        steel_stakes_stage2.setUnlocalizedName("steel_stakes_stage2");
+        steel_stakes_stage2.setUnlocalizedName("soundTypeMetal");
         steel_stakes_stage2.setStepSound(Block.soundTypeWood);
         steel_stakes_stage2.setHardness(7.0f);
         steel_stakes_stage2.setResistance(7.5f);
@@ -403,18 +403,21 @@ public class BlocksZp {
         fortified_scrap_wood = new BlockStone();
         fortified_scrap_wood.setCreativeTab(TabsZP.blocks);
         fortified_scrap_wood.setUnlocalizedName("fortified_scrap_wood");
+        fortified_scrap_wood.setUnlocalizedName("soundTypeMetal");
         fortified_scrap_wood.setResistance(9.0f);
         fortified_scrap_wood.setHardness(20.0f);
 
         fortified_iron_wood = new BlockStone();
         fortified_iron_wood.setCreativeTab(TabsZP.blocks);
         fortified_iron_wood.setUnlocalizedName("fortified_iron_wood");
+        fortified_iron_wood.setUnlocalizedName("soundTypeMetal");
         fortified_iron_wood.setResistance(15.0f);
         fortified_iron_wood.setHardness(45.0f);
 
         fortified_steel_cobble = new BlockStone();
         fortified_steel_cobble.setCreativeTab(TabsZP.blocks);
         fortified_steel_cobble.setUnlocalizedName("fortified_steel_cobble");
+        fortified_steel_cobble.setUnlocalizedName("soundTypeMetal");
         fortified_steel_cobble.setResistance(25.0f);
         fortified_steel_cobble.setHardness(80.0f);
 

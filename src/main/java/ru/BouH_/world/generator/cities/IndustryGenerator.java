@@ -183,7 +183,7 @@ public class IndustryGenerator implements ICityGen {
             }
         }
         for (int i = x - wider + 1; i <= maxX + wider - 1; i++) {
-            for (int j = 1; j < 5; j++) {
+            for (int j = 3; j < 6; j++) {
                 if (random.nextFloat() <= 0.05f) {
                     break;
                 }
@@ -192,7 +192,7 @@ public class IndustryGenerator implements ICityGen {
             }
         }
         for (int i = z - wider + 1; i <= maxZ + wider - 1; i++) {
-            for (int j = 1; j < 5; j++) {
+            for (int j = 3; j < 6; j++) {
                 if (random.nextFloat() <= 0.05f) {
                     break;
                 }
@@ -234,7 +234,9 @@ public class IndustryGenerator implements ICityGen {
                         } else if (random.nextFloat() <= 0.2f) {
                             if (world.getBlock(i, minY, o) == this.footing) {
                                 if (world.isAirBlock(i, minY + 1, o)) {
-                                    if (random.nextFloat() <= 0.5f) {
+                                    if (random.nextFloat() <= 5.0e-2f) {
+                                        world.setBlock(i, minY + 1, o, BlocksZp.wooden_stakes_stage2, 0, 2);
+                                    } else if (random.nextFloat() <= 0.5f) {
                                         world.setBlock(i, minY + 1, o, random.nextFloat() <= 0.7f ? BlocksZp.gravel_layer : BlocksZp.sand_layer, 0, 2);
                                     } else {
                                         world.setBlock(i, minY + 1, o, Blocks.deadbush, 0, 2);

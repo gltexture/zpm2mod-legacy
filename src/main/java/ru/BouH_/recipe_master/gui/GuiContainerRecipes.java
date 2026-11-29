@@ -28,6 +28,8 @@ import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.gui.GuiSlot;
 import net.minecraft.client.gui.GuiTextField;
+import net.minecraft.client.renderer.OpenGlHelper;
+import net.minecraft.client.renderer.RenderHelper;
 import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.init.Blocks;
@@ -39,6 +41,7 @@ import net.minecraft.util.MathHelper;
 import org.lwjgl.input.Keyboard;
 import org.lwjgl.input.Mouse;
 import org.lwjgl.opengl.GL11;
+import org.lwjgl.opengl.GL12;
 import ru.BouH_.gameplay.client.NotificationHud;
 import ru.BouH_.init.BlocksZp;
 import ru.BouH_.init.ItemsZp;
@@ -447,7 +450,6 @@ public class GuiContainerRecipes extends GuiScreen {
                 }
                 String s1 = I18n.format("recipes.zp.page") + ": " + (this.currentPage + 1) + "/" + recipeInfo.getPages();
                 GuiContainerRecipes.this.drawString(GuiContainerRecipes.this.fontRendererObj, s1, this.width / 2 + 134, minY + 12, 0xffffff);
-                GL11.glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
                 GuiContainerRecipes.this.buttonsY = minY + 24;
                 x = 2;
                 y = 36;
@@ -465,7 +467,13 @@ public class GuiContainerRecipes extends GuiScreen {
                 //    y += 28;
                 //}
                 drawCraftingMatrixTooltips(aRecipeContainer, Mouse.getX() * this.width / GuiContainerRecipes.this.mc.displayWidth, this.height - Mouse.getY() * this.height / GuiContainerRecipes.this.mc.displayHeight - 1);
+                GL11.glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
             }
+            // random gl state because of endless stupid bugs
+            RenderHelper.disableStandardItemLighting();
+            GL11.glEnable(GL11.GL_BLEND);
+            GL11.glColor4f(1, 1, 1, 1);
+            OpenGlHelper.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA, 1, 0);
         }
 
         private void drawCraftingMatrixTooltips(ARecipeContainer recipe, int mouseX, int mouseY) {

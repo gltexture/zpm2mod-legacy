@@ -204,7 +204,7 @@ public class AIMining extends EntityAIBase {
         if (f2 >= 1.0f) {
             return f1;
         }
-        float f0 = this.taskOwner.worldObj.difficultySetting == EnumDifficulty.HARD ? 0.2f : 0.1f;
+        float f0 = this.taskOwner.worldObj.difficultySetting == EnumDifficulty.HARD ? 0.3f : 0.15f;
         float f3 = Math.min(0.5f, f1);
         float f4 = f1 * f0;
         float chance = Main.rand.nextFloat();
@@ -365,7 +365,7 @@ public class AIMining extends EntityAIBase {
                 ZPGlobalBlocksDestroyMemory memory = WorldManager.instance.getDestroyMemory(world);
 
                 if (memory != null) {
-                    if (memory.addProgress(this.taskOwner.worldObj, this.taskOwner, x, y, z, 1.0F, this.mobStrength, 200)) {
+                    if (memory.addProgress(this.taskOwner.worldObj, this.taskOwner, x, y, z, 1.0F, this.mobStrength, 12000)) {
                         this.mineProgress = 0;
                     }
                 }
