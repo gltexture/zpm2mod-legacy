@@ -65,7 +65,7 @@ public class EntityZombieBurned extends AZombieBase {
 
     @Override
     protected int minDayToSpawn() {
-        return 2;
+        return 8;
     }
 
     public void applyEntityAttributes() {

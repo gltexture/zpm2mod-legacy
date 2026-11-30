@@ -73,7 +73,7 @@ public class EntityZombieMilitary extends AZombieBase {
 
     @Override
     protected int minDayToSpawn() {
-        return 5;
+        return 15;
     }
 
     protected void entityInit() {
@@ -130,7 +130,7 @@ public class EntityZombieMilitary extends AZombieBase {
                     this.canPickUp = false;
                     if (this.getHealth() <= 0.0f || this.explodeTicks <= 0) {
                         this.setCurrentItemOrArmor(0, null);
-                        ExplosionUtils.makeExplosion(world, null, this, this.posX, this.posY + (double) (this.height / 16.0F), this.posZ, 3.0f, false, true, false);
+                        ExplosionUtils.makeExplosion(world, null, this, this.posX, this.posY + (double) (this.height / 16.0F), this.posZ, 4.0f, true, true, false);
                         this.dropEquipment(this.recentlyHit > 0, 0);
                         this.setDead();
                     } else {

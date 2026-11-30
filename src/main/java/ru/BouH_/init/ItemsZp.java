@@ -2030,7 +2030,7 @@ public class ItemsZp {
                 return ItemsZp.battery;
             }
         };
-        gauss2.setMaxDurability(150);
+        gauss2.setMaxDurability(333);
 
         rpk = new ItemRifle("rpk", "rpk_s", "rpk_r", 60, 130, 18, 2, 232, 202, 2.0f, 0.6f, 3.0f, 1.5f, 0.03f, 6.0f, 0.2f, true, true, _5_45x39Ammo);
         rpk.addModule(new ModuleInfo(ItemsZp.muzzlebrake_rifle, 11, 11));

@@ -233,7 +233,7 @@ public class MilitaryGenerator implements ICityGen {
     }
 
     private void generateFenceSegment(World world, int x, int z, int inwardX, int inwardZ, int minY) {
-        for (int y = -5; y <= 3; y++) {
+        for (int y = -9; y <= 3; y++) {
             world.setBlock(x, minY + y, z, BlocksZp.concrete_f, 0, 2);
         }
 
@@ -279,9 +279,9 @@ public class MilitaryGenerator implements ICityGen {
                         } else if (random.nextFloat() <= 0.2f) {
                             if (world.getBlock(i, minY, o) == this.footing) {
                                 if (world.isAirBlock(i, minY + 1, o)) {
-                                    if (random.nextFloat() <= 5.0e-2f) {
+                                    if (random.nextFloat() <= 2.5e-2f) {
                                         world.setBlock(i, minY + 1, o, BlocksZp.mine, 0, 2);
-                                    } else if (random.nextFloat() <= 0.00125f) {
+                                    } else if (random.nextFloat() <= 0.002f) {
                                         world.setBlock(i, minY + 1, o, BlocksZp.sandbag);
                                     } else if (random.nextFloat() <= 0.25f) {
                                         world.setBlock(i, minY + 1, o, BlocksZp.gravel_layer, 0, 2);

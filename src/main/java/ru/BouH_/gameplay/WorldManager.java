@@ -319,7 +319,23 @@ public class WorldManager {
         }
 
         if (WorldManager.is7Night(world1)) {
-            nominalZombies += 38;
+            nominalZombies += 40;
+            if (ConfigZp.zombieDifficultyProgression) {
+                WorldManager.WorldSaveDay saveDay = WorldManager.WorldSaveDay.getStorage(world1);
+                if (saveDay != null) {
+                    if (saveDay.day <= 7) {
+                        nominalZombies = (int) (nominalZombies * 0.5f);
+                    } else if (saveDay.day <= 14) {
+                        nominalZombies = (int) (nominalZombies * 0.75f);
+                    }
+                }
+            }
+        } else {
+            float fMax = 5.0f * 240000.0f;
+            if (ConfigZp.zombieDifficultyProgression && world1.getTotalWorldTime() <= fMax) {
+                float f1 = Math.max(world1.getTotalWorldTime() / fMax, 0.1f);
+                nominalZombies = (int) (nominalZombies * f1);
+            }
         }
 
         WorldManager.maxMonsterType = nominalZombies;

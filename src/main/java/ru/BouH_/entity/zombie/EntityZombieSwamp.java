@@ -72,7 +72,7 @@ public class EntityZombieSwamp extends AZombieBase {
 
     @Override
     protected int minDayToSpawn() {
-        return 3;
+        return 5;
     }
 
     public void applyEntityAttributes() {

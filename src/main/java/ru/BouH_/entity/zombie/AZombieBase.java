@@ -111,7 +111,8 @@ public abstract class AZombieBase extends EntityMob {
         if (saveDay != null) {
             day = saveDay.day;
         }
-        float f1 = ConfigZp.zombieDifficultyProgression ? Math.min(day * 0.15f, 1.0f) : 1.0f;
+        //float f1 = ConfigZp.zombieDifficultyProgression ? Math.min(day * 0.15f, 1.0f) : 1.0f;
+        float f1 = 1.0f;
         boolean isInInd = this.checkCity(CityType.INDUSTRY);
         boolean isInMil = this.checkCity(CityType.MILITARY);
         if ((j < this.minYSpawn() && Main.rand.nextFloat() > this.spawnChanceUnderY()) || (j > this.maxYSpawn() && Main.rand.nextFloat() > this.spawnChanceAboveY())) {
@@ -448,7 +449,7 @@ public abstract class AZombieBase extends EntityMob {
                                     double d2 = d0 - entityThrowableZPBase.posY;
                                     double d3 = this.getAttackTarget().posZ - this.posZ;
                                     float f = MathHelper.sqrt_double(d1 * d1 + d3 * d3) * 0.2F;
-                                    entityThrowableZPBase.setThrowableHeading(d1, d2 + (double) f, d3, 0.5f + rand.nextFloat() * 1.8f, 6.0F + (entities.size() * 0.5f));
+                                    entityThrowableZPBase.setThrowableHeading(d1, d2 + (double) f, d3, 0.5f + rand.nextFloat() * 2.0f, 8.0F + (entities.size() * 0.5f));
                                     world.spawnEntityInWorld(entityThrowableZPBase);
                                 }
                             }
@@ -512,9 +513,9 @@ public abstract class AZombieBase extends EntityMob {
 
     protected void dropFewItems(boolean p_70628_1_, int p_70628_2_) {
         if (WorldManager.is7Night(this.worldObj) && Main.rand.nextFloat() <= 0.075f) {
-            if (Main.rand.nextFloat() <= 0.5f) {
+            if (Main.rand.nextFloat() <= 0.4f) {
                 this.dropItem(ItemsZp.fish_box, 1);
-            } else if (Main.rand.nextFloat() <= 0.8f) {
+            } else if (Main.rand.nextFloat() <= 0.7f) {
                 this.dropItem(ItemsZp.fish_crate, 1);
             } else {
                 this.dropItem(ItemsZp.fish_iron_crate, 1);
