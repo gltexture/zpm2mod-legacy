@@ -26,7 +26,7 @@ import net.minecraft.world.World;
 
 // YES, THIS IS A FULL COPY OF CLASS EntityGasSource
 public class EntityBioWGasSource extends Entity {
-    private static final int LIFETIME = 3 * 1200;
+    private static final int LIFETIME = (int) (3.5f * 1200);
 
     public EntityBioWGasSource(World world) {
         super(world);

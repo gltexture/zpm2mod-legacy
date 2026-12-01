@@ -27,6 +27,7 @@ import net.minecraft.potion.PotionEffect;
 import net.minecraft.world.World;
 import ru.BouH_.Main;
 import ru.BouH_.achievements.AchievementManager;
+import ru.BouH_.init.ItemsZp;
 import ru.BouH_.proxy.CommonProxy;
 
 public class MedicineBandage extends MedicineZp {
@@ -59,7 +60,7 @@ public class MedicineBandage extends MedicineZp {
     }
 
     public int getMaxItemUseDuration(ItemStack stack) {
-        return 42;
+        return this == ItemsZp.bandage ? 74 : 42;
     }
 
     public EnumAction getItemUseAction(ItemStack stack) {

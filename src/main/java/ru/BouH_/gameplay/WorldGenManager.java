@@ -41,7 +41,7 @@ public class WorldGenManager {
         if (ev.type == OreGenEvent.GenerateMinable.EventType.DIAMOND) {
             ev.setResult(Event.Result.DENY);
         } else if (ev.type != OreGenEvent.GenerateMinable.EventType.DIRT && ev.type != OreGenEvent.GenerateMinable.EventType.GRAVEL && ev.type != OreGenEvent.GenerateMinable.EventType.CUSTOM) {
-            if (ev.world.provider.dimensionId == 2 || Main.rand.nextFloat() <= 0.7f) {
+            if (ev.world.provider.dimensionId == 2 || Main.rand.nextFloat() <= 0.3f) {
                 ev.setResult(Event.Result.DENY);
             }
         }

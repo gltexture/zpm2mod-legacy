@@ -94,7 +94,7 @@ public class DynamicEventsGenerator extends AGenerator {
                             if (ev.world.getWorldTime() % 24000 == 3000) {
                                 for (Object o : ev.world.playerEntities) {
                                     EntityPlayer entityPlayer = (EntityPlayer) o;
-                                    if (Main.rand.nextFloat() <= 0.15f) {
+                                    if (Main.rand.nextFloat() <= 0.1f) {
                                         this.tryGenHeliCrash(entityPlayer, ev.world);
                                     }
                                 }

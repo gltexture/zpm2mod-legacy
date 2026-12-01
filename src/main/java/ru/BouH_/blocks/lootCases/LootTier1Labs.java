@@ -45,11 +45,11 @@ public class LootTier1Labs extends BlockLootCase {
     private static final Set<ItemToSpawn> labMaterialList = new HashSet<>();
 
     static {
-        lootManagerSet.add(new LootSpawnManager(LootTier1Labs.specialList, 3, 5, 45));
-        lootManagerSet.add(new LootSpawnManager(LootTier1Labs.toolList, 1, 3,12));
+        lootManagerSet.add(new LootSpawnManager(LootTier1Labs.specialList, 1, 3, 0.7f, 45));
+        lootManagerSet.add(new LootSpawnManager(LootTier1Labs.toolList, 1, 3,0.7f, 12));
         lootManagerSet.add(new LootSpawnManager(LootTier1Labs.armorList, 1,1));
-        lootManagerSet.add(new LootSpawnManager(LootTier1Labs.miscList, 3, 5,30));
-        lootManagerSet.add(new LootSpawnManager(LootTier1Labs.labMaterialList, 3, 5,20));
+        lootManagerSet.add(new LootSpawnManager(LootTier1Labs.miscList, 2, 5,0.7f, 30));
+        lootManagerSet.add(new LootSpawnManager(LootTier1Labs.labMaterialList, 2, 5,0.85f, 20));
     }
 
     static {
@@ -74,11 +74,11 @@ public class LootTier1Labs extends BlockLootCase {
         toolList.add(new ItemToSpawn(ItemsZp.sledgehammer, 1.0f, 0.95f, 7));
         toolList.add(new ItemToSpawn(ItemsZp.m_scissors, 1.0f, 0.95f, 10));
         //toolList.add(new ItemToSpawn(ItemsZp.wrench, 1.0f, 0.95f, 10));
-        toolList.add(new ItemToSpawn(ItemsZp.steel_pickaxe, 1.0f, 0.9f, 14));
-        toolList.add(new ItemToSpawn(ItemsZp.steel_axe, 1.0f, 0.9f, 14));
+        toolList.add(new ItemToSpawn(ItemsZp.steel_pickaxe, 1.0f, 0.9f, 15));
+        toolList.add(new ItemToSpawn(ItemsZp.steel_axe, 1.0f, 0.9f, 15));
         toolList.add(new ItemToSpawn(ItemsZp.titan_axe, 1.0f, 0.9f, 10));
         toolList.add(new ItemToSpawn(ItemsZp.titan_pickaxe, 1.0f, 0.9f, 8));
-        toolList.add(new ItemToSpawn(ItemsZp.bio_weapon, 1, 6));
+        toolList.add(new ItemToSpawn(ItemsZp.bio_weapon, 1, 4));
         // Misc
 
         miscList.add(new ItemToSpawn(ItemsZp.steel_ingot, 1, 6));

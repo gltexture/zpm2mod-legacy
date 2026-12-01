@@ -118,7 +118,7 @@ public abstract class AZombieBase extends EntityMob {
         if ((j < this.minYSpawn() && Main.rand.nextFloat() > this.spawnChanceUnderY()) || (j > this.maxYSpawn() && Main.rand.nextFloat() > this.spawnChanceAboveY())) {
             return false;
         }
-        if (!isInInd && !isInMil) {
+        if (!isInInd && !isInMil && !(this.worldObj.getBiomeGenForCoords(i, k) instanceof BiomeRad)) {
             if (saveDay != null && day < this.minDayToSpawn()) {
                 return false;
             }
@@ -360,8 +360,8 @@ public abstract class AZombieBase extends EntityMob {
             if (this.worldObj.getGameRules().getGameRuleBooleanValue("zombiesCanEatFood")) {
                 if (this.isEating() && !this.isPotionActive(20)) {
                     if (!world.isRemote) {
-                        if (this.eatProgress >= 160) {
-                            this.heal(2.5f);
+                        if (this.eatProgress >= 200) {
+                            this.heal(4.0f);
                             this.setCurrentItemOrArmor(0, this.onEaten(stack));
                             this.eatProgress = 0;
                         }

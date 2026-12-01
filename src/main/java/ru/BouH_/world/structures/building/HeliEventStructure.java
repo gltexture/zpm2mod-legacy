@@ -141,7 +141,7 @@ public class HeliEventStructure extends AStructure {
                             }
                             ItemStack stack = new ItemStack(item);
                             if (stack.getMaxDurability() > 0) {
-                                int durability = 20 + world.rand.nextInt(61);
+                                int durability = 30 + world.rand.nextInt(71);
                                 int damage = stack.getMaxDurability() * (100 - durability) / 100;
                                 stack.setMetadata(damage);
                             }

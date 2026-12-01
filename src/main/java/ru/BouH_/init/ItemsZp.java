@@ -546,7 +546,7 @@ public class ItemsZp {
 
         military_bandage = new MedicineBandage("military_bandage", false, true);
         military_bandage.setMaxStackSize(1);
-        military_bandage.setMaxDurability(5);
+        military_bandage.setMaxDurability(8);
         military_bandage.setCreativeTab(TabsZP.medicine);
 
         blind_syringe = new MedicineSyringe("blind_syringe", new PotionEffect[]{new PotionEffect(15, 200), new PotionEffect(9, 600)}, false, true);

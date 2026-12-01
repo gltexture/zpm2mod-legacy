@@ -104,6 +104,7 @@ public class LootSpawnManager {
         return i;
     }
 
+    //TODO remake stupid fun
     public int getSpawnTimes() {
         int i = this.minItemSpawnTimes;
         if (this.maxItemSpawnTimes > 1) {

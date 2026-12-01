@@ -90,7 +90,7 @@ public class LubricantGunRecipe {
             } else {
                 newStack.setTagInfo(Main.MODID, new NBTTagCompound());
             }
-            newStack.getTagCompound().getCompoundTag(Main.MODID).setInteger("reserveShots", (int) Math.min(aGunBase.getMaxAmmo() * 3.0f, 100));
+            newStack.getTagCompound().getCompoundTag(Main.MODID).setInteger("reserveShots", (int) Math.min(aGunBase.getMaxAmmo() * 3.5f, 256));
             return newStack;
         }
 

@@ -305,7 +305,8 @@ public class GuiContainerRecipes extends GuiScreen {
                 GL11.glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
                 mc.getTextureManager().bindTexture(NotificationHud.component);
                 GuiContainerRecipes.this.drawTexturedModalRect(this.width / 2 - 118, p_148126_3_, 26, flag ? 228 : 202, 52, 26);
-                //if (isClosed) {
+                if (RecipeMaster.instance.getSpecialMap().containsKey(stack)) {
+                    //if (isClosed) {
                     RecipeMaster.SpecialRecipePair specialRecipePair = RecipeMaster.instance.getSpecialMap().get(stack);
                     GuiContainerRecipes.this.drawTexturedModalRect(this.width / 2 - 146, p_148126_3_, 26, 202, 52, 26);
                     //String s1 = specialRecipePair.getSkillZp().getName();
@@ -313,7 +314,8 @@ public class GuiContainerRecipes extends GuiScreen {
                     //GuiContainerRecipes.this.drawString(GuiContainerRecipes.this.fontRendererObj, s1, this.width / 2 - 148 - GuiContainerRecipes.this.fontRendererObj.getStringWidth(s1), p_148126_3_ + 4, 0xff0000);
                     GuiContainerRecipes.this.drawString(GuiContainerRecipes.this.fontRendererObj, s2, this.width / 2 - 146 - GuiContainerRecipes.this.fontRendererObj.getStringWidth(s2), p_148126_3_ + 9, isClosed ? 0xff0000 : 0x00ff00);
                     RenderUtils.renderIcon((double) this.width / 2 - 141, p_148126_3_ + 5, new ItemStack(specialRecipePair.getSkillZp().getLogo()));
-                //}
+                    //}
+                }
                 if (isClosed) {
                     if (stack.getItem() instanceof ItemBlock) {
                         RenderUtils.renderIconBlockBlack((double) this.width / 2 - 113, p_148126_3_ + 5, stack);
