@@ -884,6 +884,7 @@ public class PlayerManager {
                     ev.drops.clear();
                     ev.drops.add(new ItemStack(Items.melon, Main.rand.nextInt(4) + 1));
                     PlayerMiscData.getPlayerData(ev.harvester).getSkillProgressProfiler().addProgress(SkillManager.instance.farmer, ev.harvester, 0.045f);
+                    PlayerMiscData.getPlayerData(ev.harvester).getSkillProgressProfiler().addProgress(SkillManager.instance.survivor, ev.harvester, 0.001f);
                 } else if (ev.harvester != null && ev.block == Blocks.pumpkin) {
                     if (Main.rand.nextFloat() <= 0.3f) {
                         if (this.checkPumpkinStem(ev.world, ev.x - 1, ev.y, ev.z)) {
@@ -897,6 +898,7 @@ public class PlayerManager {
                         }
                     }
                     PlayerMiscData.getPlayerData(ev.harvester).getSkillProgressProfiler().addProgress(SkillManager.instance.farmer, ev.harvester, 0.045f);
+                    PlayerMiscData.getPlayerData(ev.harvester).getSkillProgressProfiler().addProgress(SkillManager.instance.survivor, ev.harvester, 0.001f);
                 }
             }
             if (ev.block instanceof BlockBookshelf) {
@@ -926,7 +928,7 @@ public class PlayerManager {
             } else if (ev.harvester != null && ev.block instanceof BlockCrops) {
                 if (ev.blockMetadata == 7) {
                     ev.drops.clear();
-                    float f1 = SkillManager.instance.getSkillBonus(SkillManager.instance.farmer, ev.harvester, 0.04f);
+                    float f1 = SkillManager.instance.getSkillBonus(SkillManager.instance.farmer, ev.harvester, 0.01f);
                     int bonus = f1 >= 0.2f ? 1 : 0;
                     if (ev.block == Blocks.carrots) {
                         ev.drops.add(new ItemStack(Items.carrot, (Main.rand.nextFloat() <= (0.7f - f1) ? 2 : 1) + bonus));
@@ -942,7 +944,8 @@ public class PlayerManager {
                             ev.drops.add(new ItemStack(Items.wheat_seeds));
                         }
                     }
-                    PlayerMiscData.getPlayerData(ev.harvester).getSkillProgressProfiler().addProgress(SkillManager.instance.farmer, ev.harvester, 0.00375f);
+                    PlayerMiscData.getPlayerData(ev.harvester).getSkillProgressProfiler().addProgress(SkillManager.instance.farmer, ev.harvester, 0.0005f);
+                    PlayerMiscData.getPlayerData(ev.harvester).getSkillProgressProfiler().addProgress(SkillManager.instance.survivor, ev.harvester, 0.0008f);
                 }
             } else if (ev.block instanceof BlockStem) {
                 ev.drops.clear();
