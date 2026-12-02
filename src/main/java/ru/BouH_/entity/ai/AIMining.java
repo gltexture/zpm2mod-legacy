@@ -31,6 +31,7 @@ import net.minecraft.item.ItemTool;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.EnumDifficulty;
 import net.minecraft.world.World;
+import ru.BouH_.ConfigZp;
 import ru.BouH_.Main;
 import ru.BouH_.entity.zombie.AZombieBase;
 import ru.BouH_.gameplay.WorldManager;
@@ -72,6 +73,10 @@ public class AIMining extends EntityAIBase {
         this.taskOwner = creature;
         this.mobStrength = this.getStrength(nominalStrength, f2);
         this.setMutexBits(0);
+        float fMax = 3.0f * 24000.0f;
+        if (ConfigZp.zombieDifficultyProgression && creature.worldObj.getTotalWorldTime() <= fMax) {
+            nominalStrength *= Math.max(creature.worldObj.getTotalWorldTime() / fMax, 0.025f);
+        }
         this.nominalStrength = nominalStrength;
         if (Main.rand.nextFloat() <= 0.7f) {
             int i1 = this.taskOwner.worldObj.difficultySetting == EnumDifficulty.EASY ? 6000 : this.taskOwner.worldObj.difficultySetting == EnumDifficulty.NORMAL ? 4800 : 3600;
@@ -365,7 +370,7 @@ public class AIMining extends EntityAIBase {
                 ZPGlobalBlocksDestroyMemory memory = WorldManager.instance.getDestroyMemory(world);
 
                 if (memory != null) {
-                    if (memory.addProgress(this.taskOwner.worldObj, this.taskOwner, x, y, z, 1.0F, this.mobStrength, 12000)) {
+                    if (memory.addProgress(this.taskOwner.worldObj, this.taskOwner, x, y, z, 1.0F, this.mobStrength, 36000)) {
                         this.mineProgress = 0;
                     }
                 }

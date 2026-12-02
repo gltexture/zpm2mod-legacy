@@ -31,9 +31,9 @@ public class ModConfig
 
 		ModConfig.load();
 
-		ModConfig.fallRange = ModConfig.config.get("Options", "Fall Range", "60", "The max distance from the player, within which the blocks will begin to move (in blocks).").getInt();
-		ModConfig.fallRenderRange = ModConfig.config.get("Options", "Fall Render Range", "30", "The max distance from the player, within which the falling blocks will be rendered (in blocks).").getInt();
-		ModConfig.maxMovingBlocks = ModConfig.config.get("Options", "Max Moving Blocks", "300", "Maximum number of moving blocks / world.").getInt();
+		ModConfig.fallRange = ModConfig.config.get("Options", "Fall Range", "32", "The max distance from the player, within which the blocks will begin to move (in blocks).").getInt();
+		ModConfig.fallRenderRange = ModConfig.config.get("Options", "Fall Render Range", "32", "The max distance from the player, within which the falling blocks will be rendered (in blocks).").getInt();
+		ModConfig.maxMovingBlocks = ModConfig.config.get("Options", "Max Moving Blocks", "220", "Maximum number of moving blocks / world.").getInt();
 		ModConfig.maxTickTime = ModConfig.config.get("Options", "Max Tick Time", "1850", "The time length of one tick when falling switches off.").getInt();
 		ModConfig.explosionStrength = ModConfig.config.get("Options", "Explosion Strength", "80", "Explosion strength modifier 0 - 200 original:100, affects only blocks.").getInt();
 		ModConfig.explosionQueue = ModConfig.config.get("Options", "Explosion Queue", "200", "Max size of the explosion queue / world.").getInt();
@@ -124,6 +124,8 @@ public class ModConfig
 					"floating:0",
 					"branch:1"
 			}).getStringList();
+
+			ModConfig.config.get("move definitions", "wire", new String[]{"movetype:1", "slidechance:0", "ceiling:1", "smallarc:1", "bigarc:1", "corbel:1", "ncorbel:3", "hanging:0", "attached:0", "floating:0", "branch:1"}).getStringList();
 
 			ModConfig.config.get("move definitions", "concrete_structure", new String[]{"movetype:1", "slidechance:20", "ceiling:1", "smallarc:1", "bigarc:1", "corbel:2", "ncorbel:16", "hanging:0", "attached:0", "floating:0", "branch:1"}).getStringList();
 			ModConfig.config.get("move definitions", "armor_structure", new String[]{"movetype:1", "slidechance:10", "ceiling:1", "smallarc:0", "bigarc:0", "corbel:4", "ncorbel:3", "hanging:0", "attached:0", "floating:0", "branch:1"}).getStringList();

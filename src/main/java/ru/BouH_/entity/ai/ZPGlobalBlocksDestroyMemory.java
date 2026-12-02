@@ -115,7 +115,7 @@ public class ZPGlobalBlocksDestroyMemory {
             salt = Math.max(Math.sqrt(hardness * 0.2F), 1.0F);
         }
         float toolStrength = zombie == null ? 0.0f : getMobToolStrength(zombie, block);
-        int init = world.difficultySetting == EnumDifficulty.HARD ? 160 : 180;
+        int init = world.difficultySetting == EnumDifficulty.HARD ? 180 : 220;
         return (int) ((init - toolStrength * 3.0F) * salt - mobStrength * 2.0F);
     }
 

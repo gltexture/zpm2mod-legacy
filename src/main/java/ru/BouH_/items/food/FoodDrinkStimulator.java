@@ -39,9 +39,9 @@ public class FoodDrinkStimulator extends FoodZp {
     public ItemStack onItemUseFinish(ItemStack stack, World world, EntityPlayer player) {
         if (!world.isRemote) {
             Thirst.getThirst(player).addThirst(getHealAmount(stack), getSaturationModifier(stack));
-            player.addPotionEffect(new PotionEffect(1, 7200));
-            player.addPotionEffect(new PotionEffect(3, 7200));
-            player.addPotionEffect(new PotionEffect(5, 1200));
+            player.addPotionEffect(new PotionEffect(1, 7200, 1));
+            player.addPotionEffect(new PotionEffect(3, 7200, 1));
+            player.addPotionEffect(new PotionEffect(5, 3200));
         }
         return new ItemStack(Items.glass_bottle);
     }

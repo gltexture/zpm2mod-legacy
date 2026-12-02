@@ -57,7 +57,7 @@ public class LootTierXSafe extends BlockLootCase {
 
     static {
         lootManagerSet.add(new LootSpawnManager(LootTierXSafe.gunList, 1, 20));
-        lootManagerSet.add(new LootSpawnManager(LootTierXSafe.gun2List, 1, 16));
+        lootManagerSet.add(new LootSpawnManager(LootTierXSafe.gun2List, 1, 15));
         lootManagerSet.add(new LootSpawnManager(LootTierXSafe.ammoList, 4, 10, 0.8f, 15));
         lootManagerSet.add(new LootSpawnManager(LootTierXSafe.medList, 2, 3, 0.3f, 10));
         lootManagerSet.add(new LootSpawnManager(LootTierXSafe.specialList, 1, 8));

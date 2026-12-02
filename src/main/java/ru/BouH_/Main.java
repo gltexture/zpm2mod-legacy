@@ -89,12 +89,12 @@ public class Main implements Thread.UncaughtExceptionHandler {
 
     public static boolean isNewYear() {
         Calendar calendar = Calendar.getInstance();
-        return (calendar.get(Calendar.MONTH) + 1 == 12 && calendar.get(Calendar.DATE) >= 14) || (calendar.get(Calendar.MONTH) + 1 == 1 && calendar.get(Calendar.DATE) <= 3);
+        return calendar.get(Calendar.MONTH) + 1 == 12 || (calendar.get(Calendar.MONTH) + 1 == 1 && calendar.get(Calendar.DATE) == 1);
     }
 
     public static boolean isHalloween() {
         Calendar calendar = Calendar.getInstance();
-        return (calendar.get(Calendar.MONTH) + 1 == 10 && calendar.get(Calendar.DATE) >= 14) || (calendar.get(Calendar.MONTH) + 1 == 11 && calendar.get(Calendar.DATE) <= 3);
+        return (calendar.get(Calendar.MONTH) + 1 == 10 && calendar.get(Calendar.DATE) >= 14);
     }
 
     public static boolean isApril1() {

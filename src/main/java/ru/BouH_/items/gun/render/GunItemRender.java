@@ -159,7 +159,7 @@ public final class GunItemRender implements IItemRenderer {
 
     public void stopGunWatching() {
         this.stopWatchAnimation();
-        this.shootTimer = 20;
+        this.shootTimer = 5;
     }
 
     public void performSlotAction(ItemStack itemStack, SlotInfo slotInfo) {

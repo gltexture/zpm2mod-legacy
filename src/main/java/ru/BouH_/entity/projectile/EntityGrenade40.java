@@ -57,7 +57,7 @@ public class EntityGrenade40 extends EntityThrowableZPBase {
 
     public void explode() {
         EntityPlayer player = this.getThrower() instanceof EntityPlayer ? (EntityPlayer) this.getThrower() : null;
-        ExplosionUtils.makeExplosion(this.worldObj, player, this, this.posX, this.posY + (double) (this.height / 16.0F), this.posZ, 8.0f, true, true, false);
+        ExplosionUtils.makeExplosion(this.worldObj, player, this, this.posX, this.posY + (double) (this.height / 16.0F), this.posZ, 7.0f, true, true, false);
         this.setDead();
     }
 

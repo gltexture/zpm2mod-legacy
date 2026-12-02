@@ -623,7 +623,7 @@ public class CommonProxy {
         RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(BlocksZp.concreteStairs, 12), new RecipeMaster.SpecialRecipePair(SkillManager.instance.survivor, 5), "S  ", "TS ", "FIS", 'I', Items.water_bucket, 'F', ItemsZp.cement, 'S', Blocks.sand, 'T', ItemsZp.armature);
         RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(BlocksZp.concrete2, 16), new RecipeMaster.SpecialRecipePair(SkillManager.instance.survivor, 8), "FIW", "SSS", 'I', Items.water_bucket, 'W', ItemsZp.armature, 'F', ItemsZp.cement, 'S', Blocks.sand);
         RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(Items.compass, 1), new RecipeMaster.SpecialRecipePair(SkillManager.instance.survivor, 3), "LLL", "LIL", "LLL", 'L', Items.iron_ingot, 'I', Blocks.redstone_torch);
-        RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(ItemsZp.lockpick, 1), new RecipeMaster.SpecialRecipePair(SkillManager.instance.survivor, 6), "IS", 'S', ItemsZp.steel_ingot, 'I', ItemsZp.screwdriver);
+        RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(ItemsZp.lockpick, 1), new RecipeMaster.SpecialRecipePair(SkillManager.instance.survivor, 7), "IS", 'S', ItemsZp.steel_ingot, 'I', ItemsZp.screwdriver);
 
         RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(ItemsZp.lubricant), new RecipeMaster.SpecialRecipePair(SkillManager.instance.gunSmith, 1), "SFS", "BIB", 'S', Items.reeds, 'I', ItemsZp.chemres, 'F', ItemsZp.boiled_water, 'B', new ItemStack(Items.dye, 1, 0));
         ItemStack stack0 = new ItemStack(ItemsZp.custom_repair, 1);

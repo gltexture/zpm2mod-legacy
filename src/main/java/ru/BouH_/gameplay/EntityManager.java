@@ -652,9 +652,9 @@ public class EntityManager {
         }
         List<EntityGasSource> sources = world.getEntitiesWithinAABB(EntityGasSource.class, entityLivingBase.boundingBox.expand(71.0D, 32.0D, 71.0D));
         for (EntityGasSource source : sources) {
-            final double GAS_RADIUS_X = 100.0D;
+            final double GAS_RADIUS_X = 128.0D;
             final double GAS_RADIUS_Y = 48.0D;
-            final double GAS_RADIUS_Z = 100.0D;
+            final double GAS_RADIUS_Z = 128.0D;
             AxisAlignedBB aabb = AxisAlignedBB.getBoundingBox(
                     source.posX - GAS_RADIUS_X,
                     source.posY - GAS_RADIUS_Y,

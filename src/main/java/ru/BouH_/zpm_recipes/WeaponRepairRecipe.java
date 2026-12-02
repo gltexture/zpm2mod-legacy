@@ -104,7 +104,7 @@ public class WeaponRepairRecipe {
                 root.setTag(Main.MODID, modTag);
             }
             int repairCount = modTag.getInteger("repairCount");
-            float repairEfficiency = Math.max(0.25F, 1.0F - repairCount * 0.075F);
+            float repairEfficiency = Math.max(0.25F, 1.0F - repairCount * 0.1F);
             modTag.setInteger("repairCount", repairCount + 1);
             modTag.setBoolean("isJammed", false);
             int maxDurability = this.recipeOutput.getMaxDurability();

@@ -84,9 +84,9 @@ public final class ModBlockPhysicsCompat {
 
         registerMoving("fireStone", "fireStone", "heavy", 1, 0, 1, 1, 2500, 12000);
 
-        registerMoving("wire", "wire", "soil", 1, 0, 1, 0, 500, 1000);
-        registerMoving("wire_stage2", "wire_stage2", "soil", 1, 0, 1, 0, 400, 800);
-        registerMoving("wire_reinforced", "wire_reinforced", "heavy", 1, 0, 1, 1, 1800, 8000);
+        registerMoving("wire", "wire", "wire", 1, 0, 1, 0, 500, 1000);
+        registerMoving("wire_stage2", "wire_stage2", "wire", 1, 0, 1, 0, 400, 800);
+        registerMoving("wire_reinforced", "wire_reinforced", "wire", 1, 0, 1, 1, 1800, 8000);
 
         registerMoving("uranium", "uranium", "heavy", 1, 90, 0, 1, 6000, 32000);
 

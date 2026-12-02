@@ -58,6 +58,8 @@ import ru.BouH_.proxy.CommonProxy;
 import ru.BouH_.utils.EntityUtils;
 import ru.BouH_.utils.ExplosionUtils;
 import ru.BouH_.utils.SoundUtils;
+import ru.BouH_.world.biome.BiomeIndustry;
+import ru.BouH_.world.biome.BiomeMilitary;
 import ru.BouH_.world.biome.BiomeRad;
 import ru.BouH_.world.generator.cities.CityType;
 import ru.BouH_.world.generator.cities.SpecialGenerator;
@@ -102,23 +104,29 @@ public abstract class AZombieBase extends EntityMob {
         if (this.worldObj.difficultySetting == EnumDifficulty.PEACEFUL) {
             return false;
         }
+
         int i = MathHelper.floor_double(this.posX);
         int j = MathHelper.floor_double(this.boundingBox.minY);
         int k = MathHelper.floor_double(this.posZ);
 
-        int day = 7;
+        int day = 30;
         WorldManager.WorldSaveDay saveDay = WorldManager.WorldSaveDay.getStorage(this.worldObj);
         if (saveDay != null) {
             day = saveDay.day;
         }
         //float f1 = ConfigZp.zombieDifficultyProgression ? Math.min(day * 0.15f, 1.0f) : 1.0f;
         float f1 = 1.0f;
+        float fMax = 4.5f * 24000.0f;
+        if (ConfigZp.zombieDifficultyProgression && this.worldObj.getTotalWorldTime() <= fMax) {
+            f1 = (float) Math.pow(Math.max(this.worldObj.getTotalWorldTime() / fMax, 0.01f), Math.E);
+            //nominalZombies = (int) (nominalZombies * f1);
+        }
         boolean isInInd = this.checkCity(CityType.INDUSTRY);
         boolean isInMil = this.checkCity(CityType.MILITARY);
         if ((j < this.minYSpawn() && Main.rand.nextFloat() > this.spawnChanceUnderY()) || (j > this.maxYSpawn() && Main.rand.nextFloat() > this.spawnChanceAboveY())) {
             return false;
         }
-        if (!isInInd && !isInMil && !(this.worldObj.getBiomeGenForCoords(i, k) instanceof BiomeRad)) {
+        if (!isInMil&& !isInInd && !(this.worldObj.getBiomeGenForCoords(i, k) instanceof BiomeRad)) {
             if (saveDay != null && day < this.minDayToSpawn()) {
                 return false;
             }
@@ -134,9 +142,9 @@ public abstract class AZombieBase extends EntityMob {
         if (this.worldObj.checkNoEntityCollision(this.boundingBox) && this.worldObj.getCollidingBoundingBoxes(this, this.boundingBox).isEmpty()) {
             int l = this.worldObj.getSavedLightValue(EnumSkyBlock.Block, i, j, k);
             double miscDouble =
-                    (this.worldObj.getBiomeGenForCoords(i, k) instanceof BiomeRad || isInInd) ? 0.001D
+                    (this.worldObj.getBiomeGenForCoords(i, k) instanceof BiomeRad || isInInd) ? 0.004D
                     : isInMil ? 0.006D
-                    : 0.0006D;
+                    : 0.0008D;
             if (SpecialGenerator.getTerType(this.worldObj) instanceof WorldTypeCrazyZp) {
                 miscDouble *= 0.5f;
             }

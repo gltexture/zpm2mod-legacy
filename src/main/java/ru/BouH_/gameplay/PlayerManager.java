@@ -162,8 +162,8 @@ public class PlayerManager {
     // TODO remaster this stupid hardcoded system
     private static final long MILITARY_STRIKE_INTERVAL = 1200;
     private static final long MILITARY_STRIKE_COOLDOWN = 10000L;
-    private static final float MILITARY_STRIKE_CHANCE = 0.1F;
-    private static final int MILITARY_CITY_RANGE = 256;
+    private static final float MILITARY_STRIKE_CHANCE = 0.125F;
+    private static final int MILITARY_CITY_RANGE = 312;
 
     @SubscribeEvent
     public void onTick(TickEvent.PlayerTickEvent ev) {
@@ -234,7 +234,7 @@ public class PlayerManager {
                     return;
                 }
 
-                if (totalTime % MILITARY_STRIKE_INTERVAL != 0L) {
+                if (worldTime % MILITARY_STRIKE_INTERVAL != 0L) {
                     return;
                 }
 

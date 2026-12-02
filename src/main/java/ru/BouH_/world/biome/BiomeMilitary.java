@@ -99,7 +99,7 @@ public class BiomeMilitary extends BiomeGenBase implements ICityBiome {
                 int k = this.chunk_X + this.randomGenerator.nextInt(16) + 8;
                 int l = this.chunk_Z + this.randomGenerator.nextInt(16) + 8;
                 int i1 = this.getInt(this.currentWorld.getHeightValue(k, l) * 2);
-                WorldGenDeadBush worldGenDoublePlant = new WorldGenDeadBush(Blocks.deadbush);
+                WorldGenDeadBush worldGenDoublePlant = new WorldGenDeadBush(Main.rand.nextFloat() <= 0.75f ? Blocks.deadbush : Blocks.tallgrass);
                 worldGenDoublePlant.generate(this.currentWorld, this.randomGenerator, k, i1, l);
             }
 

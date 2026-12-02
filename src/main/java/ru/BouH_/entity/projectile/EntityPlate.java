@@ -95,7 +95,7 @@ public class EntityPlate extends EntityThrowableZPBase {
                     if (!PluginUtils.isInPrivate2(worldObj, x, y, z)) {
                         ZPGlobalBlocksDestroyMemory memory = WorldManager.instance.getDestroyMemory(worldObj);
                         if (memory != null) {
-                            memory.addProgress(this.worldObj, null, x, y, z, 20.0F, 10.0F, 12000);
+                            memory.addProgress(this.worldObj, null, x, y, z, 20.0F, 10.0F, 36000);
                         }
                     }
                     inTile.onEntityCollidedWithBlock(worldObj, x, y, z, this);

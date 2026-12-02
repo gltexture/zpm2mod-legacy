@@ -331,9 +331,9 @@ public class WorldManager {
                 }
             }
         } else {
-            float fMax = 5.0f * 240000.0f;
+            float fMax = 1.5f * 24000.0f;
             if (ConfigZp.zombieDifficultyProgression && world1.getTotalWorldTime() <= fMax) {
-                float f1 = Math.max(world1.getTotalWorldTime() / fMax, 0.1f);
+                float f1 = Math.max(world1.getTotalWorldTime() / fMax, 0.25f);
                 nominalZombies = (int) (nominalZombies * f1);
             }
         }
