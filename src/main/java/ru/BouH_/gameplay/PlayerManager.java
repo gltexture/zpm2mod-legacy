@@ -139,7 +139,7 @@ public class PlayerManager {
         if (!ev.player.worldObj.isRemote) {
             if (ev.crafting.getItem() != null) {
                 Item item = ev.crafting.getItem();
-                if (item == Items.cooked_beef || item == Items.cooked_porkchop || item == Items.cooked_chicken || item == Items.cooked_fish || item == Items.baked_potato || item == ItemsZp.boiled_water) {
+                if (item == ItemsZp.cooked_mutton || item == Items.cooked_beef || item == Items.cooked_porkchop || item == Items.cooked_chicken || item == Items.cooked_fish || item == Items.baked_potato || item == ItemsZp.boiled_water) {
                     PlayerMiscData playerMiscData = PlayerMiscData.getPlayerData(ev.player);
                     playerMiscData.getSkillProgressProfiler().addProgress(SkillManager.instance.survivor, ev.player, item == ItemsZp.boiled_water ? 0.05f : item == Items.baked_potato ? 0.02f : 0.03f);
                 }
@@ -163,9 +163,9 @@ public class PlayerManager {
     }
 
     // TODO remaster this stupid hardcoded system
-    private static final long MILITARY_STRIKE_INTERVAL = 1200;
-    private static final long MILITARY_STRIKE_COOLDOWN = 10000L;
-    private static final float MILITARY_STRIKE_CHANCE = 0.08F;
+    private static final long MILITARY_STRIKE_INTERVAL = 1000;
+    private static final long MILITARY_STRIKE_COOLDOWN = 12000L;
+    private static final float MILITARY_STRIKE_CHANCE = 0.05F;
     private static final int MILITARY_CITY_RANGE = 312;
 
     @SubscribeEvent

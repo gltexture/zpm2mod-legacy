@@ -237,18 +237,20 @@ public class CommonProxy {
 
     public void registerStackData() {
         if (ConfigZp.increasedBlockHardness) {
-            Blocks.obsidian.setHardness(6.0f);
-            Blocks.obsidian.setResistance(0.5f);
-            Blocks.brick_block.setHardness(6.0f);
-            Blocks.brick_stairs.setHardness(6.0f);
-            Blocks.stone_slab.setHardness(5.0f);
-            Blocks.stone_brick_stairs.setHardness(6.0f);
-            Blocks.cobblestone_wall.setHardness(4.0f);
-            Blocks.iron_bars.setHardness(10.0f);
-            Blocks.stonebrick.setHardness(6.0f);
+            Blocks.obsidian.setHardness(10.0f);
+            Blocks.obsidian.setResistance(25.0f);
+            Blocks.brick_block.setHardness(7.0f);
+            Blocks.brick_stairs.setHardness(7.0f);
+            Blocks.stone_slab.setHardness(1.5f);
+            Blocks.stone_brick_stairs.setHardness(5.0f);
+            Blocks.cobblestone_wall.setHardness(1.5f);
+            Blocks.nether_brick_fence.setHardness(12.0f);
+            Blocks.nether_brick.setHardness(12.0f);
+            Blocks.iron_bars.setHardness(14.0f);
+            Blocks.stonebrick.setHardness(5.0f);
             Blocks.iron_door.setHardness(10.0f);
-            Blocks.iron_block.setHardness(15.0f);
-            Blocks.gold_block.setHardness(15.0f);
+            Blocks.iron_block.setHardness(35.0f);
+            Blocks.gold_block.setHardness(25.0f);
             Blocks.emerald_block.setHardness(35.0f);
             Blocks.diamond_block.setHardness(20.0f);
             Blocks.redstone_block.setHardness(7.5f);

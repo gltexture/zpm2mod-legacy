@@ -33,11 +33,12 @@ import net.minecraft.client.particle.EntityExplodeFX;
 import net.minecraft.client.renderer.culling.Frustrum;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.util.AxisAlignedBB;
-import net.minecraft.util.MathHelper;
-import net.minecraft.util.Vec3;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemBlock;
+import net.minecraft.util.*;
 import net.minecraft.world.World;
 import net.minecraftforge.client.event.RenderWorldLastEvent;
+import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import ru.BouH_.Main;
 import ru.BouH_.audio.AmbientSounds;
 import ru.BouH_.entity.ieep.PlayerMiscData;
@@ -76,6 +77,17 @@ public class ClientHandler {
     public int seeTimer;
     public boolean wasTesterSeen;
     public float nightBrightConstant = 0.0f;
+
+    @SubscribeEvent
+    public void onItemTooltip(ItemTooltipEvent event) {
+        Item item = event.itemStack.getItem();
+        if (!(item instanceof ItemBlock)) {
+            return;
+        }
+        Block block = ((ItemBlock) item).blockInstance;
+        event.toolTip.add(EnumChatFormatting.LIGHT_PURPLE + StatCollector.translateToLocal("tooltip.zp.hardness") + ": " + block.getBlockHardness(null, 0, 0, 0));
+        event.toolTip.add(EnumChatFormatting.BLUE + StatCollector.translateToLocal("tooltip.zp.explosion_resistance") + ": " + block.getExplosionResistance(null));
+    }
 
     // TODO REMAKE...
     // I PASTE "REMAKE" ABOUT EVERYWHERE... DAMN

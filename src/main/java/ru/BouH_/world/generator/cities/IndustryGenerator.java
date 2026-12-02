@@ -183,8 +183,8 @@ public class IndustryGenerator implements ICityGen {
             }
         }
         for (int i = x - wider + 1; i <= maxX + wider - 1; i++) {
-            for (int j = 3; j < 6; j++) {
-                if (random.nextFloat() <= 0.05f) {
+            for (int j = 0; j < 6; j++) {
+                if (random.nextFloat() <= 0.06f) {
                     break;
                 }
                 world.setBlock(i, minY + j, z - wider + 1, BlocksZp.concrete_f);
@@ -192,8 +192,8 @@ public class IndustryGenerator implements ICityGen {
             }
         }
         for (int i = z - wider + 1; i <= maxZ + wider - 1; i++) {
-            for (int j = 3; j < 6; j++) {
-                if (random.nextFloat() <= 0.05f) {
+            for (int j = 0; j < 6; j++) {
+                if (random.nextFloat() <= 0.06f) {
                     break;
                 }
                 world.setBlock(x - wider + 1, minY + j, i, BlocksZp.concrete_f);
