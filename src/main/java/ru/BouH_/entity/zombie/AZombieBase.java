@@ -54,6 +54,7 @@ import ru.BouH_.items.food.FoodCactusBowl;
 import ru.BouH_.items.food.FoodDrinkCactus;
 import ru.BouH_.items.food.FoodDrinkGlass;
 import ru.BouH_.items.food.FoodDrinkStimulator;
+import ru.BouH_.items.gun.base.AGunBase;
 import ru.BouH_.proxy.CommonProxy;
 import ru.BouH_.utils.EntityUtils;
 import ru.BouH_.utils.ExplosionUtils;
@@ -739,7 +740,7 @@ public abstract class AZombieBase extends EntityMob {
                             }
                             this.setCurrentItemOrArmor(i, itemstack);
                             this.equipmentDropChances[i] = 2.0F;
-                            if (itemstack.getItem() instanceof ItemSword || itemstack.getItem() instanceof ItemTool || itemstack.getItem() instanceof ItemArmor) {
+                            if (itemstack.getItem() instanceof AGunBase || itemstack.getItem() instanceof ItemSword || itemstack.getItem() instanceof ItemTool || itemstack.getItem() instanceof ItemArmor) {
                                 this.canUnSpawn = true;
                             }
                             this.onItemPickup(entityitem, 1);
