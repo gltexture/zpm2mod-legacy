@@ -246,7 +246,7 @@ public class BlocksZp {
         wire_stage2.setCreativeTab(TabsZP.blocks);
         wire_stage2.setUnlocalizedName("wire_stage2");
         wire_stage2.setStepSound(Block.soundTypeMetal);
-        wire_stage2.setHardness(12.0f);
+        wire_stage2.setHardness(8.0f);
         wire_stage2.setResistance(2.0f);
 
         wire_reinforced = new BlockWire(false);
