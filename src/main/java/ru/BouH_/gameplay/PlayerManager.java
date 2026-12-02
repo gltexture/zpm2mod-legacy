@@ -139,7 +139,10 @@ public class PlayerManager {
         if (!ev.player.worldObj.isRemote) {
             if (ev.crafting.getItem() != null) {
                 Item item = ev.crafting.getItem();
-
+                if (item == Items.cooked_beef || item == Items.cooked_porkchop || item == Items.cooked_chicken || item == Items.cooked_fish || item == Items.baked_potato || item == ItemsZp.boiled_water) {
+                    PlayerMiscData playerMiscData = PlayerMiscData.getPlayerData(ev.player);
+                    playerMiscData.getSkillProgressProfiler().addProgress(SkillManager.instance.survivor, ev.player, item == ItemsZp.boiled_water ? 0.05f : item == Items.baked_potato ? 0.02f : 0.03f);
+                }
                 if (item == Item.getItemFromBlock(Blocks.crafting_table)) {
                     AchievementManager.instance.triggerAchievement(AchievementManager.instance.workbench, ev.player);
                 } else if (item == Item.getItemFromBlock(Blocks.furnace)) {

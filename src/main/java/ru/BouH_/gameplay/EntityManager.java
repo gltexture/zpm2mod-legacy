@@ -1134,7 +1134,7 @@ public class EntityManager {
                             f1 += Main.rand.nextFloat() * 1.0e-2f;
                         }
                         f2 = 0.005f;
-                        f3 = Main.rand.nextFloat() * 0.02f + ev.entityLiving.getMaxHealth() * 5.0e-4f;
+                        f3 = Main.rand.nextFloat() * 0.0125f + ev.entityLiving.getMaxHealth() * 5.0e-4f;
                     }
                     if (ev.entityLiving instanceof EntityAnimal) {
                         if (b1) {

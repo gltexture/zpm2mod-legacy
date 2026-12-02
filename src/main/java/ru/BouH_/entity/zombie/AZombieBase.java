@@ -143,9 +143,9 @@ public abstract class AZombieBase extends EntityMob {
         if (this.worldObj.checkNoEntityCollision(this.boundingBox) && this.worldObj.getCollidingBoundingBoxes(this, this.boundingBox).isEmpty()) {
             int l = this.worldObj.getSavedLightValue(EnumSkyBlock.Block, i, j, k);
             double miscDouble =
-                    (this.worldObj.getBiomeGenForCoords(i, k) instanceof BiomeRad || isInInd) ? 0.004D
-                    : isInMil ? 0.006D
-                    : 0.0008D;
+                    (this.worldObj.getBiomeGenForCoords(i, k) instanceof BiomeRad || isInInd) ? 0.0035D
+                    : isInMil ? 0.005D
+                    : 0.001D;
             if (SpecialGenerator.getTerType(this.worldObj) instanceof WorldTypeCrazyZp) {
                 miscDouble *= 0.5f;
             }
