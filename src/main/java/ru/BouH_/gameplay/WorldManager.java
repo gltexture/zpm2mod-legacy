@@ -324,9 +324,11 @@ public class WorldManager {
                 WorldManager.WorldSaveDay saveDay = WorldManager.WorldSaveDay.getStorage(world1);
                 if (saveDay != null) {
                     if (saveDay.day <= 7) {
-                        nominalZombies = (int) (nominalZombies * 0.5f);
+                        nominalZombies = (int) (nominalZombies * 0.35f);
                     } else if (saveDay.day <= 14) {
-                        nominalZombies = (int) (nominalZombies * 0.75f);
+                        nominalZombies = (int) (nominalZombies * 0.65f);
+                    } else if (saveDay.day <= 21) {
+                        nominalZombies = (int) (nominalZombies * 0.85f);
                     }
                 }
             }

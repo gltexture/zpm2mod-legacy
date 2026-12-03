@@ -165,7 +165,7 @@ public class PlayerManager {
     // TODO remaster this stupid hardcoded system
     private static final long MILITARY_STRIKE_INTERVAL = 1000;
     private static final long MILITARY_STRIKE_COOLDOWN = 12000L;
-    private static final float MILITARY_STRIKE_CHANCE = 0.05F;
+    private static final float MILITARY_STRIKE_CHANCE = 0.08F;
     private static final int MILITARY_CITY_RANGE = 312;
 
     @SubscribeEvent
@@ -375,11 +375,11 @@ public class PlayerManager {
                         int toRemove = 40;
                         thirst.removeThirst(toRemove);
                         hunger.removeHunger(toRemove);
-                        ev.entityPlayer.addExperienceLevel(-1);
-                        if (ev.entityPlayer instanceof EntityPlayerMP) {
-                            EntityPlayerMP entityPlayerMP = (EntityPlayerMP) ev.entityPlayer;
-                            entityPlayerMP.playerNetServerHandler.sendPacket(new S1FPacketSetExperience(entityPlayerMP.experience, entityPlayerMP.experienceTotal, entityPlayerMP.experienceLevel));
-                        }
+                      // ev.entityPlayer.addExperienceLevel(-1);
+                      // if (ev.entityPlayer instanceof EntityPlayerMP) {
+                      //     EntityPlayerMP entityPlayerMP = (EntityPlayerMP) ev.entityPlayer;
+                      //     entityPlayerMP.playerNetServerHandler.sendPacket(new S1FPacketSetExperience(entityPlayerMP.experience, entityPlayerMP.experienceTotal, entityPlayerMP.experienceLevel));
+                      // }
                     }
                 }
             }
@@ -628,7 +628,7 @@ public class PlayerManager {
             if (!ev.world.isRemote) {
                 int day = (int) (ev.world.getTotalWorldTime() / 24000);
                 if (ev.world.getBlock(ev.x, ev.y, ev.z) == Blocks.bed) {
-                    if (ev.entityPlayer.experienceLevel < 0) {
+                    if (ev.entityPlayer.experienceLevel <= 0) {
                         ChatComponentTranslation chatComponentTranslation = new ChatComponentTranslation("misc.cantSleep.level");
                         ev.entityPlayer.addChatMessage(chatComponentTranslation);
                         ev.useBlock = Event.Result.DENY;
@@ -649,6 +649,20 @@ public class PlayerManager {
                         } else if (ev.world.provider.isDaytime()) {
                             ChatComponentTranslation chatComponentTranslation = new ChatComponentTranslation("tile.bed.noSleep");
                             ev.entityPlayer.addChatMessage(chatComponentTranslation);
+                            ev.useBlock = Event.Result.DENY;
+                        }
+                    }
+                    if (ev.useBlock != Event.Result.DENY) {
+                        ChunkCoordinates spawn = ev.entityPlayer.getBedLocation(ev.world.provider.dimensionId);
+                        if (spawn == null || spawn.posX != ev.x || spawn.posY != ev.y || spawn.posZ != ev.z) {
+                            ev.entityPlayer.setSpawnChunk(new ChunkCoordinates(ev.x, ev.y, ev.z), true, ev.world.provider.dimensionId);
+                            ev.entityPlayer.addChatMessage(new ChatComponentTranslation("misc.spawn.set").setChatStyle(new ChatStyle().setColor(EnumChatFormatting.LIGHT_PURPLE)));
+                            ev.entityPlayer.worldObj.playSoundAtEntity(ev.entityPlayer, "random.orb", 0.5F, 1.0F);
+                            ev.entityPlayer.addExperienceLevel(-1);
+                            if (ev.entityPlayer instanceof EntityPlayerMP) {
+                                EntityPlayerMP playerMP = (EntityPlayerMP) ev.entityPlayer;
+                                playerMP.playerNetServerHandler.sendPacket(new S1FPacketSetExperience(playerMP.experience, playerMP.experienceTotal, playerMP.experienceLevel));
+                            }
                             ev.useBlock = Event.Result.DENY;
                         }
                     }
