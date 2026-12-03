@@ -512,7 +512,7 @@ public class ItemsZp {
         good_vision.setMaxStackSize(4);
         good_vision.setCreativeTab(TabsZP.medicine);
 
-        heal = new MedicinePill("heal", new PotionEffect[]{new PotionEffect(10, 300)}, false, true);
+        heal = new MedicinePill("heal", new PotionEffect[]{new PotionEffect(10, 1000)}, false, true);
         heal.setMaxStackSize(4);
         heal.setCreativeTab(TabsZP.medicine);
 
@@ -2030,7 +2030,7 @@ public class ItemsZp {
                 return ItemsZp.battery;
             }
         };
-        gauss2.setMaxDurability(333);
+        gauss2.setMaxDurability(256);
 
         rpk = new ItemRifle("rpk", "rpk_s", "rpk_r", 60, 130, 18, 2, 232, 202, 2.0f, 0.6f, 3.0f, 1.5f, 0.03f, 6.0f, 0.2f, true, true, _5_45x39Ammo);
         rpk.addModule(new ModuleInfo(ItemsZp.muzzlebrake_rifle, 11, 11));

@@ -88,7 +88,7 @@ public class HeliEventStructure extends AStructure {
                         int slotIndex = 0;
                         for (int loot = 0; loot < lootCount && slotIndex < slots.size(); loot++) {
                             List<LootSpawnManager> lootPool;
-                            switch (world.rand.nextInt(3)) {
+                            switch (world.rand.nextInt(4)) {
                                 case 0:
                                     lootPool = new ArrayList<>(EnumLootGroups.Tier1Military.getLSP());
                                     break;

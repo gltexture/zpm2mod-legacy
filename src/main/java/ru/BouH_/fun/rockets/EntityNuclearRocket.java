@@ -53,10 +53,10 @@ public class EntityNuclearRocket extends EntityDetectableRocketZp {
     }
 
     public void explode() {
-        ExplosionUtils.makeExplosion(this.worldObj, null, this, this.posX, this.posY + (double) (this.height / 16.0F), this.posZ, 48.0f, true, true, false);
+        ExplosionUtils.makeExplosion(this.worldObj, null, this, this.posX, this.posY + (double) (this.height / 16.0F), this.posZ, 56.0f, false, false, false);
         if (!this.worldObj.isRemote) {
-            this.spreadRadiation(this.worldObj, this.posX, this.posZ);
             NetworkHandler.NETWORK.sendToAllAround(new ParticleNuclear(this.posX, this.posY + (double) (this.height / 16.0F), this.posZ, 1.0f), new NetworkRegistry.TargetPoint(this.worldObj.getWorldInfo().getDimension(), this.posX, this.posY + (double) (this.height / 16.0F), this.posZ, 312));
+            this.spreadRadiation(this.worldObj, this.posX, this.posZ);
         }
         this.setDead();
     }

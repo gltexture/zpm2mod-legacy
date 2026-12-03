@@ -26,11 +26,16 @@ import net.minecraft.client.particle.EntityFX;
 import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.world.World;
 import org.lwjgl.opengl.GL11;
+import ru.BouH_.Main;
 
 
 @SideOnly(Side.CLIENT)
 public class EntityParticleColoredCloud extends EntityFX {
     public EntityParticleColoredCloud(World p_i1205_1_, double p_i1205_2_, double p_i1205_4_, double p_i1205_6_, double p_i1205_8_, double p_i1205_10_, double p_i1205_12_, float[] cl, float scale) {
+        this(p_i1205_1_, Main.rand.nextInt(51) + 100, p_i1205_2_, p_i1205_4_, p_i1205_6_, p_i1205_8_, p_i1205_10_, p_i1205_12_, cl, scale);
+    }
+
+    public EntityParticleColoredCloud(World p_i1205_1_, int maxAge, double p_i1205_2_, double p_i1205_4_, double p_i1205_6_, double p_i1205_8_, double p_i1205_10_, double p_i1205_12_, float[] cl, float scale) {
         super(p_i1205_1_, p_i1205_2_, p_i1205_4_, p_i1205_6_, p_i1205_8_, p_i1205_10_, p_i1205_12_);
         this.motionX = p_i1205_8_ + (double) ((float) (Math.random() * 2.0D - 1.0D) * 0.1F);
         this.motionY = p_i1205_10_ + (double) ((float) (Math.random() * 2.0D - 1.0D) * 0.1F);
@@ -42,10 +47,10 @@ public class EntityParticleColoredCloud extends EntityFX {
         this.particleBlue = cl[2] - rand;
 
         this.particleScale = (float) ((Math.random() * 0.5 + 3)) * scale;
-        this.particleMaxAge = this.rand.nextInt(51) + 100;
+        this.particleMaxAge = maxAge;
     }
 
-    public void onUpdate() {
+        public void onUpdate() {
         this.prevPosX = this.posX;
         this.prevPosY = this.posY;
         this.prevPosZ = this.posZ;

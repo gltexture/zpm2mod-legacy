@@ -419,7 +419,7 @@ public abstract class AZombieBase extends EntityMob {
                                             }
                                             case 1: {
                                                 // 2026 I STILL DONT CARE. FUCK IT ALL
-                                                entityThrowableZPBase = ((this instanceof EntityZombieBurned) && Main.rand.nextFloat() <= 0.15f) ? new EntityFireThing(world, this, 0.0f) : new EntityAcid(world, this, 0.0f);
+                                                entityThrowableZPBase = ((this instanceof EntityZombieBurned) && Main.rand.nextFloat() <= 0.25f) ? new EntityFireThing(world, this, 0.0f) : new EntityAcid(world, this, 0.0f);
                                                 break;
                                             }
                                             default: {

@@ -326,7 +326,7 @@ public class CityGenerator implements ICityGen {
 
     @Override
     public int defaultMatrixSize() {
-        return 7;
+        return 8;
     }
 
     @Override

@@ -96,7 +96,7 @@ public class BlockPhysics extends BNBGamingMod
 	//@EventHandler
 	public void preInit(final FMLPreInitializationEvent event)
 	{
-		File configFile = new File(event.getModConfigurationDirectory(), "zp2BlockPhys_v2.cfg");
+		File configFile = new File(event.getModConfigurationDirectory(), "zp2BlockPhys_v3.cfg");
 		ModConfig.init(configFile);
 		//MinecraftForge.EVENT_BUS.register(new BPEventHandler());
 		//FMLCommonHandler.instance().bus().register(new BPEventHandler());

@@ -31,8 +31,8 @@ public final class ModBlockPhysicsCompat {
     private ModBlockPhysicsCompat() {}
 
     public static void register() {
-        registerMoving("debris", "debris", "loose", 1, 35, 0, 0, 1500, 500);
-        registerMoving("frozen_dirt", "frozen_dirt", "soil", 1, 35, 0, 1, 1500, 4000);
+        registerMoving("debris", true, "debris", "loose", 1, 35, 0, 0, 1500, 500);
+        registerMoving("frozen_dirt", true, "frozen_dirt", "soil", 1, 35, 0, 1, 1500, 4000);
         registerMoving("gravel_layer", "gravel_layer", "loose", 2, 45, 0, 0, 1200, 500);
         registerMoving("sand_layer", "sand_layer", "loose", 2, 55, 0, 0, 1000, 300);
         registerMoving("sandbag", "sandbag", "soil", 1, 10, 0, 1, 1700, 3000);
@@ -79,14 +79,14 @@ public final class ModBlockPhysicsCompat {
         registerMoving("cone", "cone", "soil", 1, 0, 1, 0, 500, 500);
         registerMoving("pumpkinNew", "pumpkinNew", "soil", 1, 0, 1, 0, 1000, 1500);
 
-        registerMoving("block_lamp", "block_lamp", "soil", 1, 0, 1, 0, 1500, 2500);
-        registerMoving("block_lamp_off", "block_lamp_off", "soil", 1, 0, 1, 0, 1200, 1800);
+        registerMoving("block_lamp", "block_lamp", "lamp", 1, 0, 1, 0, 1500, 2500);
+        registerMoving("block_lamp_off", "block_lamp_off", "lamp", 1, 0, 1, 0, 1200, 1800);
 
         registerMoving("fireStone", "fireStone", "heavy", 1, 0, 1, 1, 2500, 12000);
 
-        registerMoving("wire", "wire", "wire", 1, 0, 1, 0, 500, 1000);
-        registerMoving("wire_stage2", "wire_stage2", "wire", 1, 0, 1, 0, 400, 800);
-        registerMoving("wire_reinforced", "wire_reinforced", "wire", 1, 0, 1, 1, 1800, 8000);
+        registerMoving("wire", true, "wire", "wire", 1, 0, 1, 0, 500, 1000);
+        registerMoving("wire_stage2", true, "wire_stage2", "wire", 1, 0, 1, 0, 400, 800);
+        registerMoving("wire_reinforced", true, "wire_reinforced", "wire", 1, 0, 1, 1, 1800, 8000);
 
         registerMoving("uranium", "uranium", "heavy", 1, 90, 0, 1, 6000, 32000);
 
@@ -121,23 +121,48 @@ public final class ModBlockPhysicsCompat {
         );
     }
 
-    private static void registerMoving(String blockName, String definitionName, String moveDefinition, int moveChanger, int slideChance, int fragile, int supportingBlock, int mass, int strength) {
+    private static void registerMoving(
+            String blockName,
+            String definitionName,
+            String moveDefinition,
+            int moveChanger,
+            int slideChance,
+            int fragile,
+            int supportingBlock,
+            int mass,
+            int strength
+    ) {
+        registerMoving(blockName, false, definitionName, moveDefinition, moveChanger, slideChance, fragile, supportingBlock, mass, strength);
+    }
+
+    private static void registerMoving(
+            String blockName,
+            boolean trap,
+            String definitionName,
+            String moveDefinition,
+            int moveChanger,
+            int slideChance,
+            int fragile,
+            int supportingBlock,
+            int mass,
+            int strength
+    ) {
         final BlockDef definition = new BlockDef(
-            definitionName,
-            moveDefinition,
-            "default",
-            1,
-            0,              // moveflipnumber
-            moveChanger,
-            supportingBlock,
-            fragile,
-            false,          // trapping
-            1,              // pushable by all
-            false,          // randomtick
-            10,             // tickrate
-            0,              // placedmove
-            mass,
-            strength
+                definitionName,
+                moveDefinition,
+                "default",
+                1,
+                0,
+                moveChanger,
+                supportingBlock,
+                fragile,
+                trap,
+                1,
+                false,
+                5,
+                0,
+                mass,
+                strength
         );
 
         DefinitionMaps.putBlockDef(definitionName, definition);

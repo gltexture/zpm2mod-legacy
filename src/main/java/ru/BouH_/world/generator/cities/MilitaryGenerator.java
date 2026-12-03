@@ -151,7 +151,7 @@ public class MilitaryGenerator implements ICityGen {
 
     @Override
     public int defaultMatrixSize() {
-        return 6;
+        return 7;
     }
 
     @Override
@@ -201,7 +201,7 @@ public class MilitaryGenerator implements ICityGen {
         for (int i = xMin + 1; i < xMax - 1; i++) {
             for (int offset = 1; offset <= 2; offset++) {
                 if (random.nextFloat() <= 0.45F) {
-                    Block stakes = random.nextFloat() <= 0.65F ? BlocksZp.scrap_stakes : BlocksZp.scrap_stakes_stage2;
+                    Block stakes = BlocksZp.scrap_stakes_stage2;
 
                     world.setBlock(i, minY + 1, zMin + offset, stakes, 0, 2);
                     world.setBlock(i, minY + 1, zMax - offset, stakes, 0, 2);
@@ -212,7 +212,7 @@ public class MilitaryGenerator implements ICityGen {
         for (int i = zMin + 1; i < zMax - 1; i++) {
             for (int offset = 1; offset <= 2; offset++) {
                 if (random.nextFloat() <= 0.45F) {
-                    Block stakes = random.nextFloat() <= 0.65F ? BlocksZp.scrap_stakes : BlocksZp.scrap_stakes_stage2;
+                    Block stakes = BlocksZp.scrap_stakes_stage2;
                     world.setBlock(xMin + offset, minY + 1, i, stakes, 0, 2);
                     world.setBlock(xMax - offset, minY + 1, i, stakes, 0, 2);
                 }
@@ -284,9 +284,9 @@ public class MilitaryGenerator implements ICityGen {
                                     } else if (random.nextFloat() <= 0.002f) {
                                         world.setBlock(i, minY + 1, o, BlocksZp.sandbag);
                                     } else if (random.nextFloat() <= 0.25f) {
-                                        world.setBlock(i, minY + 1, o, BlocksZp.gravel_layer, 0, 2);
+                                        world.setBlock(i, minY + 1, o, random.nextFloat() <= 0.03f ? BlocksZp.wooden_stakes_stage2 : BlocksZp.gravel_layer, 0, 2);
                                     } else {
-                                        world.setBlock(i, minY + 1, o, Blocks.deadbush, 0, 2);
+                                        world.setBlock(i, minY + 1, o, random.nextFloat() <= 0.25f ? Blocks.tallgrass : Blocks.deadbush, 0, 2);
                                     }
                                 }
                             }

@@ -42,14 +42,16 @@ public class LootTier1Labs extends BlockLootCase {
     private static final Set<ItemToSpawn> specialList = new HashSet<>();
     private static final Set<ItemToSpawn> toolList = new HashSet<>();
     private static final Set<ItemToSpawn> miscList = new HashSet<>();
+    private static final Set<ItemToSpawn> rare = new HashSet<>();
     private static final Set<ItemToSpawn> labMaterialList = new HashSet<>();
 
     static {
-        lootManagerSet.add(new LootSpawnManager(LootTier1Labs.specialList, 1, 3, 0.7f, 32));
+        lootManagerSet.add(new LootSpawnManager(LootTier1Labs.specialList, 1, 3, 0.7f, 26));
         lootManagerSet.add(new LootSpawnManager(LootTier1Labs.toolList, 1, 3,0.7f, 12));
         lootManagerSet.add(new LootSpawnManager(LootTier1Labs.armorList, 1,1));
-        lootManagerSet.add(new LootSpawnManager(LootTier1Labs.miscList, 2, 5,0.7f, 32));
-        lootManagerSet.add(new LootSpawnManager(LootTier1Labs.labMaterialList, 3, 6,0.8f, 23));
+        lootManagerSet.add(new LootSpawnManager(LootTier1Labs.rare, 1,3));
+        lootManagerSet.add(new LootSpawnManager(LootTier1Labs.miscList, 2, 5,0.7f, 33));
+        lootManagerSet.add(new LootSpawnManager(LootTier1Labs.labMaterialList, 3, 6,0.8f, 25));
     }
 
     static {
@@ -66,19 +68,24 @@ public class LootTier1Labs extends BlockLootCase {
         armorList.add(new ItemToSpawn(ItemsZp.indcostume_leggings, 0.5f, 0.9f, 10));
         armorList.add(new ItemToSpawn(ItemsZp.indcostume_boots, 0.5f, 0.9f, 10));
 
+        // RARE
+
+        rare.add(new ItemToSpawn(ItemsZp.bio_weapon, 1, 50));
+        rare.add(new ItemToSpawn(ItemsZp.antiradiation, 3, 0.25f,50));
+
         // Tools
 
         toolList.add(new ItemToSpawn(ItemsZp.screwdriver, 1.0f, 0.95f, 12));
         toolList.add(new ItemToSpawn(ItemsZp.hammer, 1.0f, 0.95f, 12));
-        toolList.add(new ItemToSpawn(ItemsZp.hatchet, 1.0f, 0.95f, 7));
-        toolList.add(new ItemToSpawn(ItemsZp.sledgehammer, 1.0f, 0.95f, 7));
-        toolList.add(new ItemToSpawn(ItemsZp.m_scissors, 1.0f, 0.95f, 10));
+        toolList.add(new ItemToSpawn(ItemsZp.hatchet, 1.0f, 0.95f, 8));
+        toolList.add(new ItemToSpawn(ItemsZp.sledgehammer, 1.0f, 0.95f, 8));
+        toolList.add(new ItemToSpawn(ItemsZp.m_scissors, 1.0f, 0.95f, 12));
         //toolList.add(new ItemToSpawn(ItemsZp.wrench, 1.0f, 0.95f, 10));
         toolList.add(new ItemToSpawn(ItemsZp.steel_pickaxe, 1.0f, 0.9f, 15));
         toolList.add(new ItemToSpawn(ItemsZp.steel_axe, 1.0f, 0.9f, 15));
         toolList.add(new ItemToSpawn(ItemsZp.titan_axe, 1.0f, 0.9f, 10));
         toolList.add(new ItemToSpawn(ItemsZp.titan_pickaxe, 1.0f, 0.9f, 8));
-        toolList.add(new ItemToSpawn(ItemsZp.bio_weapon, 1, 4));
+
         // Misc
 
         miscList.add(new ItemToSpawn(ItemsZp.steel_ingot, 1, 6));
@@ -122,9 +129,9 @@ public class LootTier1Labs extends BlockLootCase {
 
         // Specials
 
-        specialList.add(new ItemToSpawn(Item.getItemFromBlock(BlocksZp.uranium), 2, 0.1f, 4));
-        specialList.add(new ItemToSpawn(Items.gunpowder, 12, 0.7f, 6));
-        specialList.add(new ItemToSpawn(ItemsZp.toxicwater_bucket, 1, 6));
+        specialList.add(new ItemToSpawn(Item.getItemFromBlock(BlocksZp.uranium), 2, 0.1f, 6));
+        specialList.add(new ItemToSpawn(Items.gunpowder, 12, 0.7f, 8));
+        specialList.add(new ItemToSpawn(ItemsZp.toxicwater_bucket, 1, 8));
         specialList.add(new ItemToSpawn(Items.ender_pearl, 1, 4));
         specialList.add(new ItemToSpawn(ItemsZp.acid_bucket, 1, 4));
         specialList.add(new ItemToSpawn(ItemsZp.chemicals2, 1.0f, 1.0f, 1.0f, 4));
@@ -136,7 +143,6 @@ public class LootTier1Labs extends BlockLootCase {
         specialList.add(new ItemToSpawn(ItemsZp.acid, 1, 10));
         specialList.add(new ItemToSpawn(ItemsZp.holywater, 1, 10));
         specialList.add(new ItemToSpawn(ItemsZp.chemres, 1, 10));
-        specialList.add(new ItemToSpawn(ItemsZp.antiradiation, 1, 6));
     }
 
     public LootTier1Labs(int p_i45397_1_) {

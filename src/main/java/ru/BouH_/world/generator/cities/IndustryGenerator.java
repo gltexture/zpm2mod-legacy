@@ -147,7 +147,7 @@ public class IndustryGenerator implements ICityGen {
 
     @Override
     public int defaultMatrixSize() {
-        return 5;
+        return 6;
     }
 
     @Override

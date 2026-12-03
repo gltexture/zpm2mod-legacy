@@ -60,7 +60,7 @@ public final class ParticleNuclear extends SimplePacket {
         double centerZ = posZ;
 
         for (int i = 0; i < 240; i++) {
-            double height = random.nextDouble() * 180.0;
+            double height = random.nextDouble() * 256.0;
             double angle = random.nextDouble() * Math.PI * 2.0;
             double radius = 0.5 + random.nextDouble() * (height * 0.2);
 
@@ -72,12 +72,12 @@ public final class ParticleNuclear extends SimplePacket {
             double motionY = 0.15 + random.nextDouble() * 0.3;
             double motionZ = Math.sin(angle) * (0.05 + random.nextDouble() * 0.3);
 
-            Minecraft.getMinecraft().effectRenderer.addEffect(new EntityParticleColoredCloud(worldObj, x, y, z, motionX, motionY, motionZ, new float[]{0.8f, 0.8f, 0.8f}, 14.0F + random.nextFloat() * 3.0F));
+            Minecraft.getMinecraft().effectRenderer.addEffect(new EntityParticleColoredCloud(worldObj, 300 + Main.rand.nextInt(100), x, y, z, motionX, motionY, motionZ, new float[]{0.8f, 0.8f, 0.8f}, 20.0F + random.nextFloat() * 3.0F));
         }
 
         for (int ring = 0; ring < 5; ring++) {
             double radius = 6.0 + ring * 1.8;
-            double height = 160.0f + ring * 0.8;
+            double height = 200.0f + ring * 0.8;
 
             int particleCount = 120 + ring * 15;
 
@@ -88,11 +88,11 @@ public final class ParticleNuclear extends SimplePacket {
                 double y = centerY + height + random.nextDouble() * 2.0;
                 double z = centerZ + Math.sin(angle) * radius;
 
-                double motionX = Math.cos(angle) * (0.12 + random.nextDouble() * 1.85);
-                double motionY = 0.08 + random.nextDouble() * 0.24;
-                double motionZ = Math.sin(angle) * (0.12 + random.nextDouble() * 1.85);
+                double motionX = Math.cos(angle) * (0.12 + random.nextDouble() * 2.85);
+                double motionY = 0.08 + random.nextDouble() * 0.3;
+                double motionZ = Math.sin(angle) * (0.12 + random.nextDouble() * 2.85);
 
-                Minecraft.getMinecraft().effectRenderer.addEffect(new EntityParticleColoredCloud(worldObj, x, y, z, motionX, motionY, motionZ, new float[]{0.9f, 0.9f, 0.9f}, 24.0F + random.nextFloat() * 4.0F));
+                Minecraft.getMinecraft().effectRenderer.addEffect(new EntityParticleColoredCloud(worldObj, 300 + Main.rand.nextInt(100), x, y, z, motionX, motionY, motionZ, new float[]{0.9f, 0.9f, 0.9f}, 32.0F + random.nextFloat() * 4.0F));
             }
         }
     }
