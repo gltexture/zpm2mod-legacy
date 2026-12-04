@@ -137,8 +137,8 @@ public class PlayerMiscData implements IExtendedEntityProperties {
     }
 
     public void onUpdate() {
-        int i1 = (int) (this.playerDeaths / 2.0f);
-        int i2 = (int) (this.zombiesKilled / 50.0f);
+        int i1 = (int) (this.playerDeaths / 1.5f);
+        int i2 = (int) (this.zombiesKilled / 80.0f);
         int lvl = MathHelper.clamp_int(-(i1 - i2), -20, 0);
         this.setMinLvl(!ConfigZp.negativeLevel ? 0 : lvl);
         if (this.getGunInaccuracyTimer() == 0) {

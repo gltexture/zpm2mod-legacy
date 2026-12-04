@@ -139,9 +139,10 @@ public class PlayerManager {
         if (!ev.player.worldObj.isRemote) {
             if (ev.crafting.getItem() != null) {
                 Item item = ev.crafting.getItem();
-                if (item == ItemsZp.cooked_mutton || item == Items.cooked_beef || item == Items.cooked_porkchop || item == Items.cooked_chicken || item == Items.cooked_fish || item == Items.baked_potato || item == ItemsZp.boiled_water) {
+                // TODO remake
+                if (item == ItemsZp.boiled_egg || item == ItemsZp.cooked_mutton || item == Items.cooked_beef || item == Items.cooked_porkchop || item == Items.cooked_chicken || item == Items.cooked_fish || item == Items.baked_potato || item == ItemsZp.boiled_water) {
                     PlayerMiscData playerMiscData = PlayerMiscData.getPlayerData(ev.player);
-                    playerMiscData.getSkillProgressProfiler().addProgress(SkillManager.instance.survivor, ev.player, item == ItemsZp.boiled_water ? 0.05f : item == Items.baked_potato ? 0.02f : 0.03f);
+                    playerMiscData.getSkillProgressProfiler().addProgress(SkillManager.instance.survivor, ev.player, item == ItemsZp.boiled_water ? 0.05f : (item == ItemsZp.boiled_egg || item == Items.baked_potato) ? 0.015f : 0.03f);
                 }
                 if (item == Item.getItemFromBlock(Blocks.crafting_table)) {
                     AchievementManager.instance.triggerAchievement(AchievementManager.instance.workbench, ev.player);
@@ -163,9 +164,9 @@ public class PlayerManager {
     }
 
     // TODO remaster this stupid hardcoded system
-    private static final long MILITARY_STRIKE_INTERVAL = 1000;
+    private static final long MILITARY_STRIKE_INTERVAL = 800;
     private static final long MILITARY_STRIKE_COOLDOWN = 12000L;
-    private static final float MILITARY_STRIKE_CHANCE = 0.08F;
+    private static final float MILITARY_STRIKE_CHANCE = 0.1F;
     private static final int MILITARY_CITY_RANGE = 312;
 
     @SubscribeEvent

@@ -22,6 +22,7 @@ package ru.BouH_.world.generator.cities;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockBush;
+import net.minecraft.block.BlockDoublePlant;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
@@ -279,14 +280,18 @@ public class MilitaryGenerator implements ICityGen {
                         } else if (random.nextFloat() <= 0.2f) {
                             if (world.getBlock(i, minY, o) == this.footing) {
                                 if (world.isAirBlock(i, minY + 1, o)) {
-                                    if (random.nextFloat() <= 2.5e-2f) {
+                                    if (random.nextFloat() <= 3.0e-2f) {
                                         world.setBlock(i, minY + 1, o, BlocksZp.mine, 0, 2);
                                     } else if (random.nextFloat() <= 0.002f) {
                                         world.setBlock(i, minY + 1, o, BlocksZp.sandbag);
                                     } else if (random.nextFloat() <= 0.25f) {
-                                        world.setBlock(i, minY + 1, o, random.nextFloat() <= 0.03f ? BlocksZp.wooden_stakes_stage2 : BlocksZp.gravel_layer, 0, 2);
+                                        world.setBlock(i, minY + 1, o, random.nextFloat() <= 0.05f ? BlocksZp.wooden_stakes_stage2 : BlocksZp.gravel_layer, 0, 2);
                                     } else {
-                                        world.setBlock(i, minY + 1, o, random.nextFloat() <= 0.25f ? Blocks.tallgrass : Blocks.deadbush, 0, 2);
+                                        if (random.nextFloat() <= 0.25f) {
+                                            world.setBlock(i, minY + 1, o, Blocks.tallgrass, 1, 2);
+                                        } else {
+                                            world.setBlock(i, minY + 1, o, Blocks.deadbush, 0, 2);
+                                        }
                                     }
                                 }
                             }

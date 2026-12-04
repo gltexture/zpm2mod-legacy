@@ -1821,18 +1821,19 @@ public class ItemsZp {
         ak12.addModule(new ModuleInfo(ItemsZp.gp25, 5, 1));
         ak12.setMaxDurability(275);
 
-        ak101 = new ItemRifle("ak101", "ak101_s", "ak101_r", 30, 80, 24, 2, 238, 186, 1.6f, 0.35f, 2.5f, 1.0f, 0.065f, 1.8f, 0.15f, true, true, _5_56x45Ammo);
+        ak101 = new ItemRifle("ak101", "ak101_s", "ak101_r", 30, 80, 26, 2, 238, 186, 1.6f, 0.35f, 2.5f, 0.75f, 0.065f, 1.8f, 0.1f, true, true, _5_56x45Ammo);
         ak101.addModule(new ModuleInfo(ItemsZp.scope_kobra, -2, 2));
         ak101.addModule(new ModuleInfo(ItemsZp.scope_kashtan, -2, 2));
         ak101.addModule(new ModuleInfo(ItemsZp.pso4x, -2, 2));
         ak101.addModule(new ModuleInfo(ItemsZp.pso6x, -2, 2));
         ak101.addModule(new ModuleInfo(ItemsZp.nspu, -2, 2));
         ak101.addModule(new ModuleInfo(ItemsZp.flashSuppressor_rifle, 11, 11));
+        ak101.addModule(new ModuleInfo(ItemsZp.silencer_rifle, 11, 11));
         ak101.addModule(new ModuleInfo(ItemsZp.muzzlebrake_rifle, 11, 11));
         ak101.addModule(new ModuleInfo(ItemsZp.gp25, 5, 1));
         ak101.setMaxDurability(320);
 
-        m16a1 = new ItemRifle("m16a1", "m16_s", "m16_r", 20, 90, 22, 2, 256, 176, 1.6f, 0.3f, 2.75f, 0.75f, 0.08f, 3.0f, 0.25f, true, true, _5_56x45Ammo);
+        m16a1 = new ItemRifle("m16a1", "m16_s", "m16_r", 20, 90, 22, 2, 256, 176, 1.6f, 0.3f, 2.75f, 1.0f, 0.08f, 3.0f, 0.25f, true, true, _5_56x45Ammo);
         m16a1.addModule(new ModuleInfo(ItemsZp.scope_eotech, -3, 0));
         m16a1.addModule(new ModuleInfo(ItemsZp.acog2x, -3, 0));
         m16a1.addModule(new ModuleInfo(ItemsZp.scope4x, -3, 0));

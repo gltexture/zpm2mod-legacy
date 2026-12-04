@@ -232,7 +232,13 @@ public class WorldManager {
     }
 
     // I DONT CARE ABOUT CODE DESIGN, I JUST WANT TO RELEASE UPDATE AND FORGET ABOUT THAT MOD
+    private static final int TPS_HISTORY_SIZE = 10;
+
+    private static final double[] tpsHistory = new double[TPS_HISTORY_SIZE];
+
     private static int ticks = 0;
+    private static int historyIndex = 0;
+    private static int historyCount = 0;
     private static long lastTime = System.currentTimeMillis();
     private static double tps = 20.0;
 
@@ -245,14 +251,24 @@ public class WorldManager {
         if (memory != null) {
             memory.refreshMemory(event.world);
         }
-
         if (event.world.provider.dimensionId != 0) {
             return;
         }
         ticks++;
         long currentTime = System.currentTimeMillis();
-        if (currentTime - lastTime >= 1000) {
-            tps = ticks * 1000.0 / (currentTime - lastTime);
+        long elapsed = currentTime - lastTime;
+        if (elapsed >= 1000) {
+            double currentTps = ticks * 1000.0 / elapsed;
+            tpsHistory[historyIndex] = currentTps;
+            historyIndex = (historyIndex + 1) % TPS_HISTORY_SIZE;
+            if (historyCount < TPS_HISTORY_SIZE) {
+                historyCount++;
+            }
+            double totalTps = 0.0;
+            for (int i = 0; i < historyCount; i++) {
+                totalTps += tpsHistory[i];
+            }
+            tps = totalTps / historyCount;
             ticks = 0;
             lastTime = currentTime;
         }

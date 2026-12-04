@@ -3038,19 +3038,23 @@ public class BlockPhysics extends BNBGamingMod
 		return var8;
 	}
 
-	public static void onNeighborBlockChange(final World par1World, final int par2, final int par3, final int par4, final String blockID)
-	{
-		if (par1World == null || par1World.isRemote) {
+	public static void onNeighborBlockChange(final World world, final int x, final int y, final int z, final String blockID) {
+		if (world == null || world.isRemote) {
 			return;
 		}
-		if ((BTickList)BlockPhysics.asmHelper.get(par1World, "moveTickList") == null)
-		{
-			BlockPhysics.instance.log.info("World tickList null - " + par1World.provider.dimensionId);
+		if (BlockPhysics.asmHelper == null || BlockPhysics.instance == null) {
 			return;
 		}
-
-		((BTickList)BlockPhysics.asmHelper.get(par1World, "moveTickList")).scheduleBlockMoveUpdate(par1World, par2, par3, par4, blockID,
-				par1World.getBlockMetadata(par2, par3, par4), false);
+		final Object tickListObject;
+		try {
+			tickListObject = BlockPhysics.asmHelper.get(world, "moveTickList");
+		} catch (Exception e) {
+			return;
+		}
+		if (!(tickListObject instanceof BTickList)) {
+			return;
+		}
+		((BTickList) tickListObject).scheduleBlockMoveUpdate(world, x, y, z, blockID, world.getBlockMetadata(x, y, z), false);
 	}
 
 	public static void onEntityCollidedWithBlock( final World world, final int par1, final int par2, final int par3, final String blockID, final Entity par5Entity)

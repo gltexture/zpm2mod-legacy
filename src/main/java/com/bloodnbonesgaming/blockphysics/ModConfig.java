@@ -125,7 +125,7 @@ public class ModConfig
 					"branch:1"
 			}).getStringList();
 
-			ModConfig.config.get("move definitions", "lamp", new String[]{"movetype:1", "slidechance:70", "ceiling:1", "smallarc:1", "bigarc:1", "corbel:1", "ncorbel:2", "hanging:1", "attached:0", "floating:2", "branch:1"}).getStringList();
+			ModConfig.config.get("move definitions", "lamp", new String[]{"movetype:1", "slidechance:70", "ceiling:1", "smallarc:0", "bigarc:0", "corbel:2", "ncorbel:6", "hanging:1", "attached:0", "floating:3", "branch:1"}).getStringList();
 			ModConfig.config.get("move definitions", "wire", new String[]{"movetype:1", "slidechance:0", "ceiling:1", "smallarc:1", "bigarc:1", "corbel:1", "ncorbel:3", "hanging:0", "attached:0", "floating:0", "branch:1"}).getStringList();
 
 			ModConfig.config.get("move definitions", "concrete_structure", new String[]{"movetype:1", "slidechance:20", "ceiling:1", "smallarc:1", "bigarc:1", "corbel:2", "ncorbel:16", "hanging:0", "attached:0", "floating:0", "branch:1"}).getStringList();
