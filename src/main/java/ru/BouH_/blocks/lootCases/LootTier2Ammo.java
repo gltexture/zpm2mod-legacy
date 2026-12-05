@@ -56,20 +56,20 @@ public class LootTier2Ammo extends BlockLootCase {
         ammoList.add(new ItemToSpawn(ItemsZp._5_7x28, 16, 0.9f, 10));
         ammoList.add(new ItemToSpawn(ItemsZp._12, 12, 0.9f, 10));
         ammoList.add(new ItemToSpawn(ItemsZp._22lr, 32, 0.9f, 16));
-        ammoList.add(new ItemToSpawn(Items.arrow, 32, 0.9f, 7));
+        ammoList.add(new ItemToSpawn(Items.arrow, 32, 0.9f, 6));
         ammoList.add(new ItemToSpawn(ItemsZp._flare, 1, 1));
+        ammoList.add(new ItemToSpawn(ItemsZp._javelin, 1, 1));
 
         // Ammo2
 
         ammo2List.add(new ItemToSpawn(ItemsZp._5_45x39, 32, 0.9f, 18));
         ammo2List.add(new ItemToSpawn(ItemsZp._5_56x45, 32, 0.9f, 18));
         ammo2List.add(new ItemToSpawn(ItemsZp._7_62x39, 32, 0.9f, 18));
-        ammo2List.add(new ItemToSpawn(ItemsZp._7_62x54R, 24, 0.9f, 14));
+        ammo2List.add(new ItemToSpawn(ItemsZp._7_62x54R, 24, 0.9f, 15));
         ammo2List.add(new ItemToSpawn(ItemsZp._9x39, 24, 0.9f, 12));
         ammo2List.add(new ItemToSpawn(ItemsZp._308win, 12, 0.9f, 8));
         ammo2List.add(new ItemToSpawn(ItemsZp._50bmg, 4, 0.9f, 5));
         ammo2List.add(new ItemToSpawn(ItemsZp._rocket, 1, 2));
-        ammo2List.add(new ItemToSpawn(ItemsZp._javelin, 1, 1));
         ammo2List.add(new ItemToSpawn(ItemsZp._grenade40mm, 1, 2));
         ammo2List.add(new ItemToSpawn(ItemsZp._wog25, 1, 2));
     }

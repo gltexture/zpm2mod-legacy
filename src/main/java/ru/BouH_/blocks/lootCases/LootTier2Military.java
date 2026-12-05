@@ -75,18 +75,17 @@ public class LootTier2Military extends BlockLootCase {
 
         gunList.add(new ItemToSpawn(ItemsZp.deagle, 1.0f, 0.9f, 5));
         gunList.add(new ItemToSpawn(ItemsZp.fiveseven, 1.0f, 0.9f, 5));
-        gunList.add(new ItemToSpawn(ItemsZp.python, 1.0f, 0.9f, 3));
-        gunList.add(new ItemToSpawn(ItemsZp.m1894, 1.0f, 0.9f, 3));
-        gunList.add(new ItemToSpawn(ItemsZp.glock18, 1.0f, 0.9f, 5));
+        gunList.add(new ItemToSpawn(ItemsZp.python, 1.0f, 0.9f, 4));
+        gunList.add(new ItemToSpawn(ItemsZp.m1894, 1.0f, 0.9f, 4));
+        gunList.add(new ItemToSpawn(ItemsZp.glock18, 1.0f, 0.9f, 6));
         gunList.add(new ItemToSpawn(ItemsZp.fal, 1.0f, 0.9f, 5));
         gunList.add(new ItemToSpawn(ItemsZp.sg550, 1.0f, 0.9f, 5));
         gunList.add(new ItemToSpawn(ItemsZp.akm, 1.0f, 0.9f, 5));
-        gunList.add(new ItemToSpawn(ItemsZp.aksu, 1.0f, 0.9f, 10));
+        gunList.add(new ItemToSpawn(ItemsZp.aksu, 1.0f, 0.9f, 12));
         gunList.add(new ItemToSpawn(ItemsZp.m16a1, 1.0f, 0.9f, 5));
         gunList.add(new ItemToSpawn(ItemsZp.g36k, 1.0f, 0.9f, 10));
         gunList.add(new ItemToSpawn(ItemsZp.aug, 1.0f, 0.9f, 10));
         gunList.add(new ItemToSpawn(ItemsZp.mosin, 1.0f, 0.9f, 14));
-        gunList.add(new ItemToSpawn(ItemsZp.m4a1, 1.0f, 0.9f, 5));
         gunList.add(new ItemToSpawn(ItemsZp.p90, 1.0f, 0.9f, 10));
 
         // Weapons 2
@@ -97,9 +96,9 @@ public class LootTier2Military extends BlockLootCase {
         gun2List.add(new ItemToSpawn(ItemsZp.m249, 1.0f, 0.875f, 12));
         gun2List.add(new ItemToSpawn(ItemsZp.rpk, 1.0f, 0.875f, 12));
         gun2List.add(new ItemToSpawn(ItemsZp.sks, 1.0f, 0.875f, 12));
-        gun2List.add(new ItemToSpawn(ItemsZp.rpg28, 0.3f, 1.0f, 0.92f, 2));
+        gun2List.add(new ItemToSpawn(ItemsZp.rpg28, 0.3f, 1.0f, 0.92f, 1));
         gun2List.add(new ItemToSpawn(ItemsZp.m79, 1.0f, 0.7f, 2));
-        gun2List.add(new ItemToSpawn(ItemsZp.spas12, 1.0f, 0.875f, 14));
+        gun2List.add(new ItemToSpawn(ItemsZp.spas12, 1.0f, 0.875f, 15));
         gun2List.add(new ItemToSpawn(ItemsZp.m24, 1.0f, 0.875f, 10));
 
         // Ammo

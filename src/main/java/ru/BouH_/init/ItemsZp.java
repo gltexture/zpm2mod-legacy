@@ -1790,7 +1790,7 @@ public class ItemsZp {
         caramel_gun.setCreativeTab(TabsZP.special);
         caramel_gun.setMaxDurability(390);
 
-        akm = new ItemRifle("akm", "akm_s", "akm_r", 30, 90, 22, 2, 238, 186, 1.85f, 0.3f, 3.5f, 1.5f, 0.075f, 2.0f, 0.25f, true, true, _7_62x39Ammo);
+        akm = new ItemRifle("akm", "akm_s", "akm_r", 30, 90, 22, 2, 224, 186, 1.85f, 0.3f, 3.5f, 1.5f, 0.075f, 2.0f, 0.25f, true, true, _7_62x39Ammo);
         akm.addModule(new ModuleInfo(ItemsZp.scope_kobra, -2, 2));
         akm.addModule(new ModuleInfo(ItemsZp.scope_kashtan, -2, 2));
         akm.addModule(new ModuleInfo(ItemsZp.pso4x, -2, 2));
@@ -1801,7 +1801,7 @@ public class ItemsZp {
         akm.addModule(new ModuleInfo(ItemsZp.gp25, 5, 1));
         akm.setMaxDurability(230);
 
-        ak12 = new ItemRifle("ak12", "ak12_s", "ak12_r", 30, 70, 20, 2, 256, 200, 1.7f, 0.25f, 3.0f, 1.0f, 0.06f, 1.5f, 0.2f, true, true, _5_45x39Ammo);
+        ak12 = new ItemRifle("ak12", "ak12_s", "ak12_r", 30, 70, 25, 2, 256, 200, 1.5f, 0.1f, 2.75f, 0.75f, 0.06f, 1.5f, 0.2f, true, true, _5_45x39Ammo);
         ak12.addModule(new ModuleInfo(ItemsZp.laser, 6, 6));
         ak12.addModule(new ModuleInfo(ItemsZp.foregrip, 5, 1));
         ak12.addModule(new ModuleInfo(ItemsZp.angle_foregrip, 5, 1));
@@ -1821,7 +1821,7 @@ public class ItemsZp {
         ak12.addModule(new ModuleInfo(ItemsZp.gp25, 5, 1));
         ak12.setMaxDurability(275);
 
-        ak101 = new ItemRifle("ak101", "ak101_s", "ak101_r", 30, 80, 26, 2, 238, 186, 1.6f, 0.35f, 2.5f, 0.75f, 0.065f, 1.8f, 0.1f, true, true, _5_56x45Ammo);
+        ak101 = new ItemRifle("ak101", "ak101_s", "ak101_r", 30, 60, 22, 2, 256, 186, 1.25f, 0.4f, 3.0f, 1.0f, 0.08f, 2.0f, 0.1f, true, true, _5_56x45Ammo);
         ak101.addModule(new ModuleInfo(ItemsZp.scope_kobra, -2, 2));
         ak101.addModule(new ModuleInfo(ItemsZp.scope_kashtan, -2, 2));
         ak101.addModule(new ModuleInfo(ItemsZp.pso4x, -2, 2));
@@ -1831,9 +1831,9 @@ public class ItemsZp {
         ak101.addModule(new ModuleInfo(ItemsZp.silencer_rifle, 11, 11));
         ak101.addModule(new ModuleInfo(ItemsZp.muzzlebrake_rifle, 11, 11));
         ak101.addModule(new ModuleInfo(ItemsZp.gp25, 5, 1));
-        ak101.setMaxDurability(320);
+        ak101.setMaxDurability(300);
 
-        m16a1 = new ItemRifle("m16a1", "m16_s", "m16_r", 20, 90, 22, 2, 256, 176, 1.6f, 0.3f, 2.75f, 1.0f, 0.08f, 3.0f, 0.25f, true, true, _5_56x45Ammo);
+        m16a1 = new ItemRifle("m16a1", "m16_s", "m16_r", 20, 90, 20, 2, 256, 162, 1.75f, 0.3f, 3.25f, 1.25f, 0.08f, 3.0f, 0.25f, true, true, _5_56x45Ammo);
         m16a1.addModule(new ModuleInfo(ItemsZp.scope_eotech, -3, 0));
         m16a1.addModule(new ModuleInfo(ItemsZp.acog2x, -3, 0));
         m16a1.addModule(new ModuleInfo(ItemsZp.scope4x, -3, 0));
@@ -1844,7 +1844,7 @@ public class ItemsZp {
         m16a1.addModule(new ModuleInfo(ItemsZp.m203, 5, 1));
         m16a1.setMaxDurability(230);
 
-        m4a1 = new ItemRifle("m4a1", "m4_s", "m4_r", 30, 80, 20, 2, 236, 200, 1.75f, 0.2f, 3.0f, 1.0f, 0.06f, 1.75f, 0.2f, true, true, _5_56x45Ammo);
+        m4a1 = new ItemRifle("m4a1", "m4_s", "m4_r", 30, 80, 25, 2, 236, 200, 1.4f, 0.2f, 2.75f, 0.75f, 0.06f, 1.75f, 0.2f, true, true, _5_56x45Ammo);
         m4a1.addModule(new ModuleInfo(ItemsZp.laser, 6, 6));
         m4a1.addModule(new ModuleInfo(ItemsZp.foregrip, 5, 1));
         m4a1.addModule(new ModuleInfo(ItemsZp.angle_foregrip, 5, 1));
@@ -2025,7 +2025,7 @@ public class ItemsZp {
         gauss.addModule(new ModuleInfo(ItemsZp.laser, 6, 6));
         gauss.setMaxDurability(50);
 
-        gauss2 = new ItemGauss("gauss2", "gauss_s", "gauss_r", 16, 120, 86, 2, 64, 32, 0.6f, 1.0f, 2.0f, 1.0f, 0.1f, 1.0f, 0.0f, false, true, _gaussAmmo) {
+        gauss2 = new ItemGauss("gauss2", "gauss_s", "gauss_r", 25, 120, 86, 2, 64, 32, 0.6f, 1.0f, 2.0f, 1.0f, 0.1f, 1.0f, 0.0f, false, true, _gaussAmmo) {
             @Override
             public Item repairItem() {
                 return ItemsZp.battery;

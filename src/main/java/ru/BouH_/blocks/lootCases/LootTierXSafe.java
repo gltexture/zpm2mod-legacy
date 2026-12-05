@@ -83,7 +83,8 @@ public class LootTierXSafe extends BlockLootCase {
         gunList.add(new ItemToSpawn(ItemsZp.aug, 0.3f, 1.0f, 0.92f, 6));
         gunList.add(new ItemToSpawn(ItemsZp.mosin, 0.3f, 1.0f, 0.92f, 6));
         gunList.add(new ItemToSpawn(ItemsZp.fiveseven, 0.3f, 1.0f, 0.92f, 12));
-        gunList.add(new ItemToSpawn(ItemsZp.m4a1, 0.3f, 1.0f, 0.92f, 8));
+        gunList.add(new ItemToSpawn(ItemsZp.m4a1, 0.3f, 1.0f, 0.92f, 4));
+        gunList.add(new ItemToSpawn(ItemsZp.ak12, 0.3f, 1.0f, 0.92f, 4));
         gunList.add(new ItemToSpawn(ItemsZp.p90, 0.3f, 1.0f, 0.92f, 10));
 
         // Weapons 2
@@ -109,7 +110,7 @@ public class LootTierXSafe extends BlockLootCase {
         ammoList.add(new ItemToSpawn(ItemsZp._7_62x54R, 12, 0.92f, 6));
         ammoList.add(new ItemToSpawn(ItemsZp._5_7x28, 32, 0.92f, 12));
         ammoList.add(new ItemToSpawn(ItemsZp._9x39, 16, 0.92f, 6));
-        ammoList.add(new ItemToSpawn(ItemsZp._357m, 32, 0.92f, 12));
+        ammoList.add(new ItemToSpawn(ItemsZp._357m, 24, 0.92f, 12));
 
         // Armor
 

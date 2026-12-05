@@ -296,7 +296,12 @@ public abstract class AZombieBase extends EntityMob {
             } else if (base == CommonProxy.biome_rad2) {
                 this.setModifierId(2);
             } else {
-                if (this.worldObj.difficultySetting != EnumDifficulty.EASY && (this.worldObj.getWorldInfo().getWorldTotalTime() / 24000.0f) >= 7) {
+                int day = 30;
+                WorldManager.WorldSaveDay saveDay = WorldManager.WorldSaveDay.getStorage(this.worldObj);
+                if (saveDay != null) {
+                    day = saveDay.day;
+                }
+                if (this.worldObj.difficultySetting != EnumDifficulty.EASY && day >= 14) {
                     if (Main.rand.nextFloat() <= (this.worldObj.difficultySetting == EnumDifficulty.NORMAL ? 0.01f : 0.02f)) {
                         if (Main.rand.nextFloat() <= 0.1f) {
                             this.setModifierId(2);

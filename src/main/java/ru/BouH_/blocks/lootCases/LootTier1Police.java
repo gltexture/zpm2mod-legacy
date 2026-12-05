@@ -88,7 +88,7 @@ public class LootTier1Police extends BlockLootCase {
         ammoList.add(new ItemToSpawn(ItemsZp._9mm, 26, 0.88f, 18));
         ammoList.add(new ItemToSpawn(ItemsZp._5_56x45, 12, 0.88f, 7));
         ammoList.add(new ItemToSpawn(ItemsZp._7_62x39, 12, 0.88f, 7));
-        ammoList.add(new ItemToSpawn(ItemsZp._12, 4, 0.86f, 10));
+        ammoList.add(new ItemToSpawn(ItemsZp._12, 6, 0.86f, 10));
 
         // Armor
 

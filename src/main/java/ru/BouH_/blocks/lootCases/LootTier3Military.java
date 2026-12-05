@@ -74,11 +74,12 @@ public class LootTier3Military extends BlockLootCase {
         gunList.add(new ItemToSpawn(ItemsZp.rpg28, 0.3f, 1.0f, 0.92f, 2));
         gunList.add(new ItemToSpawn(ItemsZp.m79, 0.3f, 1.0f, 0.88f, 2));
         gunList.add(new ItemToSpawn(ItemsZp.m24, 0.3f, 1.0f, 0.92f, 4));
-        gunList.add(new ItemToSpawn(ItemsZp.ak12, 0.3f, 1.0f, 0.92f, 18));
+        gunList.add(new ItemToSpawn(ItemsZp.ak12, 0.3f, 1.0f, 0.92f, 8));
+        gunList.add(new ItemToSpawn(ItemsZp.m4a1, 0.3f, 1.0f, 0.92f, 8));
         gunList.add(new ItemToSpawn(ItemsZp.oc14, 0.3f, 1.0f, 0.92f, 14));
         gunList.add(new ItemToSpawn(ItemsZp.vss, 0.3f, 1.0f, 0.92f, 14));
         gunList.add(new ItemToSpawn(ItemsZp.fal, 0.3f, 1.0f, 0.92f, 18));
-        gunList.add(new ItemToSpawn(ItemsZp.sg550, 0.3f, 1.0f, 0.92f, 14));
+        gunList.add(new ItemToSpawn(ItemsZp.sg550, 0.3f, 1.0f, 0.92f, 16));
         gunList.add(new ItemToSpawn(ItemsZp.barrett_m82a1, 0.3f, 1.0f, 0.88f, 2));
         gunList.add(new ItemToSpawn(ItemsZp.m24, 1.0f, 0.92f, 12));
 

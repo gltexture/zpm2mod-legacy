@@ -110,7 +110,7 @@ public abstract class AGunBase extends Item {
     protected String shutterSound;
     protected GunType renderType;
     @SideOnly(Side.CLIENT)
-    protected boolean isMuzzleFlashDisabled;
+    public boolean isMuzzleFlashDisabled;
     @SideOnly(Side.CLIENT)
     protected boolean triggerShell;
 

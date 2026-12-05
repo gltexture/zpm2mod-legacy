@@ -394,6 +394,20 @@ public final class GunItemRender implements IItemRenderer {
                                         GL11.glPopMatrix();
                                         OpenGlHelper.glBlendFunc(GL11.GL_SRC_ALPHA, 1, 0, 0);
                                         this.drawMuzzleFlashFirstPerson(GunItemRender.muzzleFlash[this.muzzleFlashId]);
+                                    } else if (!stack.isMuzzleFlashDisabled) {
+                                        boolean hasBarrelModule = stack.getCurrentModule(itemRendering, EnumModule.BARREL) != null;
+                                        boolean hasSilencer = stack.isSilenced(itemRendering);
+                                        if (hasBarrelModule || hasSilencer) {
+                                            GL11.glPushMatrix();
+                                            GL11.glScalef(1.25f, 1.25f, 1.25f);
+                                            GL11.glRotatef(40, 0, 0, 1);
+                                            GL11.glRotatef(15, 1, 0, 0);
+                                            GL11.glRotatef(-30, 0, 1, 0);
+                                            GL11.glTranslatef(-0.5f, -1.65f, -0.565f);
+                                            OpenGlHelper.glBlendFunc(GL11.GL_SRC_ALPHA, 1, 0, 0);
+                                            this.drawMuzzleFlashFirstPerson(GunItemRender.flash);
+                                            GL11.glPopMatrix();
+                                        }
                                     }
                                     GL11.glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
                                     GL11.glPopMatrix();
@@ -589,6 +603,17 @@ public final class GunItemRender implements IItemRenderer {
                                             GL11.glPopMatrix();
                                             OpenGlHelper.glBlendFunc(GL11.GL_SRC_ALPHA, 1, 0, 0);
                                             this.drawMuzzleFlashFirstPerson(GunItemRender.muzzleFlash[this.muzzleFlashId]);
+                                        } else if (stack.getCurrentModule(itemRendering, EnumModule.BARREL) != null || stack.isSilenced(itemRendering)) {
+                                            GL11.glScalef(1.25f, 1.25f, 1.25f);
+                                            GL11.glRotatef(45, 0, 0, 1);
+                                            GL11.glRotatef(15, 1, 0, 0);
+                                            GL11.glRotatef(-25, 0, 1, 0);
+                                            GL11.glTranslatef(0.5f, -1.58f, -0.525f);
+
+                                            GL11.glTranslatef(0.45f, -0.1f, -0.25f);
+
+                                            OpenGlHelper.glBlendFunc(GL11.GL_SRC_ALPHA, 1, 0, 0);
+                                            this.drawMuzzleFlashFirstPerson(GunItemRender.flash);
                                         }
                                         GL11.glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
                                         GL11.glPopMatrix();
@@ -657,6 +682,17 @@ public final class GunItemRender implements IItemRenderer {
                                             GL11.glPopMatrix();
                                             OpenGlHelper.glBlendFunc(GL11.GL_SRC_ALPHA, 1, 0, 0);
                                             this.drawMuzzleFlashFirstPerson(GunItemRender.muzzleFlash[this.muzzleFlashId]);
+                                        } else if (stack.getCurrentModule(itemRendering, EnumModule.BARREL) != null || stack.isSilenced(itemRendering)) {
+                                            GL11.glScalef(1.25f, 1.25f, 1.25f);
+                                            GL11.glRotatef(45, 0, 0, 1);
+                                            GL11.glRotatef(15, 1, 0, 0);
+                                            GL11.glRotatef(-25, 0, 1, 0);
+                                            GL11.glTranslatef(0.5f, -1.58f, -0.525f);
+
+                                            GL11.glTranslatef(0.45f, -0.1f, -0.25f);
+
+                                            OpenGlHelper.glBlendFunc(GL11.GL_SRC_ALPHA, 1, 0, 0);
+                                            this.drawMuzzleFlashFirstPerson(GunItemRender.flash);
                                         }
                                         GL11.glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
                                         GL11.glPopMatrix();
@@ -712,6 +748,17 @@ public final class GunItemRender implements IItemRenderer {
                                             GL11.glPopMatrix();
                                             OpenGlHelper.glBlendFunc(GL11.GL_SRC_ALPHA, 1, 0, 0);
                                             this.drawMuzzleFlashFirstPerson(GunItemRender.muzzleFlash[this.muzzleFlashId]);
+                                        } else if (stack.getCurrentModule(itemRendering, EnumModule.BARREL) != null || stack.isSilenced(itemRendering)) {
+                                            GL11.glScalef(0.85f, 0.85f, 0.85f);
+                                            GL11.glRotatef(45, 0, 0, 1);
+                                            GL11.glRotatef(15, 1, 0, 0);
+                                            GL11.glRotatef(-25, 0, 1, 0);
+                                            GL11.glTranslatef(0.62f, -1.5f, -0.92f);
+
+                                            GL11.glTranslatef(0.55f, -0.1f, -0.15f);
+
+                                            OpenGlHelper.glBlendFunc(GL11.GL_SRC_ALPHA, 1, 0, 0);
+                                            this.drawMuzzleFlashFirstPerson(GunItemRender.flash);
                                         }
                                         GL11.glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
                                         GL11.glPopMatrix();
@@ -763,6 +810,17 @@ public final class GunItemRender implements IItemRenderer {
                                             GL11.glPopMatrix();
                                             OpenGlHelper.glBlendFunc(GL11.GL_SRC_ALPHA, 1, 0, 0);
                                             this.drawMuzzleFlashFirstPerson(GunItemRender.muzzleFlash[this.muzzleFlashId]);
+                                        } else if (stack.getCurrentModule(itemRendering, EnumModule.BARREL) != null || stack.isSilenced(itemRendering)) {
+                                            GL11.glScalef(0.85f, 0.85f, 0.85f);
+                                            GL11.glRotatef(45, 0, 0, 1);
+                                            GL11.glRotatef(15, 1, 0, 0);
+                                            GL11.glRotatef(-25, 0, 1, 0);
+                                            GL11.glTranslatef(0.62f, -1.5f, -0.92f);
+
+                                            GL11.glTranslatef(0.55f, -0.1f, -0.15f);
+
+                                            OpenGlHelper.glBlendFunc(GL11.GL_SRC_ALPHA, 1, 0, 0);
+                                            this.drawMuzzleFlashFirstPerson(GunItemRender.flash);
                                         }
                                         GL11.glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
                                         GL11.glPopMatrix();
