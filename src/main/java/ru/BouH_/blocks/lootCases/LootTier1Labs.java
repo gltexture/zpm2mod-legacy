@@ -94,7 +94,7 @@ public class LootTier1Labs extends BlockLootCase {
         miscList.add(new ItemToSpawn(ItemsZp.CBS, 1.0f, 0.8f, 5));
         miscList.add(new ItemToSpawn(ItemsZp.dosimeter, 1.0f, 0.8f, 5));
         miscList.add(new ItemToSpawn(ItemsZp.tanning, 1, 2));
-        miscList.add(new ItemToSpawn(ItemsZp.cement, 1, 14));
+        miscList.add(new ItemToSpawn(ItemsZp.cement, 1, 10));
         miscList.add(new ItemToSpawn(Items.lava_bucket, 1, 4));
         miscList.add(new ItemToSpawn(ItemsZp.solid_fuel, 1, 6));
         miscList.add(new ItemToSpawn(Items.iron_ingot, 2, 0.8f, 5));
@@ -107,6 +107,7 @@ public class LootTier1Labs extends BlockLootCase {
         miscList.add(new ItemToSpawn(ItemsZp.electronic, 1, 8));
         miscList.add(new ItemToSpawn(ItemsZp.battery, 1, 8));
         miscList.add(new ItemToSpawn(ItemsZp.coils, 1, 8));
+        miscList.add(new ItemToSpawn(ItemsZp.virus_syringe, 1, 4));
 
         // Lab
 

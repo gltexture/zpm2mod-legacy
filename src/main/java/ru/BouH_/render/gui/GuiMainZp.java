@@ -202,7 +202,9 @@ public class GuiMainZp extends GuiScreen implements GuiYesNoCallback {
         String s1 = "Copyright Mojang AB";
         RenderUtils.drawStringInSquare(s, 2, this.height - 30, -1);
         RenderUtils.drawStringInSquare(Main.MODNAME, 2, this.height - 20, 0xff0000);
-        RenderUtils.drawStringInSquare(Main.VERSION + Main.modStatus.getVer(), 2, this.height - 10, 0xff0000);
+        String verText = Main.VERSION + Main.modStatus.getVer();
+        RenderUtils.drawStringInSquare(verText, 2, this.height - 10, 0xff0000);
+        RenderUtils.drawStringInSquare(Main.updTheme, this.fontRendererObj.getStringWidth(verText) + 6, this.height - 10, 0x00ffff);
         RenderUtils.drawStringInSquare(s1, this.width - this.fontRendererObj.getStringWidth(s1) - 2, this.height - 10, -1);
         super.drawScreen(p_73863_1_, p_73863_2_, p_73863_3_);
     }

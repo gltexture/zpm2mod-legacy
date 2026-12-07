@@ -412,15 +412,15 @@ public class BlockHook {
         }
     }
 
-    public static final float URAN_CONSUME_CHANCE = 0.85f;
-    public static final float SCRAP_CONSUME_CHANCE = 0.70f;
-    public static final float ROTTEN_FLESH_CONSUME_CHANCE = 0.65f;
+    public static final float URAN_CONSUME_CHANCE = 0.8f;
+    public static final float SCRAP_CONSUME_CHANCE = 0.90f;
+    public static final float ROTTEN_FLESH_CONSUME_CHANCE = 0.7f;
 
     @Hook(returnCondition = ReturnCondition.ON_TRUE)
     public static boolean smeltItem(TileEntityFurnace tileEntityFurnace) {
         if (tileEntityFurnace.getStackInSlot(0) != null && tileEntityFurnace.getStackInSlot(0).getItem() instanceof AGunBase) {
             ItemStack s = tileEntityFurnace.getStackInSlot(0);
-            tileEntityFurnace.setInventorySlotContents(2, new ItemStack(ItemsZp.scrap_material, (int) Math.max((1.0f - (s.getCurrentDurability() / (float) s.getMaxDurability())) * 18, 3)));
+            tileEntityFurnace.setInventorySlotContents(2, new ItemStack(ItemsZp.scrap_material, (int) Math.max((1.0f - (s.getCurrentDurability() / (float) s.getMaxDurability())) * 24, 1)));
             tileEntityFurnace.setInventorySlotContents(0, null);
             return true;
         } else if (tileEntityFurnace.getStackInSlot(0) != null && tileEntityFurnace.getStackInSlot(0).getItem() == Item.getItemFromBlock(BlocksZp.uranium)) {

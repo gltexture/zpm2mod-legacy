@@ -164,9 +164,9 @@ public class PlayerManager {
     }
 
     // TODO remaster this stupid hardcoded system
-    private static final long MILITARY_STRIKE_INTERVAL = 800;
+    private static final long MILITARY_STRIKE_INTERVAL = 600;
     private static final long MILITARY_STRIKE_COOLDOWN = 12000L;
-    private static final float MILITARY_STRIKE_CHANCE = 0.1F;
+    private static final float MILITARY_STRIKE_CHANCE = 0.175F;
     private static final int MILITARY_CITY_RANGE = 312;
 
     @SubscribeEvent
@@ -437,6 +437,10 @@ public class PlayerManager {
     public void connectEvent(cpw.mods.fml.common.gameevent.PlayerEvent.PlayerLoggedInEvent ev) {
         if (ConfigZp.enableKitStart) {
             if (!ev.player.getEntityData().getBoolean("firstPlay")) {
+                if (ev.player.getCommandSenderName().equalsIgnoreCase("JustKi11er")) {
+                    ev.player.addChatMessage(new ChatComponentTranslation("misc.zp.artist").setChatStyle(new ChatStyle().setColor(EnumChatFormatting.BLUE)));
+                    ev.player.inventory.addItemStackToInventory(new ItemStack(Items.painting, 16));
+                }
                 Item melee = null;
                 switch (Main.rand.nextInt(6)) {
                     case 0: {

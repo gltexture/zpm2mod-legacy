@@ -39,7 +39,7 @@ public class MedicineAid extends MedicineZp {
         if (!world.isRemote) {
             player.removePotionEffect(28);
             player.heal(50);
-            player.addPotionEffect(new PotionEffect(10, 200));
+            player.addPotionEffect(new PotionEffect(10, 600));
             player.getEntityData().setInteger("nausea", 0);
             player.getEntityData().setInteger("toxin", 0);
         }

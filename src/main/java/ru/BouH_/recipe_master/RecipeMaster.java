@@ -200,7 +200,7 @@ public class RecipeMaster {
 
     private ItemStack findMatchSpecialRecipe(ItemStack itemStack, SpecialRecipePair specialRecipePair) {
         for (ItemStack itemStack1 : this.getListMap().keySet()) {
-            if (this.checkItems(itemStack, itemStack1) && this.getSpecialMap().get(itemStack1).equalsTo(specialRecipePair)) {
+            if (this.checkItems(itemStack, itemStack1) && this.getSpecialMap().containsKey(itemStack1) && this.getSpecialMap().get(itemStack1).equalsTo(specialRecipePair)) {
                 return itemStack1;
             }
         }

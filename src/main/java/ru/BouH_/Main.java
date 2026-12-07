@@ -62,6 +62,7 @@ As a developer, I must point out that the code for this mod is of very poor qual
 
 @Mod(modid = Main.MODID, name = Main.MODNAME, version = Main.VERSION)
 public class Main implements Thread.UncaughtExceptionHandler {
+    public static final String updTheme = "5 years update!";
     public static final String MODNAME = "Zombie Plague Mod 2";
     public static final String MODID = "zombieplague2";
     public static final String VERSION = "1.7.0";

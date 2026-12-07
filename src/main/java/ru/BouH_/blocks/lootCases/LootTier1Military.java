@@ -84,13 +84,15 @@ public class LootTier1Military extends BlockLootCase {
         // Weapons 2
 
         gun2List.add(new ItemToSpawn(ItemsZp.casull290, 1.0f, 0.875f, 15));
-        gun2List.add(new ItemToSpawn(ItemsZp.blaser93, 1.0f, 0.875f, 15));
-        gun2List.add(new ItemToSpawn(ItemsZp.mosin, 1.0f, 0.875f, 15));
+        gun2List.add(new ItemToSpawn(ItemsZp.blaser93, 1.0f, 0.875f, 14));
+        gun2List.add(new ItemToSpawn(ItemsZp.mosin, 1.0f, 0.875f, 14));
         gun2List.add(new ItemToSpawn(ItemsZp.saiga12, 1.0f, 0.875f, 5));
         gun2List.add(new ItemToSpawn(ItemsZp.rem870, 1.0f, 0.875f, 15));
-        gun2List.add(new ItemToSpawn(ItemsZp.ar15, 1.0f, 0.875f, 15));
-        gun2List.add(new ItemToSpawn(ItemsZp.aksu, 1.0f, 0.875f, 15));
-        gun2List.add(new ItemToSpawn(ItemsZp.m24, 1.0f, 0.875f, 5));
+        gun2List.add(new ItemToSpawn(ItemsZp.ar15, 1.0f, 0.875f, 16));
+        gun2List.add(new ItemToSpawn(ItemsZp.aksu, 1.0f, 0.875f, 16));
+        gun2List.add(new ItemToSpawn(ItemsZp.m24, 1.0f, 0.875f, 3));
+        gun2List.add(new ItemToSpawn(ItemsZp.akm, 1.0f, 0.875f, 1));
+        gun2List.add(new ItemToSpawn(ItemsZp.m16a1, 1.0f, 0.875f, 1));
 
         // Ammo
 
@@ -193,14 +195,14 @@ public class LootTier1Military extends BlockLootCase {
         // Specials
 
         specialList.add(new ItemToSpawn(ItemsZp.ammo_press, 0.1f, 1.0f, 0.9f, 5));
-        specialList.add(new ItemToSpawn(ItemsZp.kevlar, 1, 8));
-        specialList.add(new ItemToSpawn(ItemsZp.smoke_grenade, 1, 10));
+        specialList.add(new ItemToSpawn(ItemsZp.kevlar, 1, 9));
+        specialList.add(new ItemToSpawn(ItemsZp.smoke_grenade, 1, 12));
         specialList.add(new ItemToSpawn(ItemsZp.frag_grenade, 1, 4));
         specialList.add(new ItemToSpawn(ItemsZp.tnt, 1, 5));
         specialList.add(new ItemToSpawn(Item.getItemFromBlock(BlocksZp.sandbag), 2, 0.25f, 23));
-        specialList.add(new ItemToSpawn(Item.getItemFromBlock(BlocksZp.wire), 1, 5));
+        specialList.add(new ItemToSpawn(Item.getItemFromBlock(BlocksZp.wire), 1, 6));
         specialList.add(new ItemToSpawn(ItemsZp.pnv, 1.0f, 0.8f, 20));
-        specialList.add(new ItemToSpawn(ItemsZp.gasmask, 1.0f, 0.8f, 14));
+        specialList.add(new ItemToSpawn(ItemsZp.gasmask, 1.0f, 0.8f, 10));
         specialList.add(new ItemToSpawn(ItemsZp.binoculars, 1.0f, 0.8f, 6));
     }
 

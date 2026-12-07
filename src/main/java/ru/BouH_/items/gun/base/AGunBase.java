@@ -120,7 +120,7 @@ public abstract class AGunBase extends Item {
         }
         this.setUnlocalizedName(weaponName);
 
-        GameRegistry.addSmelting(new ItemStack(this, 1, OreDictionary.WILDCARD_VALUE), new ItemStack(ItemsZp.scrap_material, 9), 0.25f);
+        GameRegistry.addSmelting(new ItemStack(this, 1, OreDictionary.WILDCARD_VALUE), new ItemStack(ItemsZp.scrap_material, 24), 0.5f);
         this.addRepair();
 
         this.setMaxStackSize(1);

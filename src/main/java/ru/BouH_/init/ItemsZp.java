@@ -415,9 +415,9 @@ public class ItemsZp {
     //FUN//
 
     public static ArmorMaterial rotten_mat = EnumHelper.addArmorMaterial("rotten_mat", 1, new int[]{1, 1, 1, 1}, 1);
-    public static ArmorMaterial special_costume_mat = EnumHelper.addArmorMaterial("special_costume", 14, new int[]{2, 3, 3, 2}, 12);
-    public static ArmorMaterial special_costume2_mat = EnumHelper.addArmorMaterial("special_costume2", 16, new int[]{2, 3, 3, 2}, 12);
-    public static ArmorMaterial special_costume3_mat = EnumHelper.addArmorMaterial("special_costume3", 12, new int[]{2, 3, 3, 2}, 12);
+    public static ArmorMaterial special_costume_mat = EnumHelper.addArmorMaterial("special_costume", 15, new int[]{2, 3, 3, 2}, 12);
+    public static ArmorMaterial special_costume2_mat = EnumHelper.addArmorMaterial("special_costume2", 17, new int[]{2, 3, 3, 2}, 12);
+    public static ArmorMaterial special_costume3_mat = EnumHelper.addArmorMaterial("special_costume3", 13, new int[]{2, 3, 3, 2}, 12);
     public static ArmorMaterial steel_mat = EnumHelper.addArmorMaterial("steel", 22, new int[]{2, 6, 5, 2}, 6);
     public static ArmorMaterial titan_mat = EnumHelper.addArmorMaterial("titan", 38, new int[]{3, 8, 6, 3}, 9);
     public static ArmorMaterial cloth_mat = EnumHelper.addArmorMaterial("cloth_forest_mat", 8, new int[]{1, 3, 2, 1}, 15);
@@ -1142,7 +1142,7 @@ public class ItemsZp {
         chemicals2.setMaxDurability(24);
         chemicals2.setMaxStackSize(1);
 
-        gasmask = new ItemArmor("gasmask", special_costume_mat, 1, 0);
+        gasmask = new ItemArmorCamo("gasmask", special_costume_mat, 1, CamoType.UNIVERSAL, 0);
         gasmask.setCreativeTab(TabsZP.armor);
 
         pnv = new ItemArmor("pnv", steel_mat, 1, 0);
@@ -1376,7 +1376,7 @@ public class ItemsZp {
 
         _custom = new Item().setUnlocalizedName("_custom");
         _custom.setCreativeTab(TabsZP.ammo);
-        _custom.setMaxStackSize(32);
+        _custom.setMaxStackSize(64);
 
         _custom2 = new Item().setUnlocalizedName("_custom2");
         _custom2.setCreativeTab(TabsZP.ammo);
@@ -1699,38 +1699,38 @@ public class ItemsZp {
         m1894.enableShutterAnim("sniper_r");
         m1894.setMaxDurability(160);
 
-        custom_pistol = new ItemRevolver("custom_pistol", "custom_pistol_s", "reload_r", 1, 18, 40, 5, 92, 42, 4.0f, 4.0f, 3.0f, 2.0f, 1.0f, 1.0f, 1.0f, false, false, _customAmmo) {
+        custom_pistol = new ItemRevolver("custom_pistol", "custom_pistol_s", "reload_r", 1, 18, 40, 5, 92, 42, 4.0f, 4.0f, 3.0f, 2.0f, 1.0f, 1.0f, 0.8f, false, false, _customAmmo) {
             @Override
             public Item repairItem() {
                 return ItemsZp.custom_repair;
             }
         };
-        custom_pistol.setMaxDurability(60);
+        custom_pistol.setMaxDurability(88);
 
-        custom_revolver = new ItemRevolver("custom_revolver", "custom_pistol_s", "reload_r", 4, 22, 28, 5, 86, 32, 3.5f, 3.5f, 3.25f, 2.25f, 1.5f, 0.5f, 1.0f, false, false, _customAmmo) {
+        custom_revolver = new ItemRevolver("custom_revolver", "custom_pistol_s", "reload_r", 4, 22, 32, 5, 86, 32, 3.5f, 3.5f, 3.25f, 2.25f, 1.5f, 0.5f, 0.8f, false, false, _customAmmo) {
             @Override
             public Item repairItem() {
                 return ItemsZp.custom_repair;
             }
         };
-        custom_revolver.setMaxDurability(100);
+        custom_revolver.setMaxDurability(112);
 
-        custom_sniper = new ItemSniperRifleNomag("custom_sniper", "custom_sniper_s", "reload_r", 1, 30, 50, 2, 182, 148, 5.0f, 5.0f, 3.5f, 2.0f, 2.0f, 2.0f, 1.0f, false, false, _custom2Ammo) {
+        custom_sniper = new ItemSniperRifleNomag("custom_sniper", "custom_sniper_s", "reload_r", 1, 30, 50, 2, 182, 148, 5.0f, 5.0f, 3.5f, 2.0f, 2.0f, 2.0f, 0.8f, false, false, _custom2Ammo) {
             @Override
             public Item repairItem() {
                 return ItemsZp.custom_repair;
             }
         };
         custom_sniper.addModule(new ModuleInfo(ItemsZp.scope_pu, 0, 3));
-        custom_sniper.setMaxDurability(72);
+        custom_sniper.setMaxDurability(96);
 
-        custom_rifle = new ItemRifle("custom_rifle", "custom_rifle_s", "custom_rifle_r", 20, 60, 10, 2, 112, 68, 2.0f, 1.0f, 4.0f, 2.5f, 0.15f, 2.0f, 0.4f, true, true, _customAmmo) {
+        custom_rifle = new ItemRifle("custom_rifle", "custom_rifle_s", "custom_rifle_r", 20, 60, 16, 2, 112, 68, 2.0f, 1.0f, 4.0f, 2.5f, 0.15f, 2.0f, 0.3f, true, true, _customAmmo) {
             @Override
             public Item repairItem() {
                 return ItemsZp.custom_repair;
             }
         };
-        custom_rifle.setMaxDurability(148);
+        custom_rifle.setMaxDurability(186);
 
         fiveseven = new ItemPistol("fiveseven", "fiveseven_s", "fiveseven_r", 10, 50, 30, 3, 144, 112, 2.5f, 0.5f, 3.5f, 1.5f, 0.1f, 1.0f, 0.3f, true, false, _5_7x28Ammo);
         fiveseven.addModule(new ModuleInfo(ItemsZp.laser, 3, 5));
@@ -1790,7 +1790,7 @@ public class ItemsZp {
         caramel_gun.setCreativeTab(TabsZP.special);
         caramel_gun.setMaxDurability(390);
 
-        akm = new ItemRifle("akm", "akm_s", "akm_r", 30, 90, 22, 2, 224, 186, 1.85f, 0.3f, 3.5f, 1.5f, 0.075f, 2.0f, 0.25f, true, true, _7_62x39Ammo);
+        akm = new ItemRifle("akm", "akm_s", "akm_r", 30, 90, 21, 2, 224, 186, 1.85f, 0.3f, 3.5f, 1.5f, 0.075f, 2.0f, 0.25f, true, true, _7_62x39Ammo);
         akm.addModule(new ModuleInfo(ItemsZp.scope_kobra, -2, 2));
         akm.addModule(new ModuleInfo(ItemsZp.scope_kashtan, -2, 2));
         akm.addModule(new ModuleInfo(ItemsZp.pso4x, -2, 2));
@@ -1801,7 +1801,7 @@ public class ItemsZp {
         akm.addModule(new ModuleInfo(ItemsZp.gp25, 5, 1));
         akm.setMaxDurability(230);
 
-        ak12 = new ItemRifle("ak12", "ak12_s", "ak12_r", 30, 70, 25, 2, 256, 200, 1.5f, 0.1f, 2.75f, 0.75f, 0.06f, 1.5f, 0.2f, true, true, _5_45x39Ammo);
+        ak12 = new ItemRifle("ak12", "ak12_s", "ak12_r", 30, 70, 26, 2, 256, 200, 1.5f, 0.1f, 2.75f, 0.75f, 0.06f, 1.5f, 0.2f, true, true, _5_45x39Ammo);
         ak12.addModule(new ModuleInfo(ItemsZp.laser, 6, 6));
         ak12.addModule(new ModuleInfo(ItemsZp.foregrip, 5, 1));
         ak12.addModule(new ModuleInfo(ItemsZp.angle_foregrip, 5, 1));
@@ -1821,7 +1821,7 @@ public class ItemsZp {
         ak12.addModule(new ModuleInfo(ItemsZp.gp25, 5, 1));
         ak12.setMaxDurability(275);
 
-        ak101 = new ItemRifle("ak101", "ak101_s", "ak101_r", 30, 60, 22, 2, 256, 186, 1.25f, 0.4f, 3.0f, 1.0f, 0.08f, 2.0f, 0.1f, true, true, _5_56x45Ammo);
+        ak101 = new ItemRifle("ak101", "ak101_s", "ak101_r", 30, 60, 23, 2, 256, 162, 1.25f, 0.4f, 3.0f, 1.0f, 0.08f, 2.0f, 0.1f, true, true, _5_56x45Ammo);
         ak101.addModule(new ModuleInfo(ItemsZp.scope_kobra, -2, 2));
         ak101.addModule(new ModuleInfo(ItemsZp.scope_kashtan, -2, 2));
         ak101.addModule(new ModuleInfo(ItemsZp.pso4x, -2, 2));
@@ -1831,9 +1831,9 @@ public class ItemsZp {
         ak101.addModule(new ModuleInfo(ItemsZp.silencer_rifle, 11, 11));
         ak101.addModule(new ModuleInfo(ItemsZp.muzzlebrake_rifle, 11, 11));
         ak101.addModule(new ModuleInfo(ItemsZp.gp25, 5, 1));
-        ak101.setMaxDurability(300);
+        ak101.setMaxDurability(242);
 
-        m16a1 = new ItemRifle("m16a1", "m16_s", "m16_r", 20, 90, 20, 2, 256, 162, 1.75f, 0.3f, 3.25f, 1.25f, 0.08f, 3.0f, 0.25f, true, true, _5_56x45Ammo);
+        m16a1 = new ItemRifle("m16a1", "m16_s", "m16_r", 20, 80, 22, 2, 256, 162, 1.7f, 0.2f, 3.0f, 1.0f, 0.08f, 1.5f, 0.25f, true, true, _5_56x45Ammo);
         m16a1.addModule(new ModuleInfo(ItemsZp.scope_eotech, -3, 0));
         m16a1.addModule(new ModuleInfo(ItemsZp.acog2x, -3, 0));
         m16a1.addModule(new ModuleInfo(ItemsZp.scope4x, -3, 0));
@@ -1844,7 +1844,7 @@ public class ItemsZp {
         m16a1.addModule(new ModuleInfo(ItemsZp.m203, 5, 1));
         m16a1.setMaxDurability(230);
 
-        m4a1 = new ItemRifle("m4a1", "m4_s", "m4_r", 30, 80, 25, 2, 236, 200, 1.4f, 0.2f, 2.75f, 0.75f, 0.06f, 1.75f, 0.2f, true, true, _5_56x45Ammo);
+        m4a1 = new ItemRifle("m4a1", "m4_s", "m4_r", 30, 80, 26, 2, 236, 200, 1.4f, 0.2f, 2.75f, 0.75f, 0.06f, 1.75f, 0.2f, true, true, _5_56x45Ammo);
         m4a1.addModule(new ModuleInfo(ItemsZp.laser, 6, 6));
         m4a1.addModule(new ModuleInfo(ItemsZp.foregrip, 5, 1));
         m4a1.addModule(new ModuleInfo(ItemsZp.angle_foregrip, 5, 1));
@@ -1877,7 +1877,7 @@ public class ItemsZp {
         vss.addModule(new ModuleInfo(ItemsZp.nspu, -2, 1));
         vss.setMaxDurability(210);
 
-        oc14 = new ItemRifle("oc14", "oc14_s", "oc14_r", 20, 100, 26, 2, 226, 186, 1.7f, 0.3f, 3.0f, 1.0f, 0.1f, 2.0f, 0.2f, true, true, _9x39Ammo);
+        oc14 = new ItemRifle("oc14", "oc14_s", "oc14_r", 20, 110, 26, 2, 226, 186, 1.7f, 0.3f, 3.0f, 1.0f, 0.1f, 2.0f, 0.2f, true, true, _9x39Ammo);
         oc14.setRenderType(AGunBase.GunType.RIFLE2);
         oc14.addModule(new ModuleInfo(ItemsZp.foregrip, 7, 2));
         oc14.addModule(new ModuleInfo(ItemsZp.angle_foregrip, 7, 3));
@@ -1887,7 +1887,7 @@ public class ItemsZp {
         oc14.addModule(new ModuleInfo(ItemsZp.silencer_rifle, 11, 11));
         oc14.setMaxDurability(200);
 
-        g36k = new ItemRifle("g36k", "g36k_s", "g36k_r", 30, 60, 20, 2, 220, 164, 1.7f, 0.2f, 3.25f, 1.25f, 0.06f, 1.3f, 0.2f, true, true, _5_56x45Ammo);
+        g36k = new ItemRifle("g36k", "g36k_s", "g36k_r", 30, 60, 19, 2, 256, 202, 1.9f, 0.1f, 3.25f, 1.25f, 0.06f, 1.3f, 0.2f, true, true, _5_56x45Ammo);
         g36k.addModule(new ModuleInfo(ItemsZp.laser, 6, 6));
         g36k.addModule(new ModuleInfo(ItemsZp.foregrip, 5, 1));
         g36k.addModule(new ModuleInfo(ItemsZp.angle_foregrip, 5, 1));
@@ -1899,9 +1899,9 @@ public class ItemsZp {
         g36k.addModule(new ModuleInfo(ItemsZp.flashSuppressor_rifle, 11, 11));
         g36k.addModule(new ModuleInfo(ItemsZp.muzzlebrake_rifle, 11, 11));
         g36k.addModule(new ModuleInfo(ItemsZp.silencer_rifle, 11, 11));
-        g36k.setMaxDurability(260);
+        g36k.setMaxDurability(320);
 
-        aug = new ItemRifle("aug", "aug_s", "aug_r", 30, 80, 20, 2, 236, 186, 1.9f, 0.3f, 2.8f, 0.8f, 0.1f, 2.5f, 0.2f, true, true, _5_56x45Ammo);
+        aug = new ItemRifle("aug", "aug_s", "aug_r", 30, 80, 19, 2, 226, 178, 1.6f, 0.3f, 2.8f, 0.8f, 0.1f, 3.5f, 0.2f, true, true, _5_56x45Ammo);
         aug.setRenderType(AGunBase.GunType.RIFLE2);
         aug.addModule(new ModuleInfo(ItemsZp.laser, 6, 6));
         aug.addModule(new ModuleInfo(ItemsZp.foregrip, 5, 0));
@@ -1913,7 +1913,7 @@ public class ItemsZp {
         aug.addModule(new ModuleInfo(ItemsZp.flashSuppressor_rifle, 11, 11));
         aug.addModule(new ModuleInfo(ItemsZp.muzzlebrake_rifle, 11, 11));
         aug.addModule(new ModuleInfo(ItemsZp.silencer_rifle, 11, 11));
-        aug.setMaxDurability(280);
+        aug.setMaxDurability(272);
 
         bizon = new ItemRifle("bizon", "bizon_s", "bizon_r", 64, 80, 16, 3, 192, 136, 1.8f, 0.35f, 3.75f, 1.75f, 0.08f, 1.5f, 0.3f, true, true, _7_62x25Ammo);
         bizon.addModule(new ModuleInfo(ItemsZp.laser, 6, 6));
@@ -1922,9 +1922,9 @@ public class ItemsZp {
         bizon.addModule(new ModuleInfo(ItemsZp.flashSuppressor_pistol, 11, 11));
         bizon.addModule(new ModuleInfo(ItemsZp.muzzlebrake_pistol, 11, 11));
         bizon.addModule(new ModuleInfo(ItemsZp.silencer_pistol, 11, 11));
-        bizon.setMaxDurability(250);
+        bizon.setMaxDurability(256);
 
-        ump45 = new ItemRifle("ump45", "ump_s", "ump_r", 25, 60, 18, 3, 124, 96, 1.7f, 0.3f, 3.5f, 1.5f, 0.08f, 1.0f, 0.35f, true, true, _45acpAmmo);
+        ump45 = new ItemRifle("ump45", "ump_s", "ump_r", 25, 60, 20, 3, 124, 96, 1.7f, 0.3f, 3.5f, 1.5f, 0.08f, 1.0f, 0.35f, true, true, _45acpAmmo);
         ump45.addModule(new ModuleInfo(ItemsZp.laser, 6, 6));
         ump45.addModule(new ModuleInfo(ItemsZp.foregrip, 5, 1));
         ump45.addModule(new ModuleInfo(ItemsZp.angle_foregrip, 5, 1));
@@ -1933,7 +1933,7 @@ public class ItemsZp {
         ump45.addModule(new ModuleInfo(ItemsZp.flashSuppressor_pistol, 11, 11));
         ump45.addModule(new ModuleInfo(ItemsZp.muzzlebrake_pistol, 11, 11));
         ump45.addModule(new ModuleInfo(ItemsZp.silencer_pistol, 11, 11));
-        ump45.setMaxDurability(210);
+        ump45.setMaxDurability(236);
 
         mp5 = new ItemRifle("mp5", "mp5_s", "mp5_r", 30, 70, 15, 2, 142, 112, 1.8f, 0.25f, 4.0f, 2.0f, 0.07f, 1.0f, 0.35f, true, true, _9mmAmmo);
         mp5.addModule(new ModuleInfo(ItemsZp.laser, 6, 6));
@@ -1944,7 +1944,7 @@ public class ItemsZp {
         mp5.addModule(new ModuleInfo(ItemsZp.muzzlebrake_pistol, 11, 11));
         mp5.addModule(new ModuleInfo(ItemsZp.silencer_pistol, 11, 11));
         mp5.addModule(new ModuleInfo(ItemsZp.m203, 6, 1));
-        mp5.setMaxDurability(230);
+        mp5.setMaxDurability(232);
 
         p90 = new ItemRifle("p90", "p90_s", "p90_r", 50, 90, 14, 2, 182, 124, 1.6f, 0.5f, 3.75f, 1.75f, 0.05f, 2.0f, 0.3f, true, true, _5_7x28Ammo);
         p90.setRenderType(AGunBase.GunType.RIFLE2);
@@ -2044,7 +2044,7 @@ public class ItemsZp {
         rpk.addModule(new ModuleInfo(ItemsZp.bipod, 7, 3));
         rpk.setMaxDurability(240);
 
-        pkm = new ItemRifle("pkm", "pkm_s", "pkm_r", 80, 130, 20, 3, 220, 180, 2.2f, 0.5f, 3.75f, 1.75f, 0.05f, 6.0f, 0.2f, true, true, _7_62x39Ammo);
+        pkm = new ItemRifle("pkm", "pkm_s", "pkm_r", 80, 130, 24, 3, 220, 180, 2.2f, 0.5f, 3.75f, 1.75f, 0.05f, 6.0f, 0.2f, true, true, _7_62x39Ammo);
         pkm.addModule(new ModuleInfo(ItemsZp.scope_kobra, -2, 2));
         pkm.addModule(new ModuleInfo(ItemsZp.scope_kashtan, -3, 2));
         pkm.addModule(new ModuleInfo(ItemsZp.pso4x, -3, 2));
@@ -2099,7 +2099,7 @@ public class ItemsZp {
         sg550.addModule(new ModuleInfo(ItemsZp.silencer_rifle, 11, 11));
         sg550.setMaxDurability(180);
 
-        fal = new ItemRifle("fal", "fal_s", "fal_r", 20, 90, 36, 4, 256, 176, 3.2f, 0.6f, 3.5f, 1.5f, 0.35f, 2.0f, 0.35f, true, true, _308winAmmo);
+        fal = new ItemRifle("fal", "fal_s", "fal_r", 20, 70, 36, 3, 256, 198, 3.2f, 0.6f, 3.5f, 1.5f, 0.35f, 2.0f, 0.35f, true, true, _308winAmmo);
         fal.addModule(new ModuleInfo(ItemsZp.laser, 6, 6));
         fal.addModule(new ModuleInfo(ItemsZp.bipod, 5, 1));
         fal.addModule(new ModuleInfo(ItemsZp.scope_eotech, -2, 1));
@@ -2112,7 +2112,7 @@ public class ItemsZp {
         fal.addModule(new ModuleInfo(ItemsZp.silencer_rifle, 11, 11));
         fal.setMaxDurability(200);
 
-        sks = new ItemRifle("sks", "sks_s", "sks_r", 10, 70, 55, 5, 256, 192, 3.8f, 1.0f, 3.0f, 1.0f, 0.25f, 2.5f, 0.35f, true, false, _7_62x39Ammo);
+        sks = new ItemRifle("sks", "sks_s", "sks_r", 10, 90, 55, 5, 256, 176, 3.8f, 1.5f, 3.0f, 1.0f, 0.25f, 2.5f, 0.35f, true, false, _7_62x39Ammo);
         sks.addModule(new ModuleInfo(ItemsZp.bipod, 5, 1));
         sks.addModule(new ModuleInfo(ItemsZp.scope_kobra, -3, 1));
         sks.addModule(new ModuleInfo(ItemsZp.scope_kashtan, -3, 1));
@@ -2135,7 +2135,7 @@ public class ItemsZp {
         svd.addModule(new ModuleInfo(ItemsZp.silencer_rifle, 11, 11));
         svd.setMaxDurability(180);
 
-        scar = new ItemSniperRifle("scar", "scar_s", "scar_r", 10, 80, 60, 8, 256, 206, 4.0f, 2.0f, 4.5f, 1.0f, 0.5f, 3.0f, 0.3f, true, false, _308winAmmo);
+        scar = new ItemSniperRifle("scar", "scar_s", "scar_r", 10, 80, 62, 8, 256, 216, 4.0f, 2.0f, 4.5f, 1.0f, 0.5f, 3.0f, 0.3f, true, false, _308winAmmo);
         scar.addModule(new ModuleInfo(ItemsZp.laser, 6, 6));
         scar.addModule(new ModuleInfo(ItemsZp.bipod, 5, 0));
         scar.addModule(new ModuleInfo(ItemsZp.foregrip, 5, 0));
@@ -2150,7 +2150,7 @@ public class ItemsZp {
         scar.addModule(new ModuleInfo(ItemsZp.silencer_rifle, 11, 11));
         scar.setMaxDurability(180);
 
-        blaser93 = new ItemSniperRifle("blaser93", "blaser93_s", "blaser93_r", 5, 80, 80, 16, 256, 212, 4.0f, 4.0f, 4.0f, 0.5f, 0.5f, 2.0f, 0.3f, true, false, _308winAmmo);
+        blaser93 = new ItemSniperRifle("blaser93", "blaser93_s", "blaser93_r", 5, 68, 80, 16, 256, 212, 4.0f, 4.0f, 4.0f, 0.5f, 0.5f, 2.0f, 0.3f, true, false, _308winAmmo);
         blaser93.enableShutterAnim("sniper_r");
         blaser93.addModule(new ModuleInfo(ItemsZp.scope_pu, -1, 2));
         blaser93.addModule(new ModuleInfo(ItemsZp.hunting_scope, 0, 2));
@@ -2177,7 +2177,7 @@ public class ItemsZp {
         barrett_m82a1.addModule(new ModuleInfo(ItemsZp.anPvs4, -2, 1));
         barrett_m82a1.setMaxDurability(140);
 
-        m24 = new ItemSniperRifleNomag("m24", "m24_s", "sniper_r", 5, 20, 85, 20, 256, 204, 6.0f, 2.5f, 3.75f, 0.25f, 0.6f, 3.0f, 0.35f, true, false, _308winAmmo);
+        m24 = new ItemSniperRifleNomag("m24", "m24_s", "sniper_r", 5, 20, 78, 20, 256, 204, 6.0f, 2.5f, 3.75f, 0.25f, 0.6f, 3.0f, 0.35f, true, false, _308winAmmo);
         m24.enableShutterAnim("sniper_r");
         m24.addModule(new ModuleInfo(ItemsZp.laser, 6, 6));
         m24.addModule(new ModuleInfo(ItemsZp.bipod, 7, 3));

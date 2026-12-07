@@ -71,13 +71,12 @@ public class LootTier1Police extends BlockLootCase {
         gunList.add(new ItemToSpawn(ItemsZp.glock18, 1.0f, 0.86f, 10));
         gunList.add(new ItemToSpawn(ItemsZp.mini14, 1.0f, 0.86f, 4));
         gunList.add(new ItemToSpawn(ItemsZp.scout, 1.0f, 0.86f, 4));
-        gunList.add(new ItemToSpawn(ItemsZp.mp5, 1.0f, 0.86f, 4));
+        gunList.add(new ItemToSpawn(ItemsZp.mp5, 1.0f, 0.86f, 5));
         gunList.add(new ItemToSpawn(ItemsZp.ump45, 1.0f, 0.86f, 5));
         gunList.add(new ItemToSpawn(ItemsZp.bizon, 1.0f, 0.86f, 4));
         gunList.add(new ItemToSpawn(ItemsZp.aksu, 1.0f, 0.86f, 2));
         gunList.add(new ItemToSpawn(ItemsZp.p90, 1.0f, 0.86f, 4));
         gunList.add(new ItemToSpawn(ItemsZp.m1911, 1.0f, 0.86f, 14));
-        gunList.add(new ItemToSpawn(ItemsZp.m24, 1.0f, 0.86f, 1));
 
         // Ammo
 

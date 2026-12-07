@@ -70,7 +70,7 @@ public class EntityUtils {
             for (Object o : entityLivingBase.worldObj.loadedEntityList) {
                 if (o instanceof AZombieBase) {
                     AZombieBase aZombieBase = (AZombieBase) o;
-                    if (entityLivingBase.getDistanceToEntity(aZombieBase) <= 4.0f) {
+                    if (entityLivingBase.getDistanceToEntity(aZombieBase) <= 8.0f) {
                         if (aZombieBase.getModifierId() == 1) {
                             return true;
                         }
@@ -107,7 +107,7 @@ public class EntityUtils {
             for (Object o : entityLivingBase.worldObj.loadedEntityList) {
                 if (o instanceof AZombieBase) {
                     AZombieBase aZombieBase = (AZombieBase) o;
-                    if (entityLivingBase.getDistanceToEntity(aZombieBase) <= 4.0f) {
+                    if (entityLivingBase.getDistanceToEntity(aZombieBase) <= 8.0f) {
                         if (aZombieBase.getModifierId() == 2) {
                             return true;
                         }

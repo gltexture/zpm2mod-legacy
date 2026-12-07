@@ -159,7 +159,7 @@ public final class ModBlockPhysicsCompat {
                 trap,
                 1,
                 false,
-                5,
+                4,
                 0,
                 mass,
                 strength

@@ -268,7 +268,7 @@ public class StructureGenerator extends AGenerator { //TODO: Make new structure 
                     flag = this.buildStructure(random, this.tentsStructureList, base, world, x, y, z, random.nextInt(4));
                 } else if (f1 <= 0.68f) {
                     flag = this.buildStructure(random, this.specialStructureList, base, world, x, y, z, random.nextInt(4));
-                } else if (f1 <= 0.72f) {
+                } else if (f1 <= 0.7f) {
                     flag = this.buildStructure(random, this.militaryStructuresList, base, world, x, y, z, random.nextInt(4));
                 } else {
                     flag = this.buildStructure(random, this.commonStructureList, base, world, x, y, z, random.nextInt(4));

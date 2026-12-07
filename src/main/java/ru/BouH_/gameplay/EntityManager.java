@@ -439,7 +439,7 @@ public class EntityManager {
                     boolean flag2 = EntityUtils.isInArmor(ent, ItemsZp.rad_helmet, null, null, null) || EntityUtils.isInArmor(ent, ItemsZp.indcostume_helmet, null, null, null);
                     if (ent instanceof EntityPlayer && (flag1 || flag2)) {
                         EntityPlayer entityPlayer = (EntityPlayer) ent;
-                        if (entityPlayer.ticksExisted % (flag1 ? 140 : 60) == 0) {
+                        if (entityPlayer.ticksExisted % (flag1 ? 140 : 70) == 0) {
                             entityPlayer.getCurrentArmor(3).damageItem(1, entityPlayer);
                             if (entityPlayer.getCurrentArmor(3).stackSize <= 0) {
                                 entityPlayer.inventory.armorInventory[3] = null;

@@ -60,12 +60,12 @@ public class LootTier1Industry extends BlockLootCase {
         armorList.add(new ItemToSpawn(ItemsZp.rad_leggings, 1.0f, 0.84f, 9));
         armorList.add(new ItemToSpawn(ItemsZp.rad_boots, 1.0f, 0.84f, 9));
 
-        armorList.add(new ItemToSpawn(ItemsZp.aqualung_helmet, 1.0f, 0.84f, 11));
-        armorList.add(new ItemToSpawn(ItemsZp.aqualung_chestplate, 1.0f, 0.84f, 11));
-        armorList.add(new ItemToSpawn(ItemsZp.aqualung_leggings, 1.0f, 0.84f, 11));
-        armorList.add(new ItemToSpawn(ItemsZp.aqualung_boots, 1.0f, 0.84f, 11));
+        armorList.add(new ItemToSpawn(ItemsZp.aqualung_helmet, 1.0f, 0.84f, 13));
+        armorList.add(new ItemToSpawn(ItemsZp.aqualung_chestplate, 1.0f, 0.84f, 13));
+        armorList.add(new ItemToSpawn(ItemsZp.aqualung_leggings, 1.0f, 0.84f, 13));
+        armorList.add(new ItemToSpawn(ItemsZp.aqualung_boots, 1.0f, 0.84f, 13));
 
-        armorList.add(new ItemToSpawn(ItemsZp.gasmask, 1.0f, 0.85f, 20));
+        armorList.add(new ItemToSpawn(ItemsZp.gasmask, 1.0f, 0.85f, 12));
 
         // Tools
 
@@ -118,7 +118,8 @@ public class LootTier1Industry extends BlockLootCase {
 
         // Specials
 
-        specialList.add(new ItemToSpawn(ItemsZp.gasmask, 1.0f, 0.85f, 16));
+        specialList.add(new ItemToSpawn(ItemsZp.custom_gunpowder, 1, 4));
+        specialList.add(new ItemToSpawn(ItemsZp.gasmask, 1.0f, 0.85f, 12));
         specialList.add(new ItemToSpawn(Items.glowstone_dust, 4, 0.3f, 8));
         specialList.add(new ItemToSpawn(ItemsZp.chemicals1_a, 1, 1));
         specialList.add(new ItemToSpawn(ItemsZp.chemicals1_b, 1, 1));

@@ -55,6 +55,7 @@ import ru.BouH_.recipe_master.data.container.ShapelessRecipeContainer;
 import ru.BouH_.skills.gui.GuiSkillsZp;
 import ru.BouH_.utils.RenderUtils;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -69,7 +70,7 @@ public class GuiContainerRecipes extends GuiScreen {
     protected GuiScreen guiScreen;
     private GuiContainerRecipes.List list;
     private int buttonsY;
-    private GuiTextField guiTextField;
+    public GuiTextField guiTextField;
 
     public GuiContainerRecipes(GuiScreen p_i1043_1_, boolean onlySpecial) {
         this.guiScreen = p_i1043_1_;
@@ -199,7 +200,7 @@ public class GuiContainerRecipes extends GuiScreen {
         }
 
         public int maxP() {
-            if (this.currentSelected != null) {
+            if (this.currentSelected != null && RecipeMaster.instance.getListMap().containsKey(this.currentSelected)) {
                 return RecipeMaster.instance.getListMap().get(this.currentSelected).getPages();
             }
             return this.currentPage;
@@ -213,24 +214,33 @@ public class GuiContainerRecipes extends GuiScreen {
             return this.recipesList.size();
         }
 
-        protected void elementClicked(int p_148144_1_, boolean p_148144_2_, int p_148144_3_, int p_148144_4_) {
-            ItemStack stack = this.recipesList.get(p_148144_1_);
-            if (stack != null) {
-                EntityPlayerSP entityPlayerSP = Minecraft.getMinecraft().thePlayer;
-                this.currentPage = 0;
-                if (this.currentSelected2 != this.currentSelected && RecipeMaster.instance.isRecipeOpened(entityPlayerSP, stack) && this.clickTicks > 0 && this.currentSelected != null && this.currentSelected == stack) {
-                    if (this.currentSelected2 == null) {
-                        this.saveScroll = this.getAmountScrolled();
-                    }
-                    this.currentSelected2 = this.currentSelected;
-                    this.currentSelected = null;
-                    this.scrollBy(-this.saveScroll);
-                    this.sortList2(this.currentSelected2);
-                } else {
-                    this.currentSelected = this.recipesList.get(p_148144_1_);
-                }
-                this.clickTicks = 4;
+        private void handleItemClick(ItemStack stack) {
+            if (stack == null) {
+                return;
             }
+            EntityPlayerSP player = Minecraft.getMinecraft().thePlayer;
+            this.currentPage = 0;
+            if (this.currentSelected2 != this.currentSelected && RecipeMaster.instance.isRecipeOpened(player, stack) && this.clickTicks > 0 && this.currentSelected != null && this.currentSelected.isItemEqual(stack)) {
+                if (this.currentSelected2 == null) {
+                    this.saveScroll = this.getAmountScrolled();
+                }
+                this.currentSelected2 = this.currentSelected;
+                this.currentSelected = null;
+                this.scrollBy(-this.saveScroll);
+                this.sortList2(this.currentSelected2);
+                GuiContainerRecipes.this.guiTextField.setText("");
+            } else {
+                this.currentSelected = stack;
+            }
+            this.clickTicks = 4;
+        }
+
+        @Override
+        protected void elementClicked(int index, boolean doubleClick, int mouseX, int mouseY) {
+            if (index < 0 || index >= this.recipesList.size()) {
+                return;
+            }
+            this.handleItemClick(this.recipesList.get(index));
         }
 
         protected boolean isSelected(int p_148131_1_) {
@@ -283,10 +293,12 @@ public class GuiContainerRecipes extends GuiScreen {
                     return false;
                 }
                 RecipeInfo recipeInfo = RecipeMaster.instance.getListMap().get(e);
-                ArrayList<ARecipeContainer> aRecipeContainerList = (ArrayList<ARecipeContainer>) recipeInfo.getiRecipeContainerList();
-                for (ARecipeContainer aRecipeContainer : aRecipeContainerList) {
-                    if (e != this.currentSelected2 && RecipeMaster.instance.checkItemInCollection(selectedItem, aRecipeContainer.getArrayList()) != null) {
-                        return true;
+                if (recipeInfo != null) {
+                    ArrayList<ARecipeContainer> aRecipeContainerList = (ArrayList<ARecipeContainer>) recipeInfo.getiRecipeContainerList();
+                    for (ARecipeContainer aRecipeContainer : aRecipeContainerList) {
+                        if (e != this.currentSelected2 && RecipeMaster.instance.checkItemInCollection(selectedItem, aRecipeContainer.getArrayList()) != null) {
+                            return true;
+                        }
                     }
                 }
                 return false;
@@ -341,6 +353,9 @@ public class GuiContainerRecipes extends GuiScreen {
 
         private void drawCraftingMatrix(ItemStack itemStack) {
             RecipeInfo recipeInfo = RecipeMaster.instance.getListMap().get(itemStack);
+            if (recipeInfo == null) {
+                return;
+            }
             ARecipeContainer aRecipeContainer = recipeInfo.getiRecipeContainerList().get(this.currentPage);
             EntityPlayerSP entityPlayerSP = Minecraft.getMinecraft().thePlayer;
             boolean isClosed = !RecipeMaster.instance.isRecipeOpened(entityPlayerSP, itemStack);
@@ -522,6 +537,43 @@ public class GuiContainerRecipes extends GuiScreen {
                     }
                 }
             }
+        }
+
+        private ItemStack getCraftingMatrixStackAt(ARecipeContainer recipe, int mouseX, int mouseY) {
+            int x = this.width / 2 + 120;
+            int y = 76;
+            if (recipe.getType() == RecipeType.SHAPED) {
+                CommonRecipeContainer container = (CommonRecipeContainer) recipe;
+                for (int i = 0; i < container.getHeight(); i++) {
+                    for (int j = 0; j < container.getWidth(); j++) {
+                        ItemStack stack = container.getArrayList().get(i * container.getWidth() + j);
+                        int slotX = x + 11 + j * 26;
+                        int slotY = y + 11 + i * 26;
+                        if (mouseX >= slotX && mouseX < slotX + 26 && mouseY >= slotY && mouseY < slotY + 26) {
+                            return stack;
+                        }
+                    }
+                }
+            } else if (recipe.getType() == RecipeType.SHAPELESS) {
+                ShapelessRecipeContainer container = (ShapelessRecipeContainer) recipe;
+                for (int i = 0; i < container.getArrayList().size(); i++) {
+                    ItemStack stack = container.getArrayList().get(i);
+                    int slotX = x + 11 + (i % 3) * 28;
+                    int slotY = y + 11 + (i / 3) * 28;
+                    if (mouseX >= slotX && mouseX < slotX + 26 && mouseY >= slotY && mouseY < slotY + 26) {
+                        return stack;
+                    }
+                }
+            } else if (recipe.getType() == RecipeType.FURNACE) {
+                FurnaceRecipeContainer container = (FurnaceRecipeContainer) recipe;
+                ItemStack stack = container.getArrayList().get(0);
+                int slotX = x + 11;
+                int slotY = y + 11;
+                if (mouseX >= slotX && mouseX < slotX + 26 && mouseY >= slotY && mouseY < slotY + 26) {
+                    return stack;
+                }
+            }
+            return null;
         }
 
         private boolean checkItemInSet(ArrayList<ItemStack> stacks, ItemStack itemStack) {
