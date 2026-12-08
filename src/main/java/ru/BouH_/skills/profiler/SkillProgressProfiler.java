@@ -131,7 +131,8 @@ public class SkillProgressProfiler implements Serializable {
         public void addProgress(SkillZp skillZp, EntityPlayer entityPlayer, float points) {
             int currLvl = SkillManager.instance.getSkillPoints(skillZp, entityPlayer);
             float f1 = 1.0f - (currLvl * 0.035f);
-            this.progress += points * f1;
+            float multiplier = 1.0f + (currLvl * 0.01f);
+            this.progress += points * f1 * multiplier;
             if (this.getProgress() > 1.0f) {
                 this.progress = 0.0f;
                 SkillManager.instance.addSkillPoints(skillZp, entityPlayer, 1);

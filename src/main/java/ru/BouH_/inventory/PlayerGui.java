@@ -27,11 +27,13 @@ import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.StatCollector;
 import org.lwjgl.opengl.GL11;
 import ru.BouH_.Main;
 import ru.BouH_.gameplay.WorldManager;
 import ru.BouH_.gameplay.client.ClientHandler;
 import ru.BouH_.recipe_master.gui.GuiContainerRecipes;
+import ru.BouH_.skills.SkillManager;
 import ru.BouH_.skills.gui.GuiSkillsZp;
 import ru.BouH_.utils.RenderUtils;
 import ru.BouH_.utils.SoundUtils;
@@ -116,8 +118,12 @@ public class PlayerGui extends GuiInventory {
                 day = "???";
                 time = "???";
             }
-            this.fontRendererObj.drawString(day, 6, 6, WorldManager.is7Night(worldClient) ? 0xff0000 : 0xffffff);
-            this.fontRendererObj.drawString(time, 6, 16, 0xffffff);
+            this.fontRendererObj.drawStringWithShadow(day, 6, 6, WorldManager.is7Night(worldClient) ? 0xff0000 : 0xffffff);
+            this.fontRendererObj.drawStringWithShadow(time, 6, 16, 0xffffff);
+
+            int skillLevel = Minecraft.getMinecraft().thePlayer.experienceLevel;
+            String skillBonus = StatCollector.translateToLocalFormatted("gui.zp.skill_exp_bonus", skillLevel);
+            this.fontRendererObj.drawStringWithShadow(skillBonus, 6, 26, 0xa8a8FF);
         }
     }
 }

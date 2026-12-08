@@ -47,6 +47,7 @@ import net.minecraftforge.event.world.ChunkEvent;
 import net.minecraftforge.event.world.WorldEvent;
 import ru.BouH_.ConfigZp;
 import ru.BouH_.entity.ai.ZPGlobalBlocksDestroyMemory;
+import ru.BouH_.entity.zombie.AZombieBase;
 import ru.BouH_.gameplay.client.ClientHandler;
 import ru.BouH_.hook.server.queue.WorldBlockQueue;
 import ru.BouH_.init.ItemsZp;
@@ -349,11 +350,7 @@ public class WorldManager {
                 }
             }
         } else {
-            float fMax = 1.5f * 24000.0f;
-            if (ConfigZp.zombieDifficultyProgression && world1.getTotalWorldTime() <= fMax) {
-                float f1 = Math.max(world1.getTotalWorldTime() / fMax, 0.25f);
-                nominalZombies = (int) (nominalZombies * f1);
-            }
+            nominalZombies = Math.max((int) (nominalZombies * AZombieBase.diffRate(world1)), 32);
         }
 
         WorldManager.maxMonsterType = nominalZombies;

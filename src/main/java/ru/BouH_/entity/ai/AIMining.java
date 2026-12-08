@@ -70,13 +70,10 @@ public class AIMining extends EntityAIBase {
 
     public AIMining(AZombieBase creature, float nominalStrength, float f2) {
         super();
+        nominalStrength *= AZombieBase.diffRate(creature.worldObj);
         this.taskOwner = creature;
         this.mobStrength = this.getStrength(nominalStrength, f2);
         this.setMutexBits(0);
-        float fMax = 3.0f * 24000.0f;
-        if (ConfigZp.zombieDifficultyProgression && creature.worldObj.getTotalWorldTime() <= fMax) {
-            nominalStrength *= Math.max(creature.worldObj.getTotalWorldTime() / fMax, 0.025f);
-        }
         this.nominalStrength = nominalStrength;
         if (Main.rand.nextFloat() <= 0.7f) {
             int i1 = this.taskOwner.worldObj.difficultySetting == EnumDifficulty.EASY ? 6000 : this.taskOwner.worldObj.difficultySetting == EnumDifficulty.NORMAL ? 4800 : 3600;

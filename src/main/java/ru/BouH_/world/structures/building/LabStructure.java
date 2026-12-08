@@ -168,6 +168,7 @@ public class LabStructure extends AStructure {
         for (int i = medX - 2; i < medX + 2; i++) {
             for (int j = medZ - 2; j < medZ + 2; j++) {
                 world.setBlock(i, curY, j, Blocks.dirt, 2, 2);
+                world.setBlock(i, curY - 1, j, Blocks.cobblestone, 2, 2);
             }
         }
         return true;

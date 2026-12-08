@@ -642,7 +642,7 @@ public class PlayerManager {
                         ev.entityPlayer.addChatMessage(chatComponentTranslation);
                         ev.useBlock = Event.Result.DENY;
                     } else {
-                        List<AZombieBase> list = ev.entityPlayer.worldObj.getEntitiesWithinAABB(AZombieBase.class, ev.entityPlayer.boundingBox.expand(16, 16, 16));
+                        List<AZombieBase> list = ev.entityPlayer.worldObj.getEntitiesWithinAABB(AZombieBase.class, ev.entityPlayer.boundingBox.expand(8, 8, 8));
                         if (!list.isEmpty()) {
                             ChatComponentTranslation chatComponentTranslation = new ChatComponentTranslation("tile.bed.notSafe");
                             ev.entityPlayer.addChatMessage(chatComponentTranslation);
@@ -651,16 +651,23 @@ public class PlayerManager {
                             ChatComponentTranslation chatComponentTranslation = new ChatComponentTranslation("misc.cantSleep.dimension");
                             ev.entityPlayer.addChatMessage(chatComponentTranslation);
                             ev.useBlock = Event.Result.DENY;
-                        } else if (ev.world.provider.isDaytime()) {
-                            ChatComponentTranslation chatComponentTranslation = new ChatComponentTranslation("tile.bed.noSleep");
-                            ev.entityPlayer.addChatMessage(chatComponentTranslation);
-                            ev.useBlock = Event.Result.DENY;
                         }
                     }
                     if (ev.useBlock != Event.Result.DENY) {
+                        int metadata = ev.world.getBlockMetadata(ev.x, ev.y, ev.z);
+                        int x = ev.x;
+                        int z = ev.z;
+                        if ((metadata & 8) != 0) {
+                            switch (metadata & 3) {
+                                case 0: z--; break;
+                                case 1: x++; break;
+                                case 2: z++; break;
+                                case 3: x--; break;
+                            }
+                        }
                         ChunkCoordinates spawn = ev.entityPlayer.getBedLocation(ev.world.provider.dimensionId);
-                        if (spawn == null || spawn.posX != ev.x || spawn.posY != ev.y || spawn.posZ != ev.z) {
-                            ev.entityPlayer.setSpawnChunk(new ChunkCoordinates(ev.x, ev.y, ev.z), true, ev.world.provider.dimensionId);
+                        if (spawn == null || spawn.posX != x || spawn.posY != ev.y || spawn.posZ != z) {
+                            ev.entityPlayer.setSpawnChunk(new ChunkCoordinates(x, ev.y, z), true, ev.world.provider.dimensionId);
                             ev.entityPlayer.addChatMessage(new ChatComponentTranslation("misc.spawn.set").setChatStyle(new ChatStyle().setColor(EnumChatFormatting.LIGHT_PURPLE)));
                             ev.entityPlayer.worldObj.playSoundAtEntity(ev.entityPlayer, "random.orb", 0.5F, 1.0F);
                             ev.entityPlayer.addExperienceLevel(-1);
@@ -668,6 +675,10 @@ public class PlayerManager {
                                 EntityPlayerMP playerMP = (EntityPlayerMP) ev.entityPlayer;
                                 playerMP.playerNetServerHandler.sendPacket(new S1FPacketSetExperience(playerMP.experience, playerMP.experienceTotal, playerMP.experienceLevel));
                             }
+                            ev.useBlock = Event.Result.DENY;
+                        } else if (ev.world.provider.isDaytime()) {
+                            ChatComponentTranslation chatComponentTranslation = new ChatComponentTranslation("tile.bed.noSleep");
+                            ev.entityPlayer.addChatMessage(chatComponentTranslation);
                             ev.useBlock = Event.Result.DENY;
                         }
                     }
@@ -963,8 +974,8 @@ public class PlayerManager {
                             ev.drops.add(new ItemStack(Items.wheat_seeds));
                         }
                     }
-                    PlayerMiscData.getPlayerData(ev.harvester).getSkillProgressProfiler().addProgress(SkillManager.instance.farmer, ev.harvester, 0.005f);
-                    PlayerMiscData.getPlayerData(ev.harvester).getSkillProgressProfiler().addProgress(SkillManager.instance.survivor, ev.harvester, 0.0005f);
+                    PlayerMiscData.getPlayerData(ev.harvester).getSkillProgressProfiler().addProgress(SkillManager.instance.farmer, ev.harvester, 0.01f);
+                    PlayerMiscData.getPlayerData(ev.harvester).getSkillProgressProfiler().addProgress(SkillManager.instance.survivor, ev.harvester, 0.00075f);
                 }
             } else if (ev.block instanceof BlockStem) {
                 ev.drops.clear();

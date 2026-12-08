@@ -793,7 +793,7 @@ public abstract class AGunBase extends Item {
             int repairCount = modTag.getInteger("repairCount");
 
             if (repairCount > 0) {
-                tooltip.add(EnumChatFormatting.GRAY + I18n.format("weapon.misc.repairs") + " " + repairCount);
+                tooltip.add(EnumChatFormatting.RED + I18n.format("weapon.misc.repairs") + " " + repairCount);
             }
 
             if (modTag.getInteger("reserveShots") > 0) {

@@ -1320,27 +1320,27 @@ public class ItemsZp {
 
         acid = new ItemThrowable("acid", EntityAcid.class, 1.6f, 1.0f);
         acid.setCreativeTab(TabsZP.items);
-        acid.setMaxStackSize(1);
+        acid.setMaxStackSize(3);
 
         trap_grenade = new ItemThrowable("trap_grenade", EntityTrapGrenade.class, 1.6f, 1.0f);
         trap_grenade.setCreativeTab(TabsZP.items);
-        trap_grenade.setMaxStackSize(1);
+        trap_grenade.setMaxStackSize(16);
 
         frag_grenade = new ItemGrenade("frag_grenade", EntityGrenade.class, 1.6f, 1.0f);
         frag_grenade.setCreativeTab(TabsZP.items);
-        frag_grenade.setMaxStackSize(1);
+        frag_grenade.setMaxStackSize(6);
 
         smoke_grenade = new ItemGrenade("smoke_grenade", EntityGrenadeSmoke.class, 1.6f, 1.0f);
         smoke_grenade.setCreativeTab(TabsZP.items);
-        smoke_grenade.setMaxStackSize(1);
+        smoke_grenade.setMaxStackSize(6);
 
         gas_grenade = new ItemGrenade("gas_grenade", EntityGrenadeGas.class, 1.6f, 1.0f);
         gas_grenade.setCreativeTab(TabsZP.items);
-        gas_grenade.setMaxStackSize(1);
+        gas_grenade.setMaxStackSize(6);
 
         holywater = new ItemThrowable("holywater", EntityHolywater.class, 1.6f, 1.0f);
         holywater.setCreativeTab(TabsZP.items);
-        holywater.setMaxStackSize(1);
+        holywater.setMaxStackSize(3);
 
         bio_weapon = new ItemThrowable("bio_weapon", EntityBioWeapon.class, 1.6f, 1.0f);
         bio_weapon.setCreativeTab(TabsZP.items);
@@ -1360,7 +1360,7 @@ public class ItemsZp {
 
         rock = new ItemThrowable("rock", EntityRock.class, 1.6f, 1.0f);
         rock.setCreativeTab(TabsZP.items);
-        rock.setMaxStackSize(1);
+        rock.setMaxStackSize(3);
 
         _scare = new Item().setUnlocalizedName("_scare");
         _scare.setCreativeTab(TabsZP.special);
@@ -1759,8 +1759,8 @@ public class ItemsZp {
         mini_uzi.addModule(new ModuleInfo(ItemsZp.silencer_pistol, 7, 11));
         mini_uzi.setMaxDurability(200);
 
-        casull290 = new ItemRifle("casull290", "casull290_s", "casull290_r", 290, 120, 2, 1, 64, 24, 1.6f, 0.4f, 10.0f, 6.0f, 0.1f, 12.0f, 0.15f, true, true, _22lrAmmo);
-        casull290.setMaxDurability(290);
+        casull290 = new ItemRifle("casull290", "casull290_s", "casull290_r", 290, 120, 5, 1, 64, 24, 1.6f, 0.4f, 10.0f, 6.0f, 0.1f, 12.0f, 0.15f, true, true, _22lrAmmo);
+        casull290.setMaxDurability(360);
 
         scare_gun = new ItemRifleHoliday("scare_gun", "scare_gun_s", "scare_gun_r", 30, 60, 20, 2, 240, 186, 1.6f, 0.2f, 2.5f, 0.5f, 0.07f, 1.5f, 0.15f, true, true, _scareAmmo) {
             @SideOnly(Side.CLIENT)
@@ -2022,6 +2022,7 @@ public class ItemsZp {
                 return ItemsZp.battery;
             }
         };
+        gauss.addModule(new ModuleInfo(ItemsZp.acog2x, -1, 2));
         gauss.addModule(new ModuleInfo(ItemsZp.laser, 6, 6));
         gauss.setMaxDurability(50);
 

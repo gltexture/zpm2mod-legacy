@@ -185,6 +185,7 @@ public class AISpecialFindTarget extends AITargetZp {
     }
 
     protected EntityLivingBase getClosestEntity(World world, Class<? extends EntityLivingBase> findClass, IEntitySelector selector, double x, double y, double z, double distance) {
+        distance = Math.max(distance * AZombieBase.diffRate(world), distance * 0.3f);
         double d4 = -1.0D;
         EntityLivingBase entityLivingBase = null;
         for (int i = 0; i < world.loadedEntityList.size(); i++) {
