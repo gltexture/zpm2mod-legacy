@@ -31,7 +31,7 @@ public class GoodPeople {
 
     static {
         //************************
-        GoodPeople.dungeonMaster = "Dictator aka BouH_ aka gltexture"; // <- LARPER
+        GoodPeople.dungeonMaster = "Dictator"; // <- LARPER
         //************************
         GoodPeople.coolMans.add("Arkka"); // <- FUNNY GUY, MY TEAMMATE
         GoodPeople.coolMans.add("RasonX"); // <- FUNNY GUY, MY TEAMMATE (BUT TOXIC)

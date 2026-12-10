@@ -44,6 +44,8 @@ import ru.BouH_.utils.EntityUtils;
 import java.util.HashSet;
 import java.util.Set;
 
+import static sun.audio.AudioPlayer.player;
+
 public class AISpecialFindTarget extends AITargetZp {
     private static final Set<BiomeGenBase> forest = new HashSet<>();
     private static final Set<BiomeGenBase> winter = new HashSet<>();
@@ -193,9 +195,14 @@ public class AISpecialFindTarget extends AITargetZp {
             if (findClass.isAssignableFrom(entity.getClass())) {
                 EntityLivingBase entityLivingBase1 = (EntityLivingBase) entity;
                 if (entityLivingBase1 instanceof EntityPlayer) {
-                    double calcDost = (distance + this.seekDistanceModifier((EntityPlayer) entityLivingBase1));
-                    calcDost *= this.getRottenDefence((EntityPlayer) entityLivingBase1);
-                    distance = (WorldManager.is7Night(world)) ? 48 : MathHelper.clamp_double(calcDost, 2, 48);
+                    if (WorldManager.is7Night(world)) {
+                        EntityPlayer entityPlayer = (EntityPlayer) entityLivingBase1;
+                        distance = entityPlayer.getActivePotionEffect(CommonProxy.zpm).getDuration() <= 16000 ? 2 : 48;
+                    } else {
+                        double calcDost = (distance + this.seekDistanceModifier((EntityPlayer) entityLivingBase1));
+                        calcDost *= this.getRottenDefence((EntityPlayer) entityLivingBase1);
+                        distance = MathHelper.clamp_double(calcDost, 2, 48);
+                    }
                 }
                 double d5 = entityLivingBase1.getDistanceSq(x, y, z);
                 if ((distance < 0.0D || d5 < distance * distance) && (d4 == -1.0D || d5 < d4)) {
@@ -247,7 +254,7 @@ public class AISpecialFindTarget extends AITargetZp {
 
         if (player.isPotionActive(26)) {
             if (player.getActivePotionEffect(CommonProxy.zpm).getDuration() <= 16000) {
-                mod -= (int) (32.0f - (player.getActivePotionEffect(CommonProxy.zpm).getDuration() / 500.0f));
+                mod -= 46;
             }
         }
         if (player.isSprinting()) {

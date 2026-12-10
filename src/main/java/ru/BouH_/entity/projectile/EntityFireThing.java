@@ -33,6 +33,7 @@ import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.MovingObjectPosition;
+import net.minecraft.world.EnumDifficulty;
 import net.minecraft.world.World;
 import ru.BouH_.Main;
 import ru.BouH_.entity.ai.ZPGlobalBlocksDestroyMemory;
@@ -129,7 +130,7 @@ public class EntityFireThing extends EntityThrowableZPBase {
                     if (!PluginUtils.isInPrivate2(worldObj, x, y, z)) {
                         ZPGlobalBlocksDestroyMemory memory = WorldManager.instance.getDestroyMemory(worldObj);
                         if (memory != null) {
-                            memory.addProgress(this.worldObj, null, x, y, z, 8.0F, 1.0F, 36000);
+                            memory.addProgress(this.worldObj, null, x, y, z, 8.0F, worldObj.difficultySetting == EnumDifficulty.HARD ? 10.0f : 1.0f, 36000);
                         }
                     }
                     inTile.onEntityCollidedWithBlock(worldObj, x, y, z, this);

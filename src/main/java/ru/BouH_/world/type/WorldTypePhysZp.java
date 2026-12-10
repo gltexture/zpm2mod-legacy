@@ -30,7 +30,15 @@ import net.minecraft.world.gen.layer.GenLayerZoom;
 import ru.BouH_.world.layer.GenLayerZp;
 
 public class WorldTypePhysZp extends WorldTypeZp implements IPhys {
-    public WorldTypePhysZp(String name) {
+    private final boolean lite;
+
+    public WorldTypePhysZp(String name, boolean lite) {
         super(name);
+        this.lite = lite;
+    }
+
+    @Override
+    public boolean lite() {
+        return this.lite;
     }
 }

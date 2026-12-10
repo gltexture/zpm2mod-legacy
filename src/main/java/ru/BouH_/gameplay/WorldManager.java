@@ -337,7 +337,7 @@ public class WorldManager {
 
         if (WorldManager.is7Night(world1)) {
             nominalZombies += 40;
-            if (ConfigZp.zombieDifficultyProgression) {
+            if (ConfigZp.zombieDifficultyProgression && !(SpecialGenerator.getTerType(world1) instanceof WorldTypeHardcoreZp)) {
                 WorldManager.WorldSaveDay saveDay = WorldManager.WorldSaveDay.getStorage(world1);
                 if (saveDay != null) {
                     if (saveDay.day <= 7) {

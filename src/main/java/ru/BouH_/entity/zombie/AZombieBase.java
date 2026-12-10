@@ -65,6 +65,7 @@ import ru.BouH_.world.biome.BiomeRad;
 import ru.BouH_.world.generator.cities.CityType;
 import ru.BouH_.world.generator.cities.SpecialGenerator;
 import ru.BouH_.world.type.WorldTypeCrazyZp;
+import ru.BouH_.world.type.WorldTypeHardcoreZp;
 import ru.BouH_.world.type.WorldTypeZp;
 
 import java.util.ArrayList;
@@ -362,6 +363,9 @@ public abstract class AZombieBase extends EntityMob {
     }
 
     public static float diffRate(World world) {
+        if (SpecialGenerator.getTerType(world) instanceof WorldTypeHardcoreZp) {
+            return 1.0f;
+        }
         float fMax = 5.25f * 24000.0f;
         if (ConfigZp.zombieDifficultyProgression && world.getTotalWorldTime() <= fMax) {
             return (float) Math.pow(world.getTotalWorldTime() / fMax, Math.E);

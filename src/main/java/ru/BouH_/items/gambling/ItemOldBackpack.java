@@ -28,6 +28,7 @@ import net.minecraft.world.World;
 import ru.BouH_.Main;
 import ru.BouH_.achievements.AchievementManager;
 import ru.BouH_.blocks.lootCases.EnumLootGroups;
+import ru.BouH_.init.ItemsZp;
 import ru.BouH_.tiles.loot_spawn.LootSpawnManager;
 
 import java.util.ArrayList;
@@ -63,6 +64,12 @@ public class ItemOldBackpack extends Item {
                 ItemStack itemStack = list.get(Main.rand.nextInt(list.size())).getRandomItemStack();
                 if (!player.inventory.addItemStackToInventory(itemStack)) {
                     player.entityDropItem(itemStack, 1.0f);
+                }
+            }
+            if (Main.rand.nextFloat() < 0.0005f) {
+                ItemStack sodaGun = new ItemStack(ItemsZp.sodagun, 1);
+                if (!player.inventory.addItemStackToInventory(sodaGun)) {
+                    player.entityDropItem(sodaGun, 1.0f);
                 }
             }
         }

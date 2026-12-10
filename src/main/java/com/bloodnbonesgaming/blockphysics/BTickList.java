@@ -22,6 +22,14 @@ public class BTickList
 			return;
 		}
 
+		//if (!world.getChunkProvider().chunkExists(par1 >> 4, par3 >> 4)) {
+		//	return;
+		//}
+
+		//if (!world.checkChunksExist(par1, par2, par3, par1, par2, par3) || !world.getChunkFromBlockCoords(par1, par3).isTerrainPopulated) {
+		//	return;
+		//}
+
 		if (this.bticklist.size() >= 10000) {
 			return;
 		}

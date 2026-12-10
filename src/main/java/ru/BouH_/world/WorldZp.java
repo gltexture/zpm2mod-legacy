@@ -56,11 +56,11 @@ public class WorldZp extends WorldProvider {
                 this.worldType = CommonProxy.worldTypeZp;
                 break;
             }
+          //  case 3: {
+          //      this.worldType = CommonProxy.worldTypeZpPhys;
+          //      break;
+          //  }
             case 3: {
-                this.worldType = CommonProxy.worldTypeZpPhys;
-                break;
-            }
-            case 4: {
                 this.worldType = CommonProxy.worldTypeHardCoreZp;
                 break;
             }

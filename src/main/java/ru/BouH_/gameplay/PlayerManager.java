@@ -85,6 +85,7 @@ import ru.BouH_.world.generator.cities.CityType;
 import ru.BouH_.world.generator.cities.SpecialGenerator;
 import ru.BouH_.world.generator.save.WorldSaveCity;
 import ru.BouH_.world.type.WorldTypeCrazyZp;
+import ru.BouH_.world.type.WorldTypePhysZp;
 import ru.BouH_.world.type.WorldTypeZp;
 
 import java.util.HashMap;
@@ -425,7 +426,7 @@ public class PlayerManager {
         if (player.worldObj.isRemote) {
             return;
         }
-        if (player.worldObj.getWorldInfo().getTerrainType() == CommonProxy.worldTypeZpPhys) {
+        if (SpecialGenerator.getTerType(player.worldObj) instanceof WorldTypePhysZp) {
             ChatComponentTranslation message = new ChatComponentTranslation("message.zp.physical_world_warning");
             message.getChatStyle().setColor(EnumChatFormatting.YELLOW);
             player.addChatMessage(message);
@@ -440,6 +441,18 @@ public class PlayerManager {
                 if (ev.player.getCommandSenderName().equalsIgnoreCase("JustKi11er")) {
                     ev.player.addChatMessage(new ChatComponentTranslation("misc.zp.artist").setChatStyle(new ChatStyle().setColor(EnumChatFormatting.BLUE)));
                     ev.player.inventory.addItemStackToInventory(new ItemStack(Items.painting, 16));
+                } else if (ev.player.getCommandSenderName().equalsIgnoreCase("SallyFace")) {
+                    ev.player.addChatMessage(new ChatComponentTranslation("misc.zp.bananaman").setChatStyle(new ChatStyle().setColor(EnumChatFormatting.BLUE)));
+                    ItemStack banana = new ItemStack(ItemsZp.banana, 1);
+                    NBTTagCompound root = new NBTTagCompound();
+                    NBTTagCompound modTag = new NBTTagCompound();
+                    NBTTagCompound display = new NBTTagCompound();
+                    modTag.setBoolean("boosted", true);
+                    display.setString("Name", "Банан (подозрительный)");
+                    root.setTag(Main.MODID, modTag);
+                    root.setTag("display", display);
+                    banana.setTagCompound(root);
+                    ev.player.inventory.addItemStackToInventory(banana);
                 }
                 Item melee = null;
                 switch (Main.rand.nextInt(6)) {
@@ -1200,9 +1213,14 @@ public class PlayerManager {
                         }
                     }
                 }
-                if (ev.item.hasTagCompound() && ev.item.getTagCompound().getCompoundTag(Main.MODID).getByte("poisonous") == 1) {
-                    if (ev.entityPlayer.getEntityData().getInteger("poisoned") <= 0) {
+                if (ev.item.hasTagCompound()) {
+                    if (ev.item.getTagCompound().getCompoundTag(Main.MODID).getByte("poisonous") == 1) {
                         ev.entityPlayer.getEntityData().setInteger("poisoned", 120);
+                    }
+                    if (ev.item.getTagCompound().getCompoundTag(Main.MODID).getBoolean("boosted")) {
+                        ev.entityPlayer.addPotionEffect(new PotionEffect(Potion.damageBoost.id, 20 * 60, 3));
+                        ev.entityPlayer.addPotionEffect(new PotionEffect(Potion.moveSpeed.id, 20 * 60 * 3, 0));
+                        ev.entityPlayer.addPotionEffect(new PotionEffect(Potion.resistance.id, 20 * 60 * 2, 0));
                     }
                 }
                 if (!(ev.entityPlayer.isPotionActive(26) && ev.entityPlayer.getActivePotionEffect(CommonProxy.zpm).getDuration() <= 12000)) {

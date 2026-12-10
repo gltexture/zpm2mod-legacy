@@ -270,12 +270,13 @@ public class IndustryGenerator implements ICityGen {
             queue.beginGeneration();
             this.genBuildings(random, industryGenAutomata, world, x, y, z);
             queue.endGeneration();
+            final int matS = this.getMatrixSize(world);
             WorldBlockQueue.get(world).enqueuePostDecoration(() -> {
-                int maxX = x + this.getScale(world) * (this.getMatrixSize(world) - 1);
-                int maxZ = z + this.getScale(world) * (this.getMatrixSize(world) - 1);
+                int maxX = x + this.getScale(world) * (matS - 1);
+                int maxZ = z + this.getScale(world) * (matS - 1);
                 int wider = this.getScale(world) / 2;
                 int minY = y;
-                finalDecorate(random, world, x, y, z, this.getMatrixSize(world));
+                finalDecorate(random, world, x, y, z, matS);
                 movePlayersAboveStructure(world, x - wider, minY, z - wider, maxX + wider, minY + 1, maxZ + wider);
             });
         } finally {

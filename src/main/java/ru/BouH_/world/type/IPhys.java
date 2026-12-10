@@ -21,4 +21,5 @@
 package ru.BouH_.world.type;
 
 public interface IPhys {
+    boolean lite();
 }

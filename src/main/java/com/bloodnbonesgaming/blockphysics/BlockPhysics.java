@@ -96,7 +96,7 @@ public class BlockPhysics extends BNBGamingMod
 	//@EventHandler
 	public void preInit(final FMLPreInitializationEvent event)
 	{
-		File configFile = new File(event.getModConfigurationDirectory(), "zp2BlockPhys_v3.cfg");
+		File configFile = new File(event.getModConfigurationDirectory(), "zp2BlockPhys_v4.cfg");
 		ModConfig.init(configFile);
 		//MinecraftForge.EVENT_BUS.register(new BPEventHandler());
 		//FMLCommonHandler.instance().bus().register(new BPEventHandler());
@@ -576,7 +576,7 @@ public class BlockPhysics extends BNBGamingMod
 
 				world.setBlockToAir(i, j, k);
 
-				world.playSoundEffect(i + 0.5F, j + 0.5F, k + 0.5F, block.stepSound.getPlaceSound(), (block.stepSound.getVolume() + 1.0F) / 2.0F, block.stepSound.getFrequency() * 0.8F);
+				world.playSoundEffect(i + 0.5F, j + 0.5F, k + 0.5F, block.stepSound.getPlaceSound(), 0.5f, block.stepSound.getFrequency() * 0.8F);
 
 				return true;
 			} else {
@@ -2222,7 +2222,7 @@ public class BlockPhysics extends BNBGamingMod
 					}
 					bidn = Block.blockRegistry.getNameForObject(Blocks.air);
 
-					world.playSoundEffect(in + 0.5F, jn + 0.5F, kn + 0.5F, block.stepSound.getPlaceSound(), (block.stepSound.getVolume() + 1.0F) / 2.0F, block.stepSound.getFrequency() * 0.8F);
+					world.playSoundEffect(in + 0.5F, jn + 0.5F, kn + 0.5F, block.stepSound.getPlaceSound(), 0.5f, block.stepSound.getFrequency() * 0.8F);
 
 					final double sl = 1D - DefinitionMaps.getBlockDef(bidn,metan).strength / 64000D;
 					fsand.motionX *= sl;
@@ -2313,7 +2313,7 @@ public class BlockPhysics extends BNBGamingMod
 					if ( DefinitionMaps.getBlockDef(Block.blockRegistry.getNameForObject(fsand.getBlock()),fsand.metadata).fragile > 0 && em > DefinitionMaps.getBlockDef(Block.blockRegistry.getNameForObject(fsand.getBlock()),fsand.metadata).strength)
 					{
 						final Block block = fsand.getBlock();
-						world.playSoundEffect(jumpPosX, jumpPosY, jumpPosZ, block.stepSound.getPlaceSound(), (block.stepSound.getVolume() + 1.0F) / 2.0F, block.stepSound.getFrequency() * 0.8F);
+						world.playSoundEffect(jumpPosX, jumpPosY, jumpPosZ, block.stepSound.getPlaceSound(), 0.5f, block.stepSound.getFrequency() * 0.8F);
 						BlockPhysics.asmHelper.set(fsand, "dead", (Byte)BlockPhysics.asmHelper.get(fsand, "dead")-1);
 						if (!world.isRemote)
 						{
@@ -2376,7 +2376,7 @@ public class BlockPhysics extends BNBGamingMod
 						if ( DefinitionMaps.getBlockDef(Block.blockRegistry.getNameForObject(((EntityFallingBlock)collent).getBlock()),((EntityFallingBlock)collent).metadata).fragile > 0 && em > DefinitionMaps.getBlockDef(Block.blockRegistry.getNameForObject(((EntityFallingBlock)collent).getBlock()),((EntityFallingBlock)collent).metadata).strength)
 						{
 							final Block block = ((EntityFallingBlock)collent).getBlock();
-							world.playSoundEffect(collent.posX, collent.posY, collent.posZ, block.stepSound.getPlaceSound(), (block.stepSound.getVolume() + 1.0F) / 2.0F, block.stepSound.getFrequency() * 0.8F);
+							world.playSoundEffect(collent.posX, collent.posY, collent.posZ, block.stepSound.getPlaceSound(), 0.5f, block.stepSound.getFrequency() * 0.8F);
 
 							BlockPhysics.asmHelper.set(collent, "dead", (Byte)BlockPhysics.asmHelper.get(collent, "dead")-1);
 							if (!world.isRemote)
@@ -2392,7 +2392,7 @@ public class BlockPhysics extends BNBGamingMod
 						if ( DefinitionMaps.getBlockDef(Block.blockRegistry.getNameForObject(fsand.getBlock()),fsand.metadata).fragile > 0 && em > DefinitionMaps.getBlockDef(Block.blockRegistry.getNameForObject(fsand.getBlock()),fsand.metadata).strength)
 						{
 							final Block block = fsand.getBlock();
-							world.playSoundEffect(jumpPosX, jumpPosY, jumpPosZ, block.stepSound.getPlaceSound(), (block.stepSound.getVolume() + 1.0F) / 2.0F, block.stepSound.getFrequency() * 0.8F);
+							world.playSoundEffect(jumpPosX, jumpPosY, jumpPosZ, block.stepSound.getPlaceSound(), 0.5f, block.stepSound.getFrequency() * 0.8F);
 
 							BlockPhysics.asmHelper.set(fsand, "dead", (Byte)BlockPhysics.asmHelper.get(fsand, "dead")-1);
 							if (!world.isRemote)
@@ -2622,7 +2622,7 @@ public class BlockPhysics extends BNBGamingMod
 			if ( jumpdist2 < 0.05D && BlockPhysics.canMoveTo(world, i, j, k, em) )
 			{
 				final Block block = fsand.getBlock();
-				world.playSoundEffect(fsand.posX, fsand.posY, fsand.posZ, block.stepSound.getPlaceSound(), (block.stepSound.getVolume() + 1.0F) / 2.0F, block.stepSound.getFrequency() * 0.8F);
+				world.playSoundEffect(fsand.posX, fsand.posY, fsand.posZ, block.stepSound.getPlaceSound(), 0.5f, block.stepSound.getFrequency() * 0.8F);
 
 				BlockPhysics.asmHelper.set(fsand, "dead", (Byte)BlockPhysics.asmHelper.get(fsand, "dead")-1);
 				if (!world.isRemote)
@@ -2938,6 +2938,13 @@ public class BlockPhysics extends BNBGamingMod
 
 				if (DefinitionMaps.getBlockDef(var17,m).randomtick)
 				{
+					//Object j = SpecialGenerator.getTerType(wserver);
+					//if (j instanceof WorldTypePhysZp) {
+					//	WorldTypePhysZp worldTypePhysZp = (WorldTypePhysZp) j;
+					//	if (worldTypePhysZp.lite()) {
+					//		return;
+					//	}
+					//}
 					BlockPhysics.tryToMove(wserver, var14 + var5, var16 + var21.getYLocation(), var15 + var6, var17, m, false);
 				}
 					}

@@ -107,7 +107,7 @@ public class HeliEventStructure extends AStructure {
                                 chest.setInventorySlotContents(slots.get(slotIndex++), stack);
                             }
                         }
-                        if (world.rand.nextFloat() < 0.33F && slotIndex < slots.size()) {
+                        if (world.rand.nextFloat() < 0.35F && slotIndex < slots.size()) {
                             Item[] uniqueItems = {
                                     ItemsZp.ak101,
                                     ItemsZp.m14ebr,
@@ -120,11 +120,11 @@ public class HeliEventStructure extends AStructure {
                             int[] weights = {
                                     25, // AK-101
                                     25, // M14 EBR
-                                    19,  // Barrett
+                                    18,  // Barrett
                                     14,  // M79
                                     10,  // RPG-28
                                     5,   // Javelin
-                                    2   // BIO
+                                    3   // BIO
                             };
                             int totalWeight = 0;
                             for (int weight : weights) {

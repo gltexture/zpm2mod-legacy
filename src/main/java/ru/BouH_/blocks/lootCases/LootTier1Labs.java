@@ -46,12 +46,12 @@ public class LootTier1Labs extends BlockLootCase {
     private static final Set<ItemToSpawn> labMaterialList = new HashSet<>();
 
     static {
-        lootManagerSet.add(new LootSpawnManager(LootTier1Labs.specialList, 1, 3, 0.7f, 26));
-        lootManagerSet.add(new LootSpawnManager(LootTier1Labs.toolList, 1, 3,0.7f, 12));
+        lootManagerSet.add(new LootSpawnManager(LootTier1Labs.specialList, 1, 4, 0.7f, 26));
+        lootManagerSet.add(new LootSpawnManager(LootTier1Labs.toolList, 2, 4,0.7f, 12));
         lootManagerSet.add(new LootSpawnManager(LootTier1Labs.armorList, 1,1));
         lootManagerSet.add(new LootSpawnManager(LootTier1Labs.rare, 1,3));
-        lootManagerSet.add(new LootSpawnManager(LootTier1Labs.miscList, 2, 5,0.7f, 33));
-        lootManagerSet.add(new LootSpawnManager(LootTier1Labs.labMaterialList, 3, 6,0.8f, 25));
+        lootManagerSet.add(new LootSpawnManager(LootTier1Labs.miscList, 4, 7,0.7f, 33));
+        lootManagerSet.add(new LootSpawnManager(LootTier1Labs.labMaterialList, 4, 7,0.8f, 25));
     }
 
     static {

@@ -35,9 +35,11 @@ import java.net.URL;
 import java.nio.IntBuffer;
 import java.util.HashSet;
 import java.util.Set;
+import java.util.function.Supplier;
 
 
 // THIS IS VERY VERYVERYVERY VERY VERY VERY HORRIBLE REALISATION OF OPENAL!
+// TODO FULL FUCKING REMOWRK
 public class ALSoundZp {
     public static final Set<ALSoundZp> soundSetZp = new HashSet<>();
     private final IntBuffer buffer = BufferUtils.createIntBuffer(1);
@@ -47,10 +49,13 @@ public class ALSoundZp {
     private SoundSourceData soundSourceData;
     private boolean smoothPause;
     private boolean smoothStart;
+    private Supplier<Float> maxGain;
+    private float gain;
 
-    public ALSoundZp(String soundName, SoundType soundType) {
+    public ALSoundZp(String soundName, SoundType soundType, Supplier<Float> maxGain) {
         this(soundName, soundType.getSoundSource(), 1.0f, 1.0f);
         this.soundType = soundType;
+        this.maxGain = maxGain;
     }
 
     public ALSoundZp(String soundName, SoundType soundType, float pitch, float gain) {
@@ -117,17 +122,31 @@ public class ALSoundZp {
                 this.smoothStart = false;
             }
         }
+        // TODO REWORK HORRIBLE SOUND SYS
+        final float MAX = this.maxGain == null ? 1.0f : this.maxGain.get();
+      // if (this.getGain() > MAX) {
+      //     this.setGain(MAX);
+      // }
+        final float bar = MathHelper.clamp_float(this.gain * MAX, 0.0f, 1.0f);
+        if (AL10.alGetSourcef(this.source.get(0), AL10.AL_GAIN) != bar) {
+            AL10.alSourcef(this.source.get(0), AL10.AL_GAIN, bar);
+        }
         AL10.alSourcef(this.source.get(0), AL10.AL_REFERENCE_DISTANCE, 0.8f);
         AL10.alSource3f(this.source.get(0), AL10.AL_POSITION, this.getSoundSourceData().getX(), this.getSoundSourceData().getY(), this.getSoundSourceData().getZ());
         AL10.alSource3f(this.source.get(0), AL10.AL_VELOCITY, this.getSoundSourceData().getVx(), this.getSoundSourceData().getVy(), this.getSoundSourceData().getVz());
     }
 
     public float getGain() {
-        return AL10.alGetSourcef(this.source.get(0), AL10.AL_GAIN);
+        //return AL10.alGetSourcef(this.source.get(0), AL10.AL_GAIN);
+        return this.gain;
     }
 
+    // FUCKING STUPID MAX CUTOFF SHIT TODO REWORK
     public void setGain(float gain) {
-        AL10.alSourcef(this.source.get(0), AL10.AL_GAIN, MathHelper.clamp_float(gain, 0.0f, 1.0f));
+       // gain = MathHelper.clamp_float(gain, 0.0f, this.maxGain == null ? 1.0f : this.maxGain.get());
+       // System.out.println(gain);
+       // AL10.alSourcef(this.source.get(0), AL10.AL_GAIN, gain);
+        this.gain = gain;
     }
 
     public float getPitch() {

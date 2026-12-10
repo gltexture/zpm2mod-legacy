@@ -69,10 +69,7 @@ import ru.BouH_.world.generator.DynamicEventsGenerator;
 import ru.BouH_.world.generator.RadiationGenerator;
 import ru.BouH_.world.generator.StructureGenerator;
 import ru.BouH_.world.generator.cities.SpecialGenerator;
-import ru.BouH_.world.type.WorldTypeCrazyZp;
-import ru.BouH_.world.type.WorldTypeHardcoreZp;
-import ru.BouH_.world.type.WorldTypePhysZp;
-import ru.BouH_.world.type.WorldTypeZp;
+import ru.BouH_.world.type.*;
 import ru.BouH_.zpm_recipes.LubricantGunRecipe;
 import ru.BouH_.zpm_recipes.PoisonousFoodRecipe;
 import ru.BouH_.zpm_recipes.RepairToolRecipe;
@@ -104,8 +101,10 @@ public class CommonProxy {
     public static BiomeGenBase biome_industry;
     public static BiomeGenBase biome_military;
 
+
+    public static WorldType worldTypeZpPhys = new WorldTypePhysZp("world_zp_phys", false);
+    //public static WorldType worldTypeZpPhysLite = new WorldTypePhysZp("world_zp_phys_l", true);
     public static WorldType worldTypeZp = new WorldTypeZp("world_zp");
-    public static WorldType worldTypeZpPhys = new WorldTypePhysZp("world_zp_phys");
     public static WorldType worldTypeCrazyZp = new WorldTypeCrazyZp("world_crazy_zp");
     public static WorldType worldTypeHardCoreZp = new WorldTypeHardcoreZp("world_hard_zp");
 
