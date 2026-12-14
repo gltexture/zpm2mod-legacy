@@ -143,7 +143,7 @@ public class PlayerManager {
                 // TODO remake
                 if (item == ItemsZp.boiled_egg || item == ItemsZp.cooked_mutton || item == Items.cooked_beef || item == Items.cooked_porkchop || item == Items.cooked_chicken || item == Items.cooked_fish || item == Items.baked_potato || item == ItemsZp.boiled_water) {
                     PlayerMiscData playerMiscData = PlayerMiscData.getPlayerData(ev.player);
-                    playerMiscData.getSkillProgressProfiler().addProgress(SkillManager.instance.survivor, ev.player, item == ItemsZp.boiled_water ? 0.05f : (item == ItemsZp.boiled_egg || item == Items.baked_potato) ? 0.015f : 0.03f);
+                    playerMiscData.getSkillProgressProfiler().addProgress(SkillManager.instance.survivor, ev.player, item == ItemsZp.boiled_water ? 0.025f : (item == ItemsZp.boiled_egg || item == Items.baked_potato) ? 0.015f : 0.03f);
                 }
                 if (item == Item.getItemFromBlock(Blocks.crafting_table)) {
                     AchievementManager.instance.triggerAchievement(AchievementManager.instance.workbench, ev.player);

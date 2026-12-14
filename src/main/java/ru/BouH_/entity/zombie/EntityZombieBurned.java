@@ -72,7 +72,7 @@ public class EntityZombieBurned extends AZombieBase {
         super.applyEntityAttributes();
         float randomSpeed = 0.2f + Main.rand.nextFloat() * 0.05f;
         int i1 = this.worldObj.difficultySetting == EnumDifficulty.EASY || this.worldObj.difficultySetting == EnumDifficulty.NORMAL ? 20 : 30;
-        int randomHealth = i1 + Main.rand.nextInt(11);
+        int randomHealth = i1 + Main.rand.nextInt(13);
         float randomDamageSalt = Main.rand.nextFloat() * 3.0f;
         this.getEntityAttribute(SharedMonsterAttributes.followRange).setBaseValue(48);
         this.getEntityAttribute(SharedMonsterAttributes.movementSpeed).setBaseValue(randomSpeed);

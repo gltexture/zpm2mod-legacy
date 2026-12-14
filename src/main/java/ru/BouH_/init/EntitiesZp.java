@@ -101,7 +101,7 @@ public class EntitiesZp {
         EntityRegistry.addSpawn(EntityZombieTank.class, 6, 1, 1, EnumCreatureType.monster, getAllBiomesForZombies);
         EntityRegistry.addSpawn(EntityZombieSprinter.class, 10, 1, 3, EnumCreatureType.monster, getAllBiomesForZombies);
         EntityRegistry.addSpawn(EntityZombieMilitary.class, 6, 1, 2, EnumCreatureType.monster, getAllBiomesForZombies);
-        EntityRegistry.addSpawn(EntityZombieSwamp.class, 6, 1, 2, EnumCreatureType.monster, getAllBiomesForZombies);
+        EntityRegistry.addSpawn(EntityZombieSwamp.class, 6, 1, 3, EnumCreatureType.monster, getAllBiomesForZombies);
         EntityRegistry.addSpawn(EntityZombieBurned.class, 6, 1, 2, EnumCreatureType.monster, getAllBiomesForZombies);
         EntityRegistry.addSpawn(EntityZombieBurned.class, 30, 1, 2, EnumCreatureType.monster, BiomeGenBase.hell);
         EntityRegistry.addSpawn(EntityZombieWolf.class, 6, 2, 5, EnumCreatureType.monster, getAllBiomesForZombies);

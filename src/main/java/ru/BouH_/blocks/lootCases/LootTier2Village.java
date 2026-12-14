@@ -104,7 +104,9 @@ public class LootTier2Village extends BlockLootCase {
         // Food
 
         foodList.add(new ItemToSpawn(ItemsZp.beer, 1, 1));
-        foodList.add(new ItemToSpawn(ItemsZp.water, 1, 29));
+        foodList.add(new ItemToSpawn(ItemsZp.water, 1, 5));
+        foodList.add(new ItemToSpawn(ItemsZp.pepsi, 1, 12));
+        foodList.add(new ItemToSpawn(ItemsZp.cola, 1, 12));
         foodList.add(new ItemToSpawn(ItemsZp.cactus_water, 1, 10));
         foodList.add(new ItemToSpawn(ItemsZp.rotten_apple, 1, 10));
         foodList.add(new ItemToSpawn(Items.fish, new ItemToSpawn.IntRange(0, 2), 1, 4));

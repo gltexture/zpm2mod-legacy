@@ -85,7 +85,7 @@ public class EntityZombieMilitary extends AZombieBase {
         super.applyEntityAttributes();
         float randomSpeed = 0.2f + Main.rand.nextFloat() * 0.05f;
         int i1 = this.worldObj.difficultySetting == EnumDifficulty.EASY || this.worldObj.difficultySetting == EnumDifficulty.NORMAL ? 50 : 80;
-        int randomHealth = i1 + Main.rand.nextInt(11);
+        int randomHealth = i1 + Main.rand.nextInt(15);
         float randomDamageSalt = Main.rand.nextFloat() * 2.0f;
         this.getEntityAttribute(SharedMonsterAttributes.followRange).setBaseValue(48);
         this.getEntityAttribute(SharedMonsterAttributes.movementSpeed).setBaseValue(randomSpeed);
@@ -117,11 +117,11 @@ public class EntityZombieMilitary extends AZombieBase {
                     if (this.isEntityAlive()) {
                         if (this.ticksExisted % 20 == 0 && this.getAttackTarget() != null && this.getAttackTarget().isEntityAlive() && this.getAttackTarget() instanceof EntityPlayer) {
                             if (!this.isEating() && this.getHealth() < this.getMaxHealth() / 2.0f) {
-                                if (!this.getNavigator().noPath() && this.getDistanceToEntity(this.getAttackTarget()) <= 16) {
+                                if (!this.getNavigator().noPath() && (this.getDistanceToEntity(this.getAttackTarget()) <= 16 || Main.rand.nextFloat() <= 0.04f)) {
                                     this.getDataWatcher().updateObject(14, (byte) 1);
-                                    this.explodeTicks = 100;
-                                    this.getEntityAttribute(SharedMonsterAttributes.movementSpeed).setBaseValue(0.335f);
-                                    this.getEntityAttribute(SharedMonsterAttributes.attackDamage).setBaseValue(4.0f);
+                                    this.explodeTicks = 120;
+                                    this.getEntityAttribute(SharedMonsterAttributes.movementSpeed).setBaseValue(0.35f);
+                                    this.getEntityAttribute(SharedMonsterAttributes.attackDamage).setBaseValue(2.0f);
                                 }
                             }
                         }

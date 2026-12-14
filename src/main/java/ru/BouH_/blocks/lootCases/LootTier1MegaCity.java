@@ -135,8 +135,8 @@ public class LootTier1MegaCity extends BlockLootCase {
         // Food
 
         foodList.add(new ItemToSpawn(ItemsZp.water, 1, 10));
-        foodList.add(new ItemToSpawn(ItemsZp.cola, 1, 15));
-        foodList.add(new ItemToSpawn(ItemsZp.pepsi, 1, 15));
+        foodList.add(new ItemToSpawn(ItemsZp.cola, 2, 0.5f, 15));
+        foodList.add(new ItemToSpawn(ItemsZp.pepsi, 2, 0.5f, 15));
         foodList.add(new ItemToSpawn(ItemsZp.pea, 1, 5));
         foodList.add(new ItemToSpawn(ItemsZp.ananas, 1, 5));
         foodList.add(new ItemToSpawn(ItemsZp.banana, 1, 6));

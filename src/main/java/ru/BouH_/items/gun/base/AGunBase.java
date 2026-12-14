@@ -340,7 +340,25 @@ public abstract class AGunBase extends Item {
                         player.attackEntityFrom(DamageSource.generic, 1);
                         player.setCurrentItemOrArmor(0, null);
                     }
-                    int shootCount = this.getCdShoot() <= 3 ? 2 : 1;
+                    int shootCount;
+                    switch (this.getCdShoot()) {
+                        case 3:
+                        case 2: {
+                            shootCount = 3;
+                            break;
+                        }
+                        case 1: {
+                            shootCount = 5;
+                            break;
+                        }
+                        default: {
+                            if (this.getCdShoot() <= 8) {
+                                shootCount = 2;
+                            } else {
+                                shootCount = 1;
+                            }
+                        }
+                    }
                     stack.getTagCompound().getCompoundTag(Main.MODID).setInteger("shootCount", shootCount);
                 } else {
                     stack.getTagCompound().getCompoundTag(Main.MODID).setInteger("shootCount", stack.getTagCompound().getCompoundTag(Main.MODID).getInteger("shootCount") - 1);
