@@ -21,23 +21,14 @@
 package ru.BouH_.options.zm;
 
 import cpw.mods.fml.common.FMLLog;
-import net.minecraft.block.Block;
-import net.minecraft.client.Minecraft;
-import ru.BouH_.network.NetworkHandler;
-import ru.BouH_.network.packets.data.PacketClientSettings;
-import ru.BouH_.options.SettingFloatBar;
-import ru.BouH_.options.SettingObject;
-import ru.BouH_.options.SettingTrueFalse;
 
 import java.io.*;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.Map;
-import java.util.Set;
 
 public class SettingsZombieMiningZp {
     public File optionsFile;
-    public static final Map<String, Integer> minigMap = new HashMap<>();
+    public static final Map<String, Integer> miningMap = new HashMap<>();
 
     public SettingsZombieMiningZp(File p_i1016_2_) {
         this.optionsFile = new File(p_i1016_2_, "optionsZmMiningZpm.txt");
@@ -62,7 +53,7 @@ public class SettingsZombieMiningZp {
                     continue;
                 }
                 try {
-                    SettingsZombieMiningZp.minigMap.put(txt, Integer.parseInt(value));
+                    SettingsZombieMiningZp.miningMap.put(txt, Integer.parseInt(value));
                 } catch (Exception e) {
                     FMLLog.warning(e.getMessage());
                 }

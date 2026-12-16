@@ -134,6 +134,17 @@ public class PlayerManager {
         meleeSpeedBonus.put(ItemsZp.cleaver, 18);
     }
 
+    private boolean isCookedFood(Item item) {
+        return item == ItemsZp.boiled_egg
+                || item == ItemsZp.cooked_mutton
+                || item == Items.cooked_beef
+                || item == Items.cooked_porkchop
+                || item == Items.cooked_chicken
+                || item == Items.cooked_fish
+                || item == Items.baked_potato
+                || item == ItemsZp.boiled_water;
+    }
+
     // hardcoded achievements :)
     @SubscribeEvent
     public void onCraft(cpw.mods.fml.common.gameevent.PlayerEvent.ItemCraftedEvent ev) {
@@ -141,9 +152,9 @@ public class PlayerManager {
             if (ev.crafting.getItem() != null) {
                 Item item = ev.crafting.getItem();
                 // TODO remake
-                if (item == ItemsZp.boiled_egg || item == ItemsZp.cooked_mutton || item == Items.cooked_beef || item == Items.cooked_porkchop || item == Items.cooked_chicken || item == Items.cooked_fish || item == Items.baked_potato || item == ItemsZp.boiled_water) {
+                if (isCookedFood(item)) {
                     PlayerMiscData playerMiscData = PlayerMiscData.getPlayerData(ev.player);
-                    playerMiscData.getSkillProgressProfiler().addProgress(SkillManager.instance.survivor, ev.player, item == ItemsZp.boiled_water ? 0.025f : (item == ItemsZp.boiled_egg || item == Items.baked_potato) ? 0.015f : 0.03f);
+                    playerMiscData.getSkillProgressProfiler().addProgress(SkillManager.instance.survivor, ev.player, item == ItemsZp.boiled_water ? 0.05f : (item == ItemsZp.boiled_egg || item == Items.baked_potato) ? 0.015f : 0.03f);
                 }
                 if (item == Item.getItemFromBlock(Blocks.crafting_table)) {
                     AchievementManager.instance.triggerAchievement(AchievementManager.instance.workbench, ev.player);
@@ -167,7 +178,7 @@ public class PlayerManager {
     // TODO remaster this stupid hardcoded system
     private static final long MILITARY_STRIKE_INTERVAL = 600;
     private static final long MILITARY_STRIKE_COOLDOWN = 12000L;
-    private static final float MILITARY_STRIKE_CHANCE = 0.175F;
+    private static final float MILITARY_STRIKE_CHANCE = 0.25F;
     private static final int MILITARY_CITY_RANGE = 312;
 
     @SubscribeEvent
@@ -1200,15 +1211,19 @@ public class PlayerManager {
                         }
                         if (!(food instanceof FoodZp)) {
                             if (food == Items.melon) {
-                                if (Main.rand.nextFloat() <= 0.02f) {
+                                if (Main.rand.nextFloat() <= 0.03f) {
                                     ev.entityPlayer.dropItemWithOffset(Items.melon_seeds, 1, 1.0f);
                                 }
                             } else if (food == Items.poisonous_potato) {
                                 ev.entityPlayer.addPotionEffect(new PotionEffect(19, 300, 1));
                             } else if (food == Items.golden_carrot) {
-                                Hunger.getHunger(ev.entityPlayer).addHunger(40, 5.0f, true);
+                                Hunger.getHunger(ev.entityPlayer).addHunger(100, 6.0f, true);
                             } else if (!(ev.item.getItem() instanceof FoodZp)) {
-                                Hunger.getHunger(ev.entityPlayer).addHunger((int) (food.getHealAmount(ev.item) * 4.5f), food.getSaturationModifier(ev.item), true);
+                                float saturation = food.getSaturationModifier(ev.item);
+                                if (isCookedFood(ev.item.getItem())) {
+                                    saturation *= 1.5f;
+                                }
+                                Hunger.getHunger(ev.entityPlayer).addHunger((int) (food.getHealAmount(ev.item) * 4.5f), saturation, true);
                             }
                         }
                     }

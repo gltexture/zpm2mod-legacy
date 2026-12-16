@@ -59,6 +59,34 @@ public class MovingUtils {
         return !player.isPotionActive(27) && player.hurtTime == 0 && EntityUtils.isFullyInMaterial(player, Material.water);
     }
 
+    public static boolean tryLiftPlayer(EntityPlayer player) {
+        final AxisAlignedBB playerBox = player.boundingBox;
+        final AxisAlignedBB searchBox = AxisAlignedBB.getBoundingBox(playerBox.minX, playerBox.minY, playerBox.minZ, playerBox.maxX, playerBox.maxY + 1.0D, playerBox.maxZ);
+        final List<AxisAlignedBB> collisions = new ArrayList<>(player.worldObj.getCollidingBoundingBoxes(player, searchBox));
+        double bestY = Double.MAX_VALUE;
+        for (AxisAlignedBB collision : collisions) {
+            if (collision.maxX <= playerBox.minX || collision.minX >= playerBox.maxX || collision.maxZ <= playerBox.minZ || collision.minZ >= playerBox.maxZ) {
+                continue;
+            }
+            final double topY = collision.maxY;
+            if (topY <= playerBox.minY || topY > playerBox.maxY + 1.0D) {
+                continue;
+            }
+            final double offsetY = topY - playerBox.minY;
+            final AxisAlignedBB targetBox = AxisAlignedBB.getBoundingBox(playerBox.minX, playerBox.minY + offsetY, playerBox.minZ, playerBox.maxX, playerBox.maxY + offsetY, playerBox.maxZ);
+            if (!player.worldObj.getCollidingBoundingBoxes(player, targetBox).isEmpty()) {
+                continue;
+            }
+            bestY = Math.min(bestY, topY);
+        }
+        if (bestY == Double.MAX_VALUE) {
+            return false;
+        }
+        player.setPosition(player.posX, player.posY + (bestY - playerBox.minY) + 0.075f, player.posZ);
+        player.motionY = 0.0D;
+        return true;
+    }
+
     public static boolean blockInAABB(EntityLivingBase entity, AxisAlignedBB p_147461_1_) {
         MovingUtils.collidingBoundingBoxes.clear();
         int i = MathHelper.floor_double(p_147461_1_.minX);

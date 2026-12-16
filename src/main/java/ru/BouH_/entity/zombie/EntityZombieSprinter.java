@@ -61,7 +61,7 @@ public class EntityZombieSprinter extends AZombieBase {
 
     @Override
     protected int minDayToSpawn() {
-        return 1;
+        return 2;
     }
 
     protected int minYSpawn() {

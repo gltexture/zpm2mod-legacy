@@ -366,7 +366,7 @@ public abstract class AZombieBase extends EntityMob {
         if (SpecialGenerator.getTerType(world) instanceof WorldTypeHardcoreZp) {
             return 1.0f;
         }
-        float fMax = 5.25f * 24000.0f;
+        float fMax = 6.0f * 24000.0f;
         if (ConfigZp.zombieDifficultyProgression && world.getTotalWorldTime() <= fMax) {
             return (float) Math.pow(world.getTotalWorldTime() / fMax, Math.E);
         }
@@ -433,7 +433,7 @@ public abstract class AZombieBase extends EntityMob {
                                             }
                                             case 1: {
                                                 // 2026 I STILL DONT CARE. FUCK IT ALL
-                                                entityThrowableZPBase = ((this instanceof EntityZombieBurned) && Main.rand.nextFloat() <= 0.25f) ? new EntityFireThing(world, this, 0.0f) : new EntityAcid(world, this, 0.0f);
+                                                entityThrowableZPBase = ((this instanceof EntityZombieBurned) && Main.rand.nextFloat() <= 0.2f) ? new EntityFireThing(world, this, 0.0f) : new EntityAcid(world, this, 0.0f);
                                                 break;
                                             }
                                             default: {

@@ -857,13 +857,13 @@ public class EntityManager {
                     if (player.getHeldItem() != null) {
                         Item item = player.getHeldItem().getItem();
                         if (item instanceof ItemSword || item instanceof ItemAxe) {
-                            chance = ((item == ItemsZp.cleaver || item instanceof ItemSpear) ? 0.5f : 0.3f) * (ev.lootingLevel + 1);
+                            chance = ((item == ItemsZp.cleaver || item instanceof ItemSpear) ? 0.5f : 0.25f) * (ev.lootingLevel + 1);
                         }
                         if (item instanceof ItemBow || item instanceof ItemCrossbow) {
                             chance = 0.5f;
                         }
                     }
-                    f1 = SkillManager.instance.getSkillBonus(SkillManager.instance.hunter, player, 0.05f);
+                    f1 = SkillManager.instance.getSkillBonus(SkillManager.instance.hunter, player, 0.06f);
                 }
                 if (DamageSourceZp.isBulletDamage(ev.source) || DamageSourceZp.isBulletHeadShotDamage(ev.source)) {
                     chance += 0.25f;

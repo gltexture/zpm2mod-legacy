@@ -18,17 +18,16 @@ public class BTickList
 
 	public void scheduleBlockMoveUpdate(final World world, final int par1, final int par2, final int par3, final String blockName, final int meta, final boolean par5)
 	{
-		if (DefinitionMaps.getBlockDef(blockName, meta).movenum == 0 ) {
+		//if (!world.checkChunksExist(par1, par2, par3, par1, par2, par3)) {
+		//	return;
+		//}
+		//if (!world.getChunkFromBlockCoords(par1, par3).func_150802_k()) {
+		//	return;
+		//}
+
+		if (DefinitionMaps.getBlockDef(blockName, meta).movenum == 0) {
 			return;
 		}
-
-		//if (!world.getChunkProvider().chunkExists(par1 >> 4, par3 >> 4)) {
-		//	return;
-		//}
-
-		//if (!world.checkChunksExist(par1, par2, par3, par1, par2, par3) || !world.getChunkFromBlockCoords(par1, par3).isTerrainPopulated) {
-		//	return;
-		//}
 
 		if (this.bticklist.size() >= 10000) {
 			return;

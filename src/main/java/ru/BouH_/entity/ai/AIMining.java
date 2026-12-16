@@ -31,7 +31,6 @@ import net.minecraft.item.ItemTool;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.EnumDifficulty;
 import net.minecraft.world.World;
-import ru.BouH_.ConfigZp;
 import ru.BouH_.Main;
 import ru.BouH_.entity.zombie.AZombieBase;
 import ru.BouH_.gameplay.WorldManager;
@@ -96,8 +95,8 @@ public class AIMining extends EntityAIBase {
 
     protected boolean canDig(World world, int x, int y, int z) {
         Block block = world.getBlock(x, y, z);
-        if (SettingsZombieMiningZp.minigMap.containsKey(block.getUnlocalizedName())) {
-            if (SettingsZombieMiningZp.minigMap.get(block.getUnlocalizedName()) < 0) {
+        if (SettingsZombieMiningZp.miningMap.containsKey(block.getUnlocalizedName())) {
+            if (SettingsZombieMiningZp.miningMap.get(block.getUnlocalizedName()) < 0) {
                 return false;
             }
         }

@@ -142,7 +142,7 @@ public class PlayerMiscData implements IExtendedEntityProperties {
         int lvl = MathHelper.clamp_int(-(i1 - i2), -20, 0);
         this.setMinLvl(!ConfigZp.negativeLevel ? 0 : lvl);
         if (this.getGunInaccuracyTimer() == 0) {
-            if (this.player.ticksExisted % 5 == 0) {
+            if (this.player.ticksExisted % 10 == 0) {
                 if (this.playerLoudness > 0) {
                     this.playerLoudness -= 1;
                 }

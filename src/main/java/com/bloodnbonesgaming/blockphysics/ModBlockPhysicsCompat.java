@@ -32,9 +32,9 @@ public final class ModBlockPhysicsCompat {
 
     public static void register() {
         registerMoving("debris", true, true, "debris", "loose", 1, 35, 0, 0, 1500, 500);
-        registerMoving("frozen_dirt", true, true, "frozen_dirt", "soil", 1, 35, 0, 1, 1500, 4000);
-        registerMoving("gravel_layer", false, false, "gravel_layer", "loose", 2, 45, 0, 0, 1200, 500);
-        registerMoving("sand_layer", false, false, "sand_layer", "loose", 2, 55, 0, 0, 1000, 300);
+        registerMoving("frozen_dirt", true, true, "frozen_dirt", "soil", 1, 35, 1, 1, 1500, 4000);
+        registerMoving("gravel_layer", false, false, "gravel_layer", "loose", 2, 45, 1, 0, 1200, 500);
+        registerMoving("sand_layer", false, false, "sand_layer", "loose", 2, 55, 1, 0, 1000, 300);
         registerMoving("sandbag", false, true, "sandbag", "soil", 1, 10, 0, 1, 1700, 3000);
         registerMoving("scrap", false, false, "scrap", "heavy", 1, 30, 0, 1, 2500, 12000);
 
@@ -51,18 +51,18 @@ public final class ModBlockPhysicsCompat {
         registerMoving("steel_stakes", false, true, "steel_stakes", "soil", 1, 10, 1, 0, 1800, 6000);
         registerMoving("steel_stakes_stage2", false, true, "steel_stakes_stage2", "loose", 1, 10, 1, 0, 1500, 3000);
 
-        registerMoving("fortified_cobble", false, false, "fortified_cobble", "fortified_cobble", 1, 50, 1, 1, 2500, 12000);
-        registerMoving("fortified_scrap_wood", false, false, "fortified_scrap_wood", "fortified_scrap_wood", 1, 45, 1, 1, 2500, 24000);
-        registerMoving("fortified_iron_wood", false, false, "fortified_iron_wood", "fortified_iron_wood", 1, 30, 1, 1, 2500, 46000);
-        registerMoving("fortified_steel_cobble", false, false, "fortified_steel_cobble", "fortified_steel_cobble", 1, 20, 1, 1, 3500, 64000);
+        registerMoving("fortified_cobble", false, false, "fortified_cobble", "fortified_cobble", 1, 50, 0, 1, 2500, 12000);
+        registerMoving("fortified_scrap_wood", false, false, "fortified_scrap_wood", "fortified_scrap_wood", 1, 45, 0, 1, 2500, 24000);
+        registerMoving("fortified_iron_wood", false, false, "fortified_iron_wood", "fortified_iron_wood", 1, 30, 0, 1, 2500, 46000);
+        registerMoving("fortified_steel_cobble", false, false, "fortified_steel_cobble", "fortified_steel_cobble", 1, 20, 0, 1, 3500, 64000);
 
-        registerMoving("copper_ore", false, false, "copper_ore", "heavy", 1, 0, 1, 1, 2500, 16000);
-        registerMoving("copper_block", false, false, "copper_block", "heavy", 1, 0, 1, 1, 6000, 32000);
-        registerMoving("titan_ore", false, false, "titan_ore", "heavy", 1, 0, 1, 1, 2500, 40000);
+        registerMoving("copper_ore", false, false, "copper_ore", "heavy", 1, 0, 0, 1, 2500, 16000);
+        registerMoving("copper_block", false, false, "copper_block", "heavy", 1, 0, 0, 1, 6000, 32000);
+        registerMoving("titan_ore", false, false, "titan_ore", "heavy", 1, 0, 0, 1, 2500, 40000);
         // registerMoving("titan", false, false, "titan", "heavy", 1, 0, 1, 1, 6000, 64000);
 
-        registerMoving("armor", false, false, "armor", "armor_structure", 1, 0, 1, 1, 2500, 32000);
-        registerMoving("armor2", false, false, "armor2", "armor_structure", 1, 0, 1, 1, 2500, 32000);
+        registerMoving("armor", false, false, "armor", "armor_structure", 1, 0, 0, 1, 2500, 32000);
+        registerMoving("armor2", false, false, "armor2", "armor_structure", 1, 0, 0, 1, 2500, 32000);
         registerMoving("armored_glass", false, false, "armored_glass", "armor_structure", 1, 0, 1, 1, 1500, 16000);
 
         registerMoving("road", false, false, "road", "heavy", 1, 30, 1, 1, 2500, 12000);
@@ -70,11 +70,11 @@ public final class ModBlockPhysicsCompat {
         registerMoving("road2", false, false, "road2", "heavy", 1, 30, 1, 1, 2500, 10000);
         registerMoving("road2Slab", false, false, "road2Slab", "heavy", 1, 30, 1, 1, 1250, 6000);
 
-        registerMoving("concrete", false, false, "concrete", "concrete_structure", 1, 15, 1, 1, 2500, 64000);
-        registerMoving("concrete2", false, false, "concrete2", "concrete_structure", 1, 15, 1, 1, 2500, 64000);
-        registerMoving("concrete_green", false, false, "concrete_green", "concrete_structure", 1, 15, 1, 1, 2500, 64000);
-        registerMoving("concreteStairs", false, false, "concreteStairs", "concrete_structure", 1, 15, 1, 1, 2000, 32000);
-        registerMoving("concrete_f", false, false, "concrete_f", "concrete_structure", 1, 15, 1, 1, 2000, 32000);
+        registerMoving("concrete", false, false, "concrete", "concrete_structure", 1, 15, 0, 1, 2500, 64000);
+        registerMoving("concrete2", false, false, "concrete2", "concrete_structure", 1, 15, 0, 1, 2500, 64000);
+        registerMoving("concrete_green", false, false, "concrete_green", "concrete_structure", 1, 15, 0, 1, 2500, 64000);
+        registerMoving("concreteStairs", false, false, "concreteStairs", "concrete_structure", 1, 15, 0, 1, 2000, 32000);
+        registerMoving("concrete_f", false, false, "concrete_f", "concrete_structure", 1, 15, 0, 1, 2000, 32000);
 
         registerMoving("cone", false, false, "cone", "soil", 1, 0, 1, 0, 500, 500);
         registerMoving("pumpkinNew", false, false, "pumpkinNew", "soil", 1, 0, 1, 0, 1000, 1500);
@@ -82,11 +82,11 @@ public final class ModBlockPhysicsCompat {
         registerMoving("block_lamp", false, false, "block_lamp", "lamp", 1, 0, 1, 0, 1500, 2500);
         registerMoving("block_lamp_off", false, false, "block_lamp_off", "lamp", 1, 0, 1, 0, 1200, 1800);
 
-        registerMoving("fireStone", false, false, "fireStone", "heavy", 1, 0, 1, 1, 2500, 12000);
+        registerMoving("fireStone", false, false, "fireStone", "heavy", 1, 0, 0, 1, 2500, 12000);
 
-        registerMoving("wire", true, true, "wire", "wire", 1, 0, 1, 0, 500, 1000);
-        registerMoving("wire_stage2", true, true, "wire_stage2", "wire", 1, 0, 1, 0, 400, 800);
-        registerMoving("wire_reinforced", true, true, "wire_reinforced", "wire", 1, 0, 1, 1, 1800, 8000);
+        registerMoving("wire", true, true, "wire", "wire", 1, 0, 0, 0, 500, 1000);
+        registerMoving("wire_stage2", true, true, "wire_stage2", "wire", 1, 0, 0, 0, 400, 800);
+        registerMoving("wire_reinforced", true, true, "wire_reinforced", "wire", 1, 0, 0, 1, 1800, 8000);
 
         registerMoving("uranium", false, false, "uranium", "heavy", 1, 90, 0, 1, 6000, 32000);
 

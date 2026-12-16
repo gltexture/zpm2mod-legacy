@@ -96,7 +96,7 @@ public class EntityTrashBone extends EntityThrowableZPBase {
                     if (!PluginUtils.isInPrivate2(worldObj, x, y, z)) {
                         ZPGlobalBlocksDestroyMemory memory = WorldManager.instance.getDestroyMemory(worldObj);
                         if (memory != null) {
-                            memory.addProgress(this.worldObj, null, x, y, z, 14.0F, worldObj.difficultySetting == EnumDifficulty.HARD ? 10.0f : 1.0f, 36000);
+                            memory.addProgress(this.worldObj, null, x, y, z, 10.0F, 0.0f, 36000);
                         }
                     }
                     inTile.onEntityCollidedWithBlock(worldObj, x, y, z, this);

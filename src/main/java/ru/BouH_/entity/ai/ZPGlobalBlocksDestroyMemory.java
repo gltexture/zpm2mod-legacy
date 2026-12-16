@@ -57,7 +57,7 @@ public class ZPGlobalBlocksDestroyMemory {
             memory.put(pos, blockMemory);
         }
         blockMemory.timeStamp = world.getTotalWorldTime();
-        blockMemory.progress += progressInc;
+        blockMemory.progress += progressInc + (mobStrength * 0.1f);
         if (blockMemory.progress >= hardness) {
             memory.remove(pos);
             world.breakBlock(x, y, z, false);
@@ -98,9 +98,31 @@ public class ZPGlobalBlocksDestroyMemory {
         }
     }
 
+    // OLD
+   //private int getBlockHardness(World world, AZombieBase zombie, Block block, int x, int y, int z, float mobStrength) {
+   //    if (SettingsZombieMiningZp.miningMap.containsKey(block.getUnlocalizedName())) {
+   //        return SettingsZombieMiningZp.miningMap.get(block.getUnlocalizedName());
+   //    }
+   //    if (block == Blocks.wooden_door) {
+   //        return 100;
+   //    }
+   //    float blockHardness = block.getBlockHardness(world, x, y, z);
+   //    if (blockHardness < 0.0F) {
+   //        return -1;
+   //    }
+   //    float hardness = Math.min(blockHardness, 500.0F);
+   //    double salt = Math.sqrt(hardness * 0.4F);
+   //    if (hardness >= 1.0F) {
+   //        salt = Math.max(Math.sqrt(hardness * 0.2F), 1.0F);
+   //    }
+   //    float toolStrength = zombie == null ? 0.0f : getMobToolStrength(zombie, block);
+   //    int init = world.difficultySetting == EnumDifficulty.HARD ? 180 : 220;
+   //    return (int) ((init - toolStrength * 3.0F) * salt - mobStrength * 2.0F);
+   //}
+
     private int getBlockHardness(World world, AZombieBase zombie, Block block, int x, int y, int z, float mobStrength) {
-        if (SettingsZombieMiningZp.minigMap.containsKey(block.getUnlocalizedName())) {
-            return SettingsZombieMiningZp.minigMap.get(block.getUnlocalizedName());
+        if (SettingsZombieMiningZp.miningMap.containsKey(block.getUnlocalizedName())) {
+            return SettingsZombieMiningZp.miningMap.get(block.getUnlocalizedName());
         }
         if (block == Blocks.wooden_door) {
             return 100;
@@ -109,14 +131,8 @@ public class ZPGlobalBlocksDestroyMemory {
         if (blockHardness < 0.0F) {
             return -1;
         }
-        float hardness = Math.min(blockHardness, 500.0F);
-        double salt = Math.sqrt(hardness * 0.4F);
-        if (hardness >= 1.0F) {
-            salt = Math.max(Math.sqrt(hardness * 0.2F), 1.0F);
-        }
-        float toolStrength = zombie == null ? 0.0f : getMobToolStrength(zombie, block);
-        int init = world.difficultySetting == EnumDifficulty.HARD ? 180 : 220;
-        return (int) ((init - toolStrength * 3.0F) * salt - mobStrength * 2.0F);
+        float coefficient = world.difficultySetting == EnumDifficulty.HARD ? 0.005F : 0.007F;
+        return (int) (3600.0F * (1.0F - Math.exp(-coefficient * blockHardness)));
     }
 
     private float getMobToolStrength(AZombieBase zombie, Block block) {

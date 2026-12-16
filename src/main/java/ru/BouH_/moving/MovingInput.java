@@ -125,6 +125,7 @@ public class MovingInput extends MovementInput {
             this.jump = !MovingUtils.isSwimming(pl) && !(this.sneak && !pl.capabilities.isFlying) && this.gameSettings.keyBindJump.getIsKeyPressed();
         } else {
             this.lieCd = 30;
+            MovingUtils.tryLiftPlayer(pl);
         }
 
         NetworkHandler.NETWORK.sendToServer(new PacketLying(this.lie));

@@ -81,7 +81,7 @@ public class EntityZombieWolf extends AZombieBase {
 
     @Override
     protected int minDayToSpawn() {
-        return 4;
+        return 7;
     }
 
     public void applyEntityAttributes() {

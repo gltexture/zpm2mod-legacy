@@ -68,7 +68,7 @@ public class EntityZombieMiner extends AZombieBase {
 
     @Override
     protected int minDayToSpawn() {
-        return 3;
+        return 4;
     }
 
     public void applyEntityAttributes() {
@@ -84,7 +84,7 @@ public class EntityZombieMiner extends AZombieBase {
     }
 
     protected int maxYSpawn() {
-        return (WorldManager.is7Night(this.worldObj) && Main.rand.nextFloat() <= 0.4f) || Main.rand.nextFloat() <= 0.1f ? 128 : 32;
+        return (WorldManager.is7Night(this.worldObj) && Main.rand.nextFloat() <= 0.4f) || Main.rand.nextFloat() <= 0.125f ? 128 : 32;
     }
 
     protected Item getDropItem() {

@@ -75,9 +75,9 @@ public class EntityGlassBottle extends EntityThrowableZPBase {
                     if (!this.worldObj.isRemote) {
                         if (this.getThrower() instanceof EntityPlayer) {
                             DamageSource damagesource = DamageSourceZp.causePlayerGlassBottleDamage((EntityPlayer) this.getThrower());
-                            entity.attackEntityFrom(damagesource, 1);
+                            entity.attackEntityFrom(damagesource, 2);
                         } else {
-                            entity.attackEntityFrom(DamageSource.causeThrownDamage(this, this.getThrower() == null ? this : this.getThrower()), 1);
+                            entity.attackEntityFrom(DamageSource.causeThrownDamage(this, this.getThrower() == null ? this : this.getThrower()), 2);
                         }
                         this.worldObj.playSoundAtEntity(this, "dig.glass", 1F, 0.8F);
                         if (!(entity instanceof EntityEnderman)) {
@@ -98,7 +98,7 @@ public class EntityGlassBottle extends EntityThrowableZPBase {
                     if (!PluginUtils.isInPrivate2(worldObj, x, y, z)) {
                         ZPGlobalBlocksDestroyMemory memory = WorldManager.instance.getDestroyMemory(worldObj);
                         if (memory != null) {
-                            memory.addProgress(this.worldObj, null, x, y, z, 16.0F, worldObj.difficultySetting == EnumDifficulty.HARD ? 10.0f : 1.0f, 36000);
+                            memory.addProgress(this.worldObj, null, x, y, z, 10.0F, 0.0f, 36000);
                         }
                     }
                     inTile.onEntityCollidedWithBlock(worldObj, x, y, z, this);

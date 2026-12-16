@@ -222,8 +222,10 @@ public class WorldManager {
         } else if (item == Items.blaze_rod) {
             ev.burnTime = Integer.MAX_VALUE;
         } else if (item == ItemsZp.uran_material) {
-            ev.burnTime = 12000;
-        } else if (item == Items.blaze_powder) {
+            ev.burnTime = 120000;
+        } else if (item == ItemsZp.solid_fuel) {
+            ev.burnTime = 5000;
+        }  else if (item == Items.blaze_powder) {
             ev.burnTime = 600;
         }
 
@@ -340,13 +342,7 @@ public class WorldManager {
             if (ConfigZp.zombieDifficultyProgression && !(SpecialGenerator.getTerType(world1) instanceof WorldTypeHardcoreZp)) {
                 WorldManager.WorldSaveDay saveDay = WorldManager.WorldSaveDay.getStorage(world1);
                 if (saveDay != null) {
-                    if (saveDay.day <= 7) {
-                        nominalZombies = (int) (nominalZombies * 0.35f);
-                    } else if (saveDay.day <= 14) {
-                        nominalZombies = (int) (nominalZombies * 0.65f);
-                    } else if (saveDay.day <= 21) {
-                        nominalZombies = (int) (nominalZombies * 0.85f);
-                    }
+                    nominalZombies = (int) (nominalZombies * Days7Progression(saveDay.day));
                 }
             }
         } else {
@@ -443,6 +439,10 @@ public class WorldManager {
                 }
             }
         }
+    }
+
+    public static float Days7Progression(int day) {
+        return Math.min((float) ((Math.sqrt(49 * day)) / 49), 1.0f);
     }
 
     // BUGGY!!!!!!!!!
