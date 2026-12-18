@@ -128,7 +128,7 @@ public class LootTier2Industry extends BlockLootCase {
         specialList.add(new ItemToSpawn(Item.getItemFromBlock(BlocksZp.uranium), 2, 0.1f, 2));
         specialList.add(new ItemToSpawn(Items.gunpowder, 6, 0.7f, 6));
         specialList.add(new ItemToSpawn(ItemsZp.tnt, 1, 4));
-        specialList.add(new ItemToSpawn(ItemsZp.toxicwater_bucket, 1, 8));
+        specialList.add(new ItemToSpawn(ItemsZp.toxicwater_bucket, 1, 6));
         specialList.add(new ItemToSpawn(ItemsZp.acid_bucket, 1, 2));
         specialList.add(new ItemToSpawn(ItemsZp.chemicals2, 1.0f, 1.0f, 1.0f, 1));
         specialList.add(new ItemToSpawn(ItemsZp.chemicals1_a, 1, 4));
@@ -136,7 +136,8 @@ public class LootTier2Industry extends BlockLootCase {
         specialList.add(new ItemToSpawn(ItemsZp.chemicals1_b, 1, 4));
         specialList.add(new ItemToSpawn(ItemsZp.chemicals1_c, 0.0f, 1.0f, 0.98f, 4));
         specialList.add(new ItemToSpawn(ItemsZp.blood_material, 1, 5));
-        specialList.add(new ItemToSpawn(ItemsZp.acid, 1, 14));
+        specialList.add(new ItemToSpawn(Items.dye, new ItemToSpawn.IntRange(0, 0), 4, 0.3f, 4));
+        specialList.add(new ItemToSpawn(ItemsZp.acid, 1, 12));
         specialList.add(new ItemToSpawn(ItemsZp.holywater, 1, 12));
         specialList.add(new ItemToSpawn(ItemsZp.chemres, 1, 8));
     }

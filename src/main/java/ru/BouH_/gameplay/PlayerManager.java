@@ -102,6 +102,7 @@ public class PlayerManager {
 
     public static PlayerManager instance = new PlayerManager();
 
+    // TODO REMAKE
     static {
         foodAdditionalSaturationMap.put(Items.apple, 3);
         foodAdditionalSaturationMap.put(Items.golden_apple, 3);
@@ -116,10 +117,10 @@ public class PlayerManager {
         meleeRangeBonus.put(ItemsZp.cleaver, -0.2f);
         meleeRangeBonus.put(ItemsZp.golf_club, 0.2f);
         meleeRangeBonus.put(ItemsZp.iron_club, 0.1f);
-        meleeRangeBonus.put(ItemsZp.mjolnir, 0.1f);
-        meleeRangeBonus.put(ItemsZp.inferno, 0.15f);
-        meleeRangeBonus.put(ItemsZp.lucille, 0.08f);
-        meleeRangeBonus.put(ItemsZp.ripper, 0.05f);
+        meleeRangeBonus.put(ItemsZp.mjolnir, 0.15f);
+        meleeRangeBonus.put(ItemsZp.inferno, 0.2f);
+        meleeRangeBonus.put(ItemsZp.lucille, 0.1f);
+        meleeRangeBonus.put(ItemsZp.ripper, 0.25f);
         meleeRangeBonus.put(ItemsZp.pipe, 0.3f);
         meleeRangeBonus.put(ItemsZp.copper_spear, 0.4f);
         meleeRangeBonus.put(ItemsZp.steel_spear, 0.4f);

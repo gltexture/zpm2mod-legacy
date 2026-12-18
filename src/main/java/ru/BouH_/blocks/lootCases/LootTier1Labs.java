@@ -93,14 +93,15 @@ public class LootTier1Labs extends BlockLootCase {
         miscList.add(new ItemToSpawn(ItemsZp.raw_titan, 1, 1));
         miscList.add(new ItemToSpawn(ItemsZp.CBS, 1.0f, 0.8f, 5));
         miscList.add(new ItemToSpawn(ItemsZp.dosimeter, 1.0f, 0.8f, 5));
-        miscList.add(new ItemToSpawn(ItemsZp.tanning, 1, 2));
+        miscList.add(new ItemToSpawn(ItemsZp.tanning, 1, 4));
+        specialList.add(new ItemToSpawn(Items.dye, new ItemToSpawn.IntRange(0, 0), 4, 0.3f, 2));
         miscList.add(new ItemToSpawn(ItemsZp.cement, 1, 10));
         miscList.add(new ItemToSpawn(Items.lava_bucket, 1, 4));
         miscList.add(new ItemToSpawn(ItemsZp.solid_fuel, 1, 6));
         miscList.add(new ItemToSpawn(Items.iron_ingot, 2, 0.8f, 5));
         miscList.add(new ItemToSpawn(Items.gold_ingot, 1, 5));
-        miscList.add(new ItemToSpawn(ItemsZp.raw_iron, 2, 0.8f, 5));
-        miscList.add(new ItemToSpawn(ItemsZp.raw_gold, 1, 5));
+        miscList.add(new ItemToSpawn(ItemsZp.raw_iron, 2, 0.8f, 3));
+        miscList.add(new ItemToSpawn(ItemsZp.raw_gold, 1, 3));
         miscList.add(new ItemToSpawn(ItemsZp.brass_material, 9, 0.82f, 2));
         miscList.add(new ItemToSpawn(Items.diamond, 1, 5));
         miscList.add(new ItemToSpawn(Items.emerald, 1, 5));
