@@ -460,8 +460,6 @@ public class CommonProxy {
         GameRegistry.addShapelessRecipe(new ItemStack(Items.dye, 1, 15), Items.bone);
         GameRegistry.addShapelessRecipe(new ItemStack(Items.dye, 1, 15), ItemsZp.fish_bones);
 
-        GameRegistry.addRecipe(new ItemStack(ItemsZp.tanning, 1), "FIF", "SWS", 'I', ItemsZp.chemres, 'F', new ItemStack(Items.dye, 1, 3), 'S', Items.sugar, 'W', ItemsZp.vodka, 'D', Items.glass_bottle);
-
         GameRegistry.addRecipe(new ItemStack(ItemsZp.box_paper, 1), "FFF", 'F', Items.paper);
 
         GameRegistry.addRecipe(new ItemStack(ItemsZp.matches, 1), "FW", "SI", 'I', Items.paper, 'W', ItemsZp.box_paper, 'F', Items.coal, 'S', Items.stick);
@@ -581,6 +579,7 @@ public class CommonProxy {
 
         RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(ItemsZp.copper_spear, 1), new RecipeMaster.SpecialRecipePair(SkillManager.instance.hunter, 1), "F", "F", "I", 'F', Items.stick, 'I', ItemsZp.copper_ingot);
         RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(ItemsZp.steel_spear, 1), new RecipeMaster.SpecialRecipePair(SkillManager.instance.hunter, 4), "F", "F", "I", 'F', Items.stick, 'I', ItemsZp.steel_ingot);
+        RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(ItemsZp.tanning, 3), new RecipeMaster.SpecialRecipePair(SkillManager.instance.hunter, 3), "FIF", "SWS", 'I', ItemsZp.chemres, 'F', new ItemStack(Items.dye, 1, 3), 'S', Items.sugar, 'W', ItemsZp.vodka, 'D', Items.glass_bottle);
 
         RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(ItemsZp._elite_crossbow, 3), new RecipeMaster.SpecialRecipePair(SkillManager.instance.gunSmith, 3), "F", 'F', ItemsZp.armature);
         RecipeMaster.instance.addSpecialShapedRecipe(new ItemStack(ItemsZp._gauss, 12), new RecipeMaster.SpecialRecipePair(SkillManager.instance.gunSmith, 1), "F", "F", 'F', ItemsZp.steel_ingot);

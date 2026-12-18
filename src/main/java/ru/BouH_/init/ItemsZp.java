@@ -2034,7 +2034,7 @@ public class ItemsZp {
         };
         gauss2.setMaxDurability(256);
 
-        rpk = new ItemRifle("rpk", "rpk_s", "rpk_r", 60, 130, 18, 2, 232, 202, 2.0f, 0.6f, 3.0f, 1.5f, 0.03f, 6.0f, 0.2f, true, true, _5_45x39Ammo);
+        rpk = new ItemRifle("rpk", "rpk_s", "rpk_r", 60, 130, 18, 2, 232, 202, 2.0f, 0.6f, 3.0f, 1.5f, 0.03f, 3.0f, 0.2f, true, true, _5_45x39Ammo);
         rpk.addModule(new ModuleInfo(ItemsZp.muzzlebrake_rifle, 11, 11));
         rpk.addModule(new ModuleInfo(ItemsZp.flashSuppressor_rifle, 11, 11));
         rpk.addModule(new ModuleInfo(ItemsZp.scope_kobra, -2, 2));
@@ -2045,7 +2045,7 @@ public class ItemsZp {
         rpk.addModule(new ModuleInfo(ItemsZp.bipod, 7, 3));
         rpk.setMaxDurability(240);
 
-        pkm = new ItemRifle("pkm", "pkm_s", "pkm_r", 80, 130, 24, 3, 220, 180, 2.2f, 0.5f, 3.75f, 1.75f, 0.05f, 6.0f, 0.2f, true, true, _7_62x39Ammo);
+        pkm = new ItemRifle("pkm", "pkm_s", "pkm_r", 80, 130, 24, 3, 220, 180, 2.2f, 0.5f, 3.75f, 1.75f, 0.035f, 5.0f, 0.2f, true, true, _7_62x39Ammo);
         pkm.addModule(new ModuleInfo(ItemsZp.scope_kobra, -2, 2));
         pkm.addModule(new ModuleInfo(ItemsZp.scope_kashtan, -3, 2));
         pkm.addModule(new ModuleInfo(ItemsZp.pso4x, -3, 2));
@@ -2054,7 +2054,7 @@ public class ItemsZp {
         pkm.addModule(new ModuleInfo(ItemsZp.bipod, 7, 3));
         pkm.setMaxDurability(250);
 
-        m249 = new ItemRifle("m249", "m249_s", "m249_r", 100, 100, 16, 2, 220, 156, 2.0f, 0.6f, 4.5f, 2.5f, 0.025f, 6.0f, 0.2f, true, true, _5_56x45Ammo);
+        m249 = new ItemRifle("m249", "m249_s", "m249_r", 100, 100, 16, 2, 220, 156, 2.0f, 0.6f, 4.5f, 2.5f, 0.035f, 5.0f, 0.2f, true, true, _5_56x45Ammo);
         m249.addModule(new ModuleInfo(ItemsZp.acog2x, -2, 1));
         m249.addModule(new ModuleInfo(ItemsZp.scope4x, -2, 1));
         m249.addModule(new ModuleInfo(ItemsZp.scope6x, -2, 1));

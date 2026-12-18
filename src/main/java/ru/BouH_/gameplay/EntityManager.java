@@ -826,7 +826,7 @@ public class EntityManager {
             ev.setCanceled(true);
         }
         if (entity instanceof EntitySquid) {
-            if (Main.rand.nextFloat() <= 0.15f) {
+            if (Main.rand.nextFloat() <= 0.33f) {
                 entity.entityDropItem(new ItemStack(Items.dye, 1, 0), 0.0f);
             }
             ev.setCanceled(true);

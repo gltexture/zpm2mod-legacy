@@ -126,7 +126,8 @@ public class LootTier1Industry extends BlockLootCase {
         specialList.add(new ItemToSpawn(ItemsZp.chemicals1_c, 0.0f, 1.0f, 0.98f, 2));
         specialList.add(new ItemToSpawn(ItemsZp.toxicwater_bucket, 1, 3));
         specialList.add(new ItemToSpawn(ItemsZp.blood_material, 1, 3));
-        specialList.add(new ItemToSpawn(ItemsZp.acid, 1, 20));
+        specialList.add(new ItemToSpawn(ItemsZp.acid, 1, 15));
+        specialList.add(new ItemToSpawn(Items.dye, new ItemToSpawn.IntRange(0, 0), 2, 0.3f, 5));
         specialList.add(new ItemToSpawn(ItemsZp.holywater, 1, 18));
         specialList.add(new ItemToSpawn(ItemsZp.tnt, 1, 2));
         specialList.add(new ItemToSpawn(ItemsZp.chemres, 1, 2));
