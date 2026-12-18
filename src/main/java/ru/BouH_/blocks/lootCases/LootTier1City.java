@@ -170,9 +170,9 @@ public class LootTier1City extends BlockLootCase {
 
         // Specials
 
-        specialList.add(new ItemToSpawn(ItemsZp.custom_repair, 0.1f, 0.1f, 0.7f, 5));
-        specialList.add(new ItemToSpawn(ItemsZp.cement, 1, 10));
-        specialList.add(new ItemToSpawn(Items.glowstone_dust, 2, 0.1f, 55));
+        specialList.add(new ItemToSpawn(ItemsZp.custom_repair, 0.1f, 0.1f, 0.7f, 8));
+        specialList.add(new ItemToSpawn(ItemsZp.cement, 1, 3));
+        specialList.add(new ItemToSpawn(Items.glowstone_dust, 2, 0.1f, 59));
         specialList.add(new ItemToSpawn(Items.diamond, 1, 3));
         specialList.add(new ItemToSpawn(ItemsZp.dosimeter, 0.7f, 0.5F, 12));
         specialList.add(new ItemToSpawn(ItemsZp.oxygen, 0.7f, 0.5F, 14));

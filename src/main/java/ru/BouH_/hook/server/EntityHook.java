@@ -47,6 +47,7 @@ import net.minecraft.util.*;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 import net.minecraftforge.common.ForgeHooks;
+import net.minecraftforge.common.MinecraftForge;
 import ru.BouH_.Main;
 import ru.BouH_.blocks.BlockTorchBase;
 import ru.BouH_.entity.ieep.Hunger;
@@ -78,6 +79,51 @@ public class EntityHook {
         foodStats.addStats(item.getHealAmount(p_151686_2_), item.getSaturationModifier(p_151686_2_));
     }
 */
+
+    @Hook(returnCondition = ReturnCondition.ALWAYS, intReturnConstant = 0)
+    public static void wakeUpPlayer(EntityPlayer entityPlayer, boolean p_70999_1_, boolean updateWorldFlag, boolean setSpawn)
+    {
+        MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.player.PlayerWakeUpEvent(entityPlayer, p_70999_1_, updateWorldFlag, setSpawn));
+        entityPlayer.setSize(0.6F, 1.8F);
+        entityPlayer.resetHeight();
+        ChunkCoordinates chunkcoordinates = entityPlayer.playerLocation;
+        ChunkCoordinates chunkcoordinates1 = entityPlayer.playerLocation;
+        Block block = (chunkcoordinates == null ? null : entityPlayer.worldObj.getBlock(chunkcoordinates.posX, chunkcoordinates.posY, chunkcoordinates.posZ));
+
+        if (chunkcoordinates != null && block.isBed(entityPlayer.worldObj, chunkcoordinates.posX, chunkcoordinates.posY, chunkcoordinates.posZ, entityPlayer))
+        {
+            block.setBedOccupied(entityPlayer.worldObj, chunkcoordinates.posX, chunkcoordinates.posY, chunkcoordinates.posZ, entityPlayer, false);
+            chunkcoordinates1 = block.getBedSpawnPosition(entityPlayer.worldObj, chunkcoordinates.posX, chunkcoordinates.posY, chunkcoordinates.posZ, entityPlayer);
+
+            if (chunkcoordinates1 == null)
+            {
+                chunkcoordinates1 = new ChunkCoordinates(chunkcoordinates.posX, chunkcoordinates.posY + 1, chunkcoordinates.posZ);
+            }
+
+            entityPlayer.setPosition((double)((float)chunkcoordinates1.posX + 0.5F), (double)((float)chunkcoordinates1.posY + entityPlayer.yOffset + 0.1F), (double)((float)chunkcoordinates1.posZ + 0.5F));
+        }
+
+        entityPlayer.sleeping = false;
+
+        if (!entityPlayer.worldObj.isRemote && updateWorldFlag)
+        {
+            entityPlayer.worldObj.updateAllPlayersSleepingFlag();
+        }
+
+        if (p_70999_1_)
+        {
+            entityPlayer.sleepTimer = 0;
+        }
+        else
+        {
+            entityPlayer.sleepTimer = 100;
+        }
+
+        if (setSpawn)
+        {
+          //  entityPlayer.setSpawnChunk(entityPlayer.playerLocation, false);
+        }
+    }
 
     @Hook(returnCondition = ReturnCondition.ON_TRUE, intReturnConstant = 0)
     public static boolean getExperiencePoints(EntityAnimal en, EntityPlayer p_70693_1_) {

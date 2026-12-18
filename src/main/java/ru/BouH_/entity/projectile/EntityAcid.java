@@ -96,7 +96,7 @@ public class EntityAcid extends EntityThrowableZPBase {
             if (entity != null && entity.isEntityAlive()) {
                 if (!(this.getThrower() instanceof AZombieBase && entity instanceof AZombieBase)) {
                     if (!this.worldObj.isRemote) {
-                        entity.attackEntityFrom(DamageSource.causeThrownDamage(this, this.getThrower() == null ? this : this.getThrower()), 1);
+                        entity.attackEntityFrom(DamageSource.causeThrownDamage(this, this.getThrower() == null ? this : this.getThrower()), 4);
                         this.worldObj.playSoundAtEntity(this, "dig.glass", 1F, 0.8F);
                         if (ConfigZp.acidWorksInPrivates && !PluginUtils.isInPrivate(this)) {
                             entity.getEntityData().setInteger("acid", entity.getEntityData().getInteger("acid") + 50 + Main.rand.nextInt(26));

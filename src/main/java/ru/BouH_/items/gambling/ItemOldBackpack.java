@@ -66,7 +66,7 @@ public class ItemOldBackpack extends Item {
                     player.entityDropItem(itemStack, 1.0f);
                 }
             }
-            if (Main.rand.nextFloat() < 0.0005f) {
+            if (Main.rand.nextFloat() < 0.00025f) {
                 ItemStack sodaGun = new ItemStack(ItemsZp.sodagun, 1);
                 if (!player.inventory.addItemStackToInventory(sodaGun)) {
                     player.entityDropItem(sodaGun, 1.0f);

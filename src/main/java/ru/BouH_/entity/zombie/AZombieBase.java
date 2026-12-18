@@ -200,7 +200,13 @@ public abstract class AZombieBase extends EntityMob {
     }
 
     public int getTotalArmorValue() {
-        return Math.min(super.getTotalArmorValue() + this.standardArmor, 20);
+        int a = super.getTotalArmorValue() + this.standardArmor;
+        if (this.getModifierId() == 1) {
+            a += 3;
+        } else {
+            a += 6;
+        }
+        return Math.min(a, 20);
     }
 
     public synchronized PathNavigate getNavigator() {

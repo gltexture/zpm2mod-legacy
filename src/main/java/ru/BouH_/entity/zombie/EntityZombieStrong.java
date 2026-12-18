@@ -96,7 +96,7 @@ public class EntityZombieStrong extends AZombieBase {
     }
 
     public int getTotalArmorValue() {
-        return 16;
+        return Math.min(super.getTotalArmorValue() + 16, 20);
     }
 
     protected Item getDropItem() {

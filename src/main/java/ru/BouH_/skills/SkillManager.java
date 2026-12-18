@@ -75,7 +75,7 @@ public class SkillManager {
         this.farmer.setLogo(Items.carrot);
     }
 
-    // IT SHOULD BE FLOAT!!!!!!!!!!!!!!!!!!!!!!!! TODO
+    // IT SHOULD BE FLOAT!!!!!!!!!!!!!!!!!!!!!!!! TODO (and unhardcoded)
     @SideOnly(Side.CLIENT)
     public int getSkillPercentage(EntityPlayer entityPlayer, SkillZp skillZp) {
         int i1 = 0;
@@ -84,7 +84,7 @@ public class SkillManager {
         } else if (skillZp == this.miner) {
             i1 = 5;
         } else if (skillZp == this.fisher) {
-            i1 = 4;
+            i1 = 5;
         } else if (skillZp == this.survivor) {
             i1 = 2;
         } else if (skillZp == this.gunSmith) {

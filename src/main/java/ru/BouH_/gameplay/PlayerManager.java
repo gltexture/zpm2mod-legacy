@@ -42,6 +42,7 @@ import net.minecraft.network.play.server.S1FPacketSetExperience;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.*;
+import net.minecraft.world.EnumDifficulty;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldSettings;
 import net.minecraftforge.event.entity.EntityEvent;
@@ -388,11 +389,11 @@ public class PlayerManager {
                         int toRemove = 40;
                         thirst.removeThirst(toRemove);
                         hunger.removeHunger(toRemove);
-                      // ev.entityPlayer.addExperienceLevel(-1);
-                      // if (ev.entityPlayer instanceof EntityPlayerMP) {
-                      //     EntityPlayerMP entityPlayerMP = (EntityPlayerMP) ev.entityPlayer;
-                      //     entityPlayerMP.playerNetServerHandler.sendPacket(new S1FPacketSetExperience(entityPlayerMP.experience, entityPlayerMP.experienceTotal, entityPlayerMP.experienceLevel));
-                      // }
+                        ev.entityPlayer.addExperienceLevel(-getRequiredSleepLevel(ev.entityPlayer.worldObj));
+                        if (ev.entityPlayer instanceof EntityPlayerMP) {
+                            EntityPlayerMP entityPlayerMP = (EntityPlayerMP) ev.entityPlayer;
+                            entityPlayerMP.playerNetServerHandler.sendPacket(new S1FPacketSetExperience(entityPlayerMP.experience, entityPlayerMP.experienceTotal, entityPlayerMP.experienceLevel));
+                        }
                     }
                 }
             }
@@ -641,6 +642,10 @@ public class PlayerManager {
         e.entityPlayer.getEntityData().setInteger("radiation", 0);
     }
 
+    private static int getRequiredSleepLevel(World world) {
+        return world.difficultySetting == EnumDifficulty.PEACEFUL || world.difficultySetting == EnumDifficulty.EASY ? 1 : 2;
+    }
+
     @SuppressWarnings("unchecked")
     @SubscribeEvent
     public void onInteract(PlayerInteractEvent ev) {
@@ -657,11 +662,9 @@ public class PlayerManager {
             if (!ev.world.isRemote) {
                 int day = (int) (ev.world.getTotalWorldTime() / 24000);
                 if (ev.world.getBlock(ev.x, ev.y, ev.z) == Blocks.bed) {
-                    if (ev.entityPlayer.experienceLevel <= 0) {
-                        ChatComponentTranslation chatComponentTranslation = new ChatComponentTranslation("misc.cantSleep.level");
-                        ev.entityPlayer.addChatMessage(chatComponentTranslation);
-                        ev.useBlock = Event.Result.DENY;
-                    } else if (WorldManager.is7Night(ev.world)) {
+                    final int sleepLvl = getRequiredSleepLevel(ev.world);
+                    final int respawnLvl = 1;
+                    if (WorldManager.is7Night(ev.world)) {
                         ChatComponentTranslation chatComponentTranslation = new ChatComponentTranslation("misc.cantSleep.noSleep");
                         ev.entityPlayer.addChatMessage(chatComponentTranslation);
                         ev.useBlock = Event.Result.DENY;
@@ -691,17 +694,26 @@ public class PlayerManager {
                         }
                         ChunkCoordinates spawn = ev.entityPlayer.getBedLocation(ev.world.provider.dimensionId);
                         if (spawn == null || spawn.posX != x || spawn.posY != ev.y || spawn.posZ != z) {
-                            ev.entityPlayer.setSpawnChunk(new ChunkCoordinates(x, ev.y, z), true, ev.world.provider.dimensionId);
-                            ev.entityPlayer.addChatMessage(new ChatComponentTranslation("misc.spawn.set").setChatStyle(new ChatStyle().setColor(EnumChatFormatting.LIGHT_PURPLE)));
-                            ev.entityPlayer.worldObj.playSoundAtEntity(ev.entityPlayer, "random.orb", 0.5F, 1.0F);
-                            ev.entityPlayer.addExperienceLevel(-1);
-                            if (ev.entityPlayer instanceof EntityPlayerMP) {
-                                EntityPlayerMP playerMP = (EntityPlayerMP) ev.entityPlayer;
-                                playerMP.playerNetServerHandler.sendPacket(new S1FPacketSetExperience(playerMP.experience, playerMP.experienceTotal, playerMP.experienceLevel));
+                            if (ev.entityPlayer.experienceLevel < respawnLvl) {
+                                ChatComponentTranslation chatComponentTranslation = new ChatComponentTranslation("misc.cantSleep.level2", respawnLvl);
+                                ev.entityPlayer.addChatMessage(chatComponentTranslation);
+                            } else {
+                                ev.entityPlayer.setSpawnChunk(new ChunkCoordinates(x, ev.y, z), true, ev.world.provider.dimensionId);
+                                ev.entityPlayer.addChatMessage(new ChatComponentTranslation("misc.spawn.set").setChatStyle(new ChatStyle().setColor(EnumChatFormatting.LIGHT_PURPLE)));
+                                ev.entityPlayer.worldObj.playSoundAtEntity(ev.entityPlayer, "random.orb", 0.5F, 1.0F);
+                                ev.entityPlayer.addExperienceLevel(-respawnLvl);
+                                if (ev.entityPlayer instanceof EntityPlayerMP) {
+                                    EntityPlayerMP playerMP = (EntityPlayerMP) ev.entityPlayer;
+                                    playerMP.playerNetServerHandler.sendPacket(new S1FPacketSetExperience(playerMP.experience, playerMP.experienceTotal, playerMP.experienceLevel));
+                                }
                             }
                             ev.useBlock = Event.Result.DENY;
                         } else if (ev.world.provider.isDaytime()) {
                             ChatComponentTranslation chatComponentTranslation = new ChatComponentTranslation("tile.bed.noSleep");
+                            ev.entityPlayer.addChatMessage(chatComponentTranslation);
+                            ev.useBlock = Event.Result.DENY;
+                        } else if (ev.entityPlayer.experienceLevel < sleepLvl) {
+                            ChatComponentTranslation chatComponentTranslation = new ChatComponentTranslation("misc.cantSleep.level", sleepLvl);
                             ev.entityPlayer.addChatMessage(chatComponentTranslation);
                             ev.useBlock = Event.Result.DENY;
                         }

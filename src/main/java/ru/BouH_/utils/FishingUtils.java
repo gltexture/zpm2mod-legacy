@@ -66,16 +66,18 @@ public class FishingUtils {
             return new ItemStack(Item.getItemFromBlock(Blocks.deadbush));
         }
 
-        int i = EnchantmentHelper.func_151386_g(entityPlayer);
-        int i1 = SkillManager.instance.getSkillPoints(SkillManager.instance.fisher, entityPlayer);
+        int luck = EnchantmentHelper.func_151386_g(entityPlayer);
+        int skillLevel = SkillManager.instance.getSkillPoints(SkillManager.instance.fisher, entityPlayer);
 
-        float f1 = i * 0.1f;
-        float f2 = f1 * 0.5f;
-        float modifier = SkillManager.instance.getSkillBonus(SkillManager.instance.fisher, entityPlayer, 0.03f);
+        float enchantmentBonus = luck * 0.1f;
+        float skillBonus = SkillManager.instance.getSkillBonus(SkillManager.instance.fisher, entityPlayer, 0.05f);
+
+        float bonus = enchantmentBonus + skillBonus;
+
+        float trashChance = Math.max(0.0f, 0.585f - bonus);
+        float fishChance = Math.min(1.0f - trashChance, 0.375f + bonus * 0.5f);
 
         float chance = Main.rand.nextFloat();
-        float trashChance = 0.585f - f2 - modifier;
-        float fishChance = (trashChance + 0.375f) - f2 - modifier;
         BiomeGenBase base = entityPlayer.worldObj.getBiomeGenForCoords(MathHelper.floor_double(entityFishHook.posX), MathHelper.floor_double(entityFishHook.posZ));
         PlayerMiscData playerMiscData = PlayerMiscData.getPlayerData(entityPlayer);
 
@@ -105,7 +107,7 @@ public class FishingUtils {
             }
             playerMiscData.getSkillProgressProfiler().addProgress(SkillManager.instance.fisher, entityPlayer, 0.05f);
             return trash.getRandomItemStack();
-        } else if (chance <= fishChance) {
+        } else if (chance < trashChance + fishChance) {
             if (base instanceof BiomeRad) {
                 return new ItemStack(Main.rand.nextFloat() <= 0.7f ? Item.getItemFromBlock(Blocks.deadbush) : ItemsZp.fish_bones);
             }
@@ -122,14 +124,14 @@ public class FishingUtils {
             return FishingUtils.fishLootManager.getRandomItemStack();
         } else {
             playerMiscData.getSkillProgressProfiler().addProgress(SkillManager.instance.fisher, entityPlayer, 0.25f);
-            if (i1 >= 3) {
+            if (skillLevel >= 3) {
                 if (Main.rand.nextFloat() <= 0.1f) {
                     return new ItemStack(ItemsZp.lockpick);
                 }
             }
-            if (i1 <= 3) {
+            if (skillLevel <= 3) {
                 return new ItemStack(ItemsZp.fish_box);
-            } else if (i1 <= 7) {
+            } else if (skillLevel <= 7) {
                 return Main.rand.nextFloat() <= 0.3f ? new ItemStack(ItemsZp.fish_crate) : new ItemStack(ItemsZp.fish_box);
             } else {
                 return Main.rand.nextFloat() <= 0.3f ? new ItemStack(ItemsZp.fish_iron_crate) : new ItemStack(ItemsZp.fish_crate);

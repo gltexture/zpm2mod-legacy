@@ -87,6 +87,10 @@ public class EntityZombieTank extends AZombieBase {
         this.getEntityAttribute(SharedMonsterAttributes.knockbackResistance).setBaseValue(0.3f);
     }
 
+    public int getTotalArmorValue() {
+        return Math.min(super.getTotalArmorValue() + 2, 20);
+    }
+
     public boolean attackEntityFrom(DamageSource source, float amount) {
         if (source.getSourceOfDamage() != null && source.getSourceOfDamage() instanceof EntityPlayer) {
             if (!DamageSourceZp.isBulletDamage(source) && !DamageSourceZp.isBulletHeadShotDamage(source) && !DamageSourceZp.isExplosionDamage(source)) {

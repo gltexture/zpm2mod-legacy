@@ -77,7 +77,7 @@ public class EntityTrashRottenFlesh extends EntityThrowableZPBase {
                             EntityLivingBase ent = (EntityLivingBase) entity;
                             switch (rand.nextInt(5)) {
                                 case 0: {
-                                    ent.addPotionEffect(new PotionEffect(19, 300));
+                                    ent.addPotionEffect(new PotionEffect(19, 400));
                                     break;
                                 }
                                 case 1: {
@@ -85,7 +85,7 @@ public class EntityTrashRottenFlesh extends EntityThrowableZPBase {
                                     break;
                                 }
                                 case 3: {
-                                    ent.addPotionEffect(new PotionEffect(9, 600));
+                                    ent.addPotionEffect(new PotionEffect(9, 900));
                                     break;
                                 }
                                 case 4: {

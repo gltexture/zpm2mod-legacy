@@ -85,6 +85,10 @@ public class EntityZombieHunter extends AZombieBase {
         this.getEntityAttribute(SharedMonsterAttributes.knockbackResistance).setBaseValue(0.3f);
     }
 
+    public int getTotalArmorValue() {
+        return Math.min(super.getTotalArmorValue() + 2, 20);
+    }
+
     public boolean getCanSpawnHere() {
         if (WorldManager.is7Night(this.worldObj)) {
             return super.getCanSpawnHere();

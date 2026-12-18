@@ -89,7 +89,7 @@ public class EntityFireThing extends EntityThrowableZPBase {
             if (entity != null && entity.isEntityAlive()) {
                 if (!(this.getThrower() instanceof AZombieBase && entity instanceof AZombieBase)) {
                     if (!this.worldObj.isRemote) {
-                        entity.attackEntityFrom(DamageSource.causeThrownDamage(this, this.getThrower() == null ? this : this.getThrower()), 1);
+                        entity.attackEntityFrom(DamageSource.causeThrownDamage(this, this.getThrower() == null ? this : this.getThrower()), 2);
 
                         entity.setFire(5);
 
