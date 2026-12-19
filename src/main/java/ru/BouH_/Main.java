@@ -137,9 +137,9 @@ public class Main implements Thread.UncaughtExceptionHandler {
 
     @EventHandler
     public void init(FMLInitializationEvent event) throws Exception {
-        GameRegistry.registerWorldGenerator(new TitanGen(), 30);
+        GameRegistry.registerWorldGenerator(new TitanGen(), 40);
         GameRegistry.registerWorldGenerator(new DiamondGen(), 40);
-        GameRegistry.registerWorldGenerator(new UranGen(), 20);
+        GameRegistry.registerWorldGenerator(new UranGen(), 40);
         GameRegistry.registerWorldGenerator(new CopperGen(), 20);
     }
 

@@ -393,15 +393,23 @@ public class EntityManager {
             boolean flag = true;
             
             if (EntityUtils.isInBlock(ent, FluidsZp.acidblock)) {
-                if (!(ent instanceof EntityPlayer && EntityUtils.isInArmor(ent, ItemsZp.indcostume_helmet, ItemsZp.indcostume_chestplate, ItemsZp.indcostume_leggings, ItemsZp.indcostume_boots))) {
-                    ent.getEntityData().setInteger("acid", ent.getEntityData().getInteger("acid") + 1);
-                    ent.attackEntityFrom(DamageSourceZp.acid, 1);
-                    if (!ent.worldObj.isRemote) {
-                        ent.getEntityData().setInteger("toxin", Math.min(ent.getEntityData().getInteger("toxin") + 1, 300));
-                        flag = false;
+                if (ent instanceof AZombieBase) {
+                    AZombieBase zombieBase = (AZombieBase) ent;
+                    if (!zombieBase.isImmuneToAcid()) {
+                        ent.getEntityData().setInteger("acid", ent.getEntityData().getInteger("acid") + 1);
+                        ent.attackEntityFrom(DamageSourceZp.acid, 1);
                     }
-                } else if (ent.ticksExisted % 40 == 0) {
-                    ((EntityPlayer) ent).inventory.damageArmor(4);
+                } else {
+                    if (!(ent instanceof EntityPlayer && EntityUtils.isInArmor(ent, ItemsZp.indcostume_helmet, ItemsZp.indcostume_chestplate, ItemsZp.indcostume_leggings, ItemsZp.indcostume_boots))) {
+                        ent.getEntityData().setInteger("acid", ent.getEntityData().getInteger("acid") + 1);
+                        ent.attackEntityFrom(DamageSourceZp.acid, 1);
+                        if (!ent.worldObj.isRemote) {
+                            ent.getEntityData().setInteger("toxin", Math.min(ent.getEntityData().getInteger("toxin") + 1, 300));
+                            flag = false;
+                        }
+                    } else if (ent.ticksExisted % 40 == 0) {
+                        ((EntityPlayer) ent).inventory.damageArmor(4);
+                    }
                 }
             }
 

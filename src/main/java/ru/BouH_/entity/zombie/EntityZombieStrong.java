@@ -112,6 +112,9 @@ public class EntityZombieStrong extends AZombieBase {
     }
 
     public int getExperiencePoints(EntityPlayer p_70693_1_) {
+        if (this.getEntityData().getInteger("acid") > 0) {
+            return 0;
+        }
         return 8;
     }
 
