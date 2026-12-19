@@ -100,6 +100,10 @@ public abstract class AZombieBase extends EntityMob {
         this.standardArmor = 2 + Main.rand.nextInt(5);
     }
 
+    public boolean isImmuneToAcid() {
+        return this.modifierId > 0;
+    }
+
     protected abstract int minDayToSpawn();
 
     public boolean getCanSpawnHere() {
@@ -541,6 +545,9 @@ public abstract class AZombieBase extends EntityMob {
     }
 
     protected void dropFewItems(boolean p_70628_1_, int p_70628_2_) {
+        if (this.getEntityData().getInteger("acid") > 0) {
+            return;
+        }
         if (WorldManager.is7Night(this.worldObj) && Main.rand.nextFloat() <= 0.075f) {
             if (Main.rand.nextFloat() <= 0.4f) {
                 this.dropItem(ItemsZp.fish_box, 1);
@@ -612,6 +619,9 @@ public abstract class AZombieBase extends EntityMob {
     }
 
     public int getExperiencePoints(EntityPlayer p_70693_1_) {
+        if (this.getEntityData().getInteger("acid") > 0) {
+            return 0;
+        }
         int i = 1 + Main.rand.nextInt(this.experience + 1);
         i += (int) (this.getMaxHealth() / 20);
         return i;
