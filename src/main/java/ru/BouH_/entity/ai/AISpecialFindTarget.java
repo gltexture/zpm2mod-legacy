@@ -26,6 +26,7 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemFood;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.EnumDifficulty;
 import net.minecraft.world.World;
@@ -42,6 +43,7 @@ import ru.BouH_.proxy.CommonProxy;
 import ru.BouH_.utils.EntityUtils;
 
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 import static sun.audio.AudioPlayer.player;
@@ -190,26 +192,33 @@ public class AISpecialFindTarget extends AITargetZp {
         distance = Math.max(distance * AZombieBase.diffRate(world), distance * 0.3f);
         double d4 = -1.0D;
         EntityLivingBase entityLivingBase = null;
-        for (int i = 0; i < world.loadedEntityList.size(); i++) {
-            Entity entity = (Entity) world.loadedEntityList.get(i);
-            if (findClass.isAssignableFrom(entity.getClass())) {
-                EntityLivingBase entityLivingBase1 = (EntityLivingBase) entity;
-                if (entityLivingBase1 instanceof EntityPlayer) {
-                    if (WorldManager.is7Night(world)) {
-                        EntityPlayer entityPlayer = (EntityPlayer) entityLivingBase1;
-                        distance = entityPlayer.getActivePotionEffect(CommonProxy.zpm).getDuration() <= 16000 ? 2 : 48;
-                    } else {
-                        double calcDost = (distance + this.seekDistanceModifier((EntityPlayer) entityLivingBase1));
-                        calcDost *= this.getRottenDefence((EntityPlayer) entityLivingBase1);
-                        distance = MathHelper.clamp_double(calcDost, 2, 48);
-                    }
+        AxisAlignedBB aabb = AxisAlignedBB.getBoundingBox(
+                x - 48.0, y - 48.0, z - 48.0,
+                x + 48.0, y + 48.0, z + 48.0
+        );
+        @SuppressWarnings("all")
+        List<Entity> entities = world.getEntitiesWithinAABB(findClass, aabb);
+        for (Entity entity : entities) {
+            if (!(entity instanceof EntityLivingBase)) {
+                continue;
+            }
+            EntityLivingBase living = (EntityLivingBase) entity;
+            double maxDistance = distance;
+            if (living instanceof EntityPlayer) {
+                EntityPlayer player = (EntityPlayer) living;
+                if (WorldManager.is7Night(world)) {
+                    maxDistance *= player.getActivePotionEffect(CommonProxy.zpm).getDuration() <= 16000 ? 2 : 48;
+                } else {
+                    double calcDist = distance + this.seekDistanceModifier(player);
+                    calcDist *= this.getRottenDefence(player);
+                    maxDistance *= MathHelper.clamp_double(calcDist, 2, 48);
                 }
-                double d5 = entityLivingBase1.getDistanceSq(x, y, z);
-                if ((distance < 0.0D || d5 < distance * distance) && (d4 == -1.0D || d5 < d4)) {
-                    if (selector.isEntityApplicable(entityLivingBase1)) {
-                        d4 = d5;
-                        entityLivingBase = entityLivingBase1;
-                    }
+            }
+            double d5 = living.getDistanceSq(x, y, z);
+            if ((maxDistance < 0.0D || d5 < maxDistance * maxDistance) && (d4 == -1.0D || d5 < d4)) {
+                if (selector.isEntityApplicable(living)) {
+                    d4 = d5;
+                    entityLivingBase = living;
                 }
             }
         }

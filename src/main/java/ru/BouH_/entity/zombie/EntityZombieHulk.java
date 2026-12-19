@@ -38,10 +38,10 @@ import ru.BouH_.gameplay.WorldManager;
 import ru.BouH_.init.ItemsZp;
 import ru.BouH_.world.biome.BiomeCity;
 
-public class EntityZombieStrong extends AZombieBase {
+public class EntityZombieHulk extends AZombieBase {
 
     @SuppressWarnings("unchecked")
-    public EntityZombieStrong(World p_i1745_1_) {
+    public EntityZombieHulk(World p_i1745_1_) {
         super(p_i1745_1_);
         this.setSize(1.0F, 2.25F);
         this.canPickUp = false;
@@ -68,7 +68,7 @@ public class EntityZombieStrong extends AZombieBase {
     public void applyEntityAttributes() {
         super.applyEntityAttributes();
         float randomSpeed = 0.2f + Main.rand.nextFloat() * 0.03f;
-        int i1 = this.worldObj.difficultySetting == EnumDifficulty.EASY ? 80 : this.worldObj.difficultySetting == EnumDifficulty.NORMAL ? 100 : 120;
+        int i1 = this.worldObj.difficultySetting == EnumDifficulty.EASY ? 80 : this.worldObj.difficultySetting == EnumDifficulty.NORMAL ? 120 : 140;
         int randomHealth = i1 + Main.rand.nextInt(11);
         float randomDamageSalt = Main.rand.nextFloat() * 1.75f;
         this.getEntityAttribute(SharedMonsterAttributes.followRange).setBaseValue(48);
@@ -109,13 +109,6 @@ public class EntityZombieStrong extends AZombieBase {
             return true;
         }
         return false;
-    }
-
-    public int getExperiencePoints(EntityPlayer p_70693_1_) {
-        if (this.getEntityData().getInteger("acid") > 0) {
-            return 0;
-        }
-        return 8;
     }
 
     public void dropRareDrop(int p_70600_1_) {

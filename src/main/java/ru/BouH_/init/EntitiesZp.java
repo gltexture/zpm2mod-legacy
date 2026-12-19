@@ -96,7 +96,7 @@ public class EntitiesZp {
         EntityRegistry.addSpawn(EntityZombieMiner.class, 32, 1, 1, EnumCreatureType.monster, getAllBiomesForZombies);
 
         EntityRegistry.addSpawn(EntityZombieDrowned.class, 1, 1, 1, EnumCreatureType.waterCreature, getAllBiomesForZombies);
-        EntityRegistry.addSpawn(EntityZombieStrong.class, 6, 1, 1, EnumCreatureType.monster, getAllBiomesForZombies);
+        EntityRegistry.addSpawn(EntityZombieHulk.class, 6, 1, 1, EnumCreatureType.monster, getAllBiomesForZombies);
         EntityRegistry.addSpawn(EntityZombieHunter.class, 6, 1, 2, EnumCreatureType.monster, getAllBiomesForZombies);
         EntityRegistry.addSpawn(EntityZombieTank.class, 6, 1, 1, EnumCreatureType.monster, getAllBiomesForZombies);
         EntityRegistry.addSpawn(EntityZombieSprinter.class, 10, 1, 3, EnumCreatureType.monster, getAllBiomesForZombies);
@@ -189,7 +189,7 @@ public class EntitiesZp {
         EntitiesZp.addEntityZombieMob(EntityZombieMiner.class, "miner", 6, 0x6B8E23, 0x8FBC8F);
         EntitiesZp.addEntityZombieMob(EntityZombieDrowned.class, "drowned", 5,0x6B8E23, 0x8FBC8F);
 
-        EntitiesZp.addEntityZombieMob(EntityZombieStrong.class, "strong", 5, 0x6B8E23, 0x8FBC8F);
+        EntitiesZp.addEntityZombieMob(EntityZombieHulk.class, "strong", 5, 0x6B8E23, 0x8FBC8F);
         EntitiesZp.addEntityZombieMob(EntityZombieHunter.class, "hunter", 4, 0x6B8E23, 0x8FBC8F);
         EntitiesZp.addEntityZombieMob(EntityZombieTank.class, "tank", 4, 0x6B8E23, 0x8FBC8F);
 
@@ -320,7 +320,7 @@ public class EntitiesZp {
         RenderingRegistry.registerEntityRenderingHandler(EntityZombieHalloween.class, new RenderZombieZp());
         RenderingRegistry.registerEntityRenderingHandler(EntityZombieNewYear.class, new RenderZombieZp());
 
-        RenderingRegistry.registerEntityRenderingHandler(EntityZombieStrong.class, new RenderZombieStrongZp());
+        RenderingRegistry.registerEntityRenderingHandler(EntityZombieHulk.class, new RenderZombieStrongZp());
         RenderingRegistry.registerEntityRenderingHandler(EntityZombieHunter.class, new RenderZombieHunterZp());
         RenderingRegistry.registerEntityRenderingHandler(EntityZombieTank.class, new RenderZombieHunterZp());
 

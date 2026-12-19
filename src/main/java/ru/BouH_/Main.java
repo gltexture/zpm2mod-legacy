@@ -76,7 +76,7 @@ public class Main implements Thread.UncaughtExceptionHandler {
     public static Main instance;
     public static Random rand = new Random();
     static String[] nothingToSeeHere = new String[7];
-    public static ModStatus modStatus = ModStatus.DEV;
+    public static ModStatus modStatus = ModStatus.EXP;
 
     static {
         nothingToSeeHere[0] = "****************************************";

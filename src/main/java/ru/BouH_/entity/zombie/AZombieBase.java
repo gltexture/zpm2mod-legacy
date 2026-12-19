@@ -28,6 +28,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.particle.EntityBreakingFX;
 import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.*;
+import net.minecraft.entity.ai.attributes.AttributeModifier;
+import net.minecraft.entity.ai.attributes.IAttributeInstance;
 import net.minecraft.entity.effect.EntityLightningBolt;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.monster.EntityMob;
@@ -59,22 +61,23 @@ import ru.BouH_.proxy.CommonProxy;
 import ru.BouH_.utils.EntityUtils;
 import ru.BouH_.utils.ExplosionUtils;
 import ru.BouH_.utils.SoundUtils;
-import ru.BouH_.world.biome.BiomeIndustry;
-import ru.BouH_.world.biome.BiomeMilitary;
 import ru.BouH_.world.biome.BiomeRad;
 import ru.BouH_.world.generator.cities.CityType;
 import ru.BouH_.world.generator.cities.SpecialGenerator;
 import ru.BouH_.world.type.WorldTypeCrazyZp;
 import ru.BouH_.world.type.WorldTypeHardcoreZp;
-import ru.BouH_.world.type.WorldTypeZp;
 
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.LinkedList;
-import java.util.List;
+import java.util.*;
 
 // HARDCODED, BUT PRETTY STABLE ZAMBIES. BE CAREFUL! RANDOM EDIT CAN BREAK IT!!!!
 public abstract class AZombieBase extends EntityMob {
+    public static final int LV1_RAD_ID = 1;
+    public static final int LV2_RAD_ID = 2;
+    public static final int ELECTRO_ID = 3;
+
+    private static final UUID SPEED_MODIFIER_UUID = UUID.fromString("a7b3c2d1-1234-4567-8901-123456789abc");
+    private static final AttributeModifier SPEED_MODIFIER = new AttributeModifier(SPEED_MODIFIER_UUID, "speed boost", 0.1D, 0);
+
     private final PathNavigateZp navigator;
     private final LinkedList<AxisAlignedBB> AABBHistory = new LinkedList<>();
     public boolean canUnSpawn;
@@ -101,7 +104,7 @@ public abstract class AZombieBase extends EntityMob {
     }
 
     public boolean isImmuneToAcid() {
-        return this.modifierId > 0;
+        return this.radiationModified();
     }
 
     protected abstract int minDayToSpawn();
@@ -203,12 +206,19 @@ public abstract class AZombieBase extends EntityMob {
         return this.canMine;
     }
 
+    public float bulletDamageMult() {
+        return this.getModifierId() == 3 ? 0.6f : 1.0f;
+    }
+
     public int getTotalArmorValue() {
         int a = super.getTotalArmorValue() + this.standardArmor;
-        if (this.getModifierId() == 1) {
+        if (this.getModifierId() == AZombieBase.LV1_RAD_ID) {
             a += 3;
         } else {
             a += 6;
+        }
+        if (this.getModifierId() == AZombieBase.ELECTRO_ID) {
+            a += 8;
         }
         return Math.min(a, 20);
     }
@@ -271,7 +281,7 @@ public abstract class AZombieBase extends EntityMob {
     public void setSkin(int i) {
         this.getDataWatcher().updateObject(13, i);
     }
-
+    
     public int getModifierId() {
         return this.getDataWatcher().getWatchableObjectInt(12);
     }
@@ -281,7 +291,7 @@ public abstract class AZombieBase extends EntityMob {
     }
 
     public boolean radiationModified() {
-        return this.getModifierId() == 1 || this.getModifierId() == 2;
+        return this.getModifierId() == AZombieBase.LV1_RAD_ID || this.getModifierId() == AZombieBase.LV2_RAD_ID;
     }
 
     protected void checkSkin() {
@@ -290,7 +300,7 @@ public abstract class AZombieBase extends EntityMob {
         }
     }
 
-    // STUPID WHIT METHOD
+    // STUPID SHIT METHOD
     @SuppressWarnings("unchecked")
     private int getSkinCount() {
         return FMLLaunchHandler.side().isClient() ? ((ArrayList<ResourceLocation>) EntitiesZp.resourceMap.get(this.getClass())).size() : (Integer) EntitiesZp.resourceMap.get(this.getClass());
@@ -300,23 +310,35 @@ public abstract class AZombieBase extends EntityMob {
         if (!this.worldObj.isRemote) {
             BiomeGenBase base = this.worldObj.getBiomeGenForCoords(MathHelper.floor_double(this.posX), MathHelper.floor_double(this.posZ));
             if (base == CommonProxy.biome_rad1) {
-                this.setModifierId(1);
+                this.setModifierId(LV1_RAD_ID);
             } else if (base == CommonProxy.biome_rad2) {
-                this.setModifierId(2);
+                this.setModifierId(LV2_RAD_ID);
             } else {
                 int day = 30;
                 WorldManager.WorldSaveDay saveDay = WorldManager.WorldSaveDay.getStorage(this.worldObj);
                 if (saveDay != null) {
                     day = saveDay.day;
                 }
-                if (this.worldObj.difficultySetting != EnumDifficulty.EASY && day >= 14) {
-                    if (Main.rand.nextFloat() <= (this.worldObj.difficultySetting == EnumDifficulty.NORMAL ? 0.01f : 0.02f)) {
-                        if (Main.rand.nextFloat() <= 0.1f) {
-                            this.setModifierId(2);
-                            this.getEntityData().setInteger("radiation", 480);
-                        } else {
-                            this.setModifierId(1);
-                            this.getEntityData().setInteger("radiation", 240);
+                if (this.worldObj.difficultySetting != EnumDifficulty.EASY) {
+                    if (day >= 22) {
+                        if (Main.rand.nextFloat() <= (this.worldObj.difficultySetting == EnumDifficulty.NORMAL ? 0.0125f : 0.025f)) {
+                            final float f1 = Main.rand.nextFloat();
+                            if (f1 <= 0.1f) {
+                                this.setModifierId(ELECTRO_ID);
+                            } else if (f1 <= 0.2f) {
+                                this.setModifierId(LV2_RAD_ID);
+                                this.getEntityData().setInteger("radiation", 480);
+                            } else {
+                                this.setModifierId(LV1_RAD_ID);
+                                this.getEntityData().setInteger("radiation", 240);
+                            }
+                            return p_110161_1_;
+                        }
+                    }
+                    if (day >= 28) {
+                        final float f1 = Main.rand.nextFloat();
+                        if (f1 <= 0.008f) {
+                            this.setModifierId(ELECTRO_ID);
                         }
                     }
                 }
@@ -330,13 +352,16 @@ public abstract class AZombieBase extends EntityMob {
         int f = (int) Math.min(this.getEntityAttribute(SharedMonsterAttributes.attackDamage).getBaseValue() + this.getEntityAttribute(SharedMonsterAttributes.attackDamage).getAttributeValue() * 0.3f, this.getEntityAttribute(SharedMonsterAttributes.attackDamage).getBaseValue() * 2);
         int i = 0;
 
+        if (this.getModifierId() == 3) {
+            f += 3;
+        }
         if (p_70652_1_ instanceof EntityLivingBase) {
             if (EnchantmentHelper.getEnchantmentModifierLiving(this, (EntityLivingBase) p_70652_1_) > 0) {
                 f += 1;
             }
             i += EnchantmentHelper.getKnockbackModifier(this, (EntityLivingBase) p_70652_1_);
             if (this.radiationModified()) {
-                int i1 = this.getModifierId() == 2 ? 40 : 20;
+                int i1 = this.getModifierId() == AZombieBase.LV2_RAD_ID ? 40 : 20;
                 p_70652_1_.getEntityData().setInteger("radiation", p_70652_1_.getEntityData().getInteger("radiation") + i1);
             }
         }
@@ -372,6 +397,7 @@ public abstract class AZombieBase extends EntityMob {
         return (this.worldObj.getBlock(i, j, k) == Blocks.ladder || this.worldObj.getBlock(i, j + 1, k) == Blocks.ladder);
     }
 
+    // super cool exp function
     public static float diffRate(World world) {
         if (SpecialGenerator.getTerType(world) instanceof WorldTypeHardcoreZp) {
             return 1.0f;
@@ -413,6 +439,19 @@ public abstract class AZombieBase extends EntityMob {
             }
 
             if (!world.isRemote) {
+                IAttributeInstance speed = this.getEntityAttribute(SharedMonsterAttributes.movementSpeed);
+                if (this.getModifierId() == 3) {
+                    if (speed.getModifier(SPEED_MODIFIER.getID()) == null) {
+                        speed.applyModifier(SPEED_MODIFIER);
+                    }
+                } else {
+                    speed.removeModifier(SPEED_MODIFIER);
+                }
+                if (this.radiationModified()) {
+                    if (this.ticksExisted % (40 / this.getModifierId()) == 0) {
+                        this.heal(1.0f);
+                    }
+                }
                 this.updateAABBHistory();
                 if (this.getAttackTarget() != null) {
                     if (this.lockUnloadingTicks < 1200) {
@@ -623,7 +662,7 @@ public abstract class AZombieBase extends EntityMob {
             return 0;
         }
         int i = 1 + Main.rand.nextInt(this.experience + 1);
-        i += (int) (this.getMaxHealth() / 20);
+        i += ((int) (this.getMaxHealth() / 20) * (this.getModifierId() + 1));
         return i;
     }
 
@@ -637,9 +676,9 @@ public abstract class AZombieBase extends EntityMob {
 
     public void onStruckByLightning(EntityLightningBolt lightningBolt) {
         if (!this.worldObj.isRemote) {
-            EntityZombieStrong entityZombieStrong = new EntityZombieStrong(this.worldObj);
-            entityZombieStrong.setLocationAndAngles(this.posX, this.posY, this.posZ, this.rotationYaw, this.rotationPitch);
-            this.worldObj.spawnEntityInWorld(entityZombieStrong);
+            EntityZombieHulk entityZombieHulk = new EntityZombieHulk(this.worldObj);
+            entityZombieHulk.setLocationAndAngles(this.posX, this.posY, this.posZ, this.rotationYaw, this.rotationPitch);
+            this.worldObj.spawnEntityInWorld(entityZombieHulk);
             this.setDead();
         }
     }

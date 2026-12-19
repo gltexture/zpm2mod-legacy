@@ -85,13 +85,6 @@ public class EntityZombieHunter extends AZombieBase {
         this.getEntityAttribute(SharedMonsterAttributes.knockbackResistance).setBaseValue(0.3f);
     }
 
-    public int getExperiencePoints(EntityPlayer p_70693_1_) {
-        if (this.getEntityData().getInteger("acid") > 0) {
-            return 0;
-        }
-        return 5;
-    }
-
     public int getTotalArmorValue() {
         return Math.min(super.getTotalArmorValue() + 2, 20);
     }

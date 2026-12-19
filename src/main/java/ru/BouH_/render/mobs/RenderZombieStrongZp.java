@@ -71,7 +71,7 @@ public class RenderZombieStrongZp extends RenderBiped {
         super.renderModel(p_77036_1_, p_77036_2_, p_77036_3_, p_77036_4_, p_77036_5_, p_77036_6_, p_77036_7_);
         if (p_77036_1_ instanceof AZombieBase) {
             AZombieBase aZombieBase = (AZombieBase) p_77036_1_;
-            if (aZombieBase.radiationModified()) {
+            if (aZombieBase.getModifierId() > 0) {
                 float partial = RenderUtils.partialTicks;
                 float f7 = p_77036_1_.limbSwing - p_77036_1_.limbSwingAmount * (1.0F - partial);
                 float f6 = p_77036_1_.prevLimbSwingAmount + (p_77036_1_.limbSwingAmount - p_77036_1_.prevLimbSwingAmount) * partial;
@@ -88,11 +88,7 @@ public class RenderZombieStrongZp extends RenderBiped {
                     GL11.glDepthMask(false);
                     for (int k = 0; k < 2; k++) {
                         GL11.glDisable(GL11.GL_LIGHTING);
-                        if (aZombieBase.getModifierId() == 1) {
-                            GL11.glColor4f(0.3f, 0.37f, 0.15f, 1.0F);
-                        } else {
-                            GL11.glColor4f(0.32f, 0.5f, 0.18f, 1.0F);
-                        }
+                        RenderZombieZp.setZombieColor(aZombieBase);
                         GL11.glBlendFunc(GL11.GL_SRC_COLOR, GL11.GL_ONE);
                         GL11.glMatrixMode(GL11.GL_TEXTURE);
                         GL11.glLoadIdentity();

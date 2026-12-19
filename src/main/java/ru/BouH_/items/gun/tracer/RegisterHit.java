@@ -96,6 +96,10 @@ public class RegisterHit {
                     double distance = player.getDistanceToEntity(ent);
                     float distanceMultiplier = MathHelper.clamp_float((float) ((maxDistance - distance) / (float) (maxDistance - effectiveDistance)), 0.1f, 1.0f);
                     float mobMultiplier = ent instanceof EntityPlayer ? 1.0f : 0.5f;
+                    if (ent instanceof AZombieBase) {
+                        AZombieBase zombieBase = (AZombieBase) ent;
+                        damage = (int) (damage * zombieBase.bulletDamageMult());
+                    }
                     RegisterHit.damageEntity(player, (EntityLivingBase) ent, (float) Math.max(EntityUtils.armorCalculations(damage * mobMultiplier * distanceMultiplier, ent) - calcEnchant(player), 1.0f), x, y, z);
                 }
             }
@@ -181,6 +185,7 @@ public class RegisterHit {
         return (Main.rand.nextFloat() - Main.rand.nextFloat()) * mul;
     }
 
+    // fuzzy headshot :)
     public static boolean checkHeadShot(EntityLivingBase entityLivingBase, double y) {
         if (entityLivingBase instanceof EntityPlayer || (entityLivingBase instanceof AZombieBase && ((AZombieBase) entityLivingBase).canReceiveHeadshot) || entityLivingBase instanceof EntityVillager) {
             if (!(entityLivingBase instanceof EntityPlayer && MovingUtils.isSwimming((EntityPlayer) entityLivingBase))) {

@@ -55,7 +55,7 @@ public class EntityUtils {
         } else {
             if (entityLivingBase instanceof AZombieBase) {
                 AZombieBase aZombieBase = (AZombieBase) entityLivingBase;
-                if (aZombieBase.getModifierId() == 1) {
+                if (aZombieBase.getModifierId() == AZombieBase.LV1_RAD_ID) {
                     return true;
                 }
             }
@@ -66,15 +66,13 @@ public class EntityUtils {
         if (isInBlock(entityLivingBase, BlocksZp.radiation1) || entityLivingBase.worldObj.getBiomeGenForCoords(x, z) == CommonProxy.biome_rad1) {
             return true;
         }
-        if (entityLivingBase.worldObj.loadedEntityList != null) {
-            for (Object o : entityLivingBase.worldObj.loadedEntityList) {
-                if (o instanceof AZombieBase) {
-                    AZombieBase aZombieBase = (AZombieBase) o;
-                    if (entityLivingBase.getDistanceToEntity(aZombieBase) <= 8.0f) {
-                        if (aZombieBase.getModifierId() == 1) {
-                            return true;
-                        }
-                    }
+        AxisAlignedBB aabb = entityLivingBase.boundingBox.expand(10.0, 10.0, 10.0);
+        @SuppressWarnings("all")
+        List<AZombieBase> zombies = entityLivingBase.worldObj.getEntitiesWithinAABB(AZombieBase.class, aabb);
+        for (AZombieBase zombie : zombies) {
+            if (zombie.getModifierId() == AZombieBase.LV1_RAD_ID) {
+                if (entityLivingBase.getDistanceToEntity(zombie) <= 10.0F) {
+                    return true;
                 }
             }
         }
@@ -92,7 +90,7 @@ public class EntityUtils {
         } else {
             if (entityLivingBase instanceof AZombieBase) {
                 AZombieBase aZombieBase = (AZombieBase) entityLivingBase;
-                if (aZombieBase.getModifierId() == 2) {
+                if (aZombieBase.getModifierId() == AZombieBase.LV2_RAD_ID) {
                     return true;
                 }
             }
@@ -103,15 +101,14 @@ public class EntityUtils {
         if (isInBlock(entityLivingBase, BlocksZp.radiation2) || entityLivingBase.worldObj.getBiomeGenForCoords(x, z) == CommonProxy.biome_rad2) {
             return true;
         }
-        if (entityLivingBase.worldObj.loadedEntityList != null) {
-            for (Object o : entityLivingBase.worldObj.loadedEntityList) {
-                if (o instanceof AZombieBase) {
-                    AZombieBase aZombieBase = (AZombieBase) o;
-                    if (entityLivingBase.getDistanceToEntity(aZombieBase) <= 8.0f) {
-                        if (aZombieBase.getModifierId() == 2) {
-                            return true;
-                        }
-                    }
+        @SuppressWarnings("all")
+        AxisAlignedBB aabb = entityLivingBase.boundingBox.expand(10.0, 10.0, 10.0);
+        @SuppressWarnings("all")
+        List<AZombieBase> zombies = entityLivingBase.worldObj.getEntitiesWithinAABB(AZombieBase.class, aabb);
+        for (AZombieBase zombie : zombies) {
+            if (zombie.getModifierId() == AZombieBase.LV2_RAD_ID) {
+                if (entityLivingBase.getDistanceToEntity(zombie) <= 10.0F) {
+                    return true;
                 }
             }
         }

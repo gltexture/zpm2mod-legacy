@@ -101,13 +101,6 @@ public class EntityZombieTank extends AZombieBase {
         return super.attackEntityFrom(source, amount);
     }
 
-    public int getExperiencePoints(EntityPlayer p_70693_1_) {
-        if (this.getEntityData().getInteger("acid") > 0) {
-            return 0;
-        }
-        return 8;
-    }
-
     public boolean getCanSpawnHere() {
         if (WorldManager.is7Night(this.worldObj)) {
             return super.getCanSpawnHere();

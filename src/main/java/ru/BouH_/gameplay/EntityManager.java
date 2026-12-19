@@ -1130,7 +1130,7 @@ public class EntityManager {
                         f3 = Main.rand.nextFloat() * 0.03f;
                     }
                     if (ev.entityLiving instanceof AZombieBase) {
-                        if (ev.entityLiving instanceof EntityZombieStrong) {
+                        if (ev.entityLiving instanceof EntityZombieHulk) {
                             AchievementManager.instance.triggerAchievement(AchievementManager.instance.strongZm, player);
                         }
                         if (player.getHeldItem() != null && player.getHeldItem().getItem() == Items.potato) {
