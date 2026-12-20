@@ -33,17 +33,13 @@ import ru.BouH_.hook.server.queue.WorldBlockQueue;
 import java.util.Random;
 
 public interface ICityGen {
-    CityCheckResult tryGenCity(World world, int x, int y, int z);
+    CityCheckResult tryGenCity(World world, int x, int y, int z, int matrixSize);
 
-    void genCity(Random random, World world, int x, int y, int z);
+    void genCity(Random random, World world, int x, int y, int z, int matrixSize);
 
     int getScale(World world);
 
     int defaultMatrixSize();
-
-    void setMatrixSize(int size);
-
-    int getMatrixSize(World world);
 
     default void movePlayersAboveStructure(World world, int minX, int minY, int minZ, int maxX, int maxY, int maxZ) {
         AxisAlignedBB structureBox = AxisAlignedBB.getBoundingBox(minX, minY, minZ, maxX + 1, maxY + 1, maxZ + 1);

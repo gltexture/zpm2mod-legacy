@@ -366,7 +366,11 @@ public class AIMining extends EntityAIBase {
                 ZPGlobalBlocksDestroyMemory memory = WorldManager.instance.getDestroyMemory(world);
 
                 if (memory != null) {
-                    if (memory.addProgress(this.taskOwner.worldObj, this.taskOwner, x, y, z, 1.0F, this.mobStrength, 36000)) {
+                    float f = this.mobStrength;
+                    if (this.taskOwner.getModifierId() == AZombieBase.ORANGE_JUICE_ID) {
+                        f += 50;
+                    }
+                    if (memory.addProgress(this.taskOwner.worldObj, this.taskOwner, x, y, z, 1.0F, f, 36000)) {
                         this.mineProgress = 0;
                     }
                 }

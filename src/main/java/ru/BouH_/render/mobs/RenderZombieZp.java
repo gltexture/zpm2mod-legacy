@@ -57,7 +57,9 @@ public class RenderZombieZp extends RenderBiped {
     }
 
     public static void setZombieColor(AZombieBase zombie) {
-        if (zombie.getModifierId() == AZombieBase.ELECTRO_ID) {
+        if (zombie.getModifierId() == AZombieBase.ORANGE_JUICE_ID) {
+            GL11.glColor4f(1.0f, 0.65f, 0.05f, 0.7F);
+        } else if (zombie.getModifierId() == AZombieBase.ELECTRO_ID) {
             GL11.glColor4f(0.0f, 0.2f, 0.75f, 1.0F);
         } else if (zombie.getModifierId() == AZombieBase.LV1_RAD_ID) {
             GL11.glColor4f(0.3f, 0.4f, 0.25f, 1.0F);

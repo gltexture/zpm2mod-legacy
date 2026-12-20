@@ -131,8 +131,8 @@ public class ZPGlobalBlocksDestroyMemory {
         if (blockHardness < 0.0F) {
             return -1;
         }
-        float coefficient = world.difficultySetting == EnumDifficulty.HARD ? 0.005F : 0.007F;
-        return (int) (3600.0F * (1.0F - Math.exp(-coefficient * blockHardness)));
+        float coefficient = world.difficultySetting == EnumDifficulty.HARD ? 0.004F : 0.0028F;
+        return (int) (24000.0F * (1.0F - Math.exp(-coefficient * blockHardness)));
     }
 
     private float getMobToolStrength(AZombieBase zombie, Block block) {

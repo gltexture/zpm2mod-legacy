@@ -305,9 +305,9 @@ public class CityGenerator implements ICityGen {
         return world.getBiomeGenForCoords(x, z) instanceof BiomeCity || (world.getBiomeGenForCoords(x, z) == BiomeGenBase.river || world.getBiomeGenForCoords(x, z) == BiomeGenBase.beach);
     }
 
-    public CityCheckResult tryGenCity(World world, int x, int startY, int z) {
+    public CityCheckResult tryGenCity(World world, int x, int startY, int z, int matrixSize) {
         int threshold = 1;
-        int steps = this.getMatrixSize(world) * this.getScale(world) / 16;
+        int steps = matrixSize * this.getScale(world) / 16;
         for (int i = threshold; i < steps - threshold; i++) {
             for (int j = threshold; j < steps - threshold; j++) {
                 if (!this.checkRegion(world, x + i * 16, z + j * 16)) {
@@ -329,19 +329,9 @@ public class CityGenerator implements ICityGen {
         return 8;
     }
 
-    @Override
-    public void setMatrixSize(int size) {
-        this.matrixSize = size;
-    }
-
-    @Override
-    public int getMatrixSize(World world) {
-        return this.matrixSize;
-    }
-
-    private void clearRegion(Random random, World world, int x, int minY, int z) {
-        int maxX = x + this.getScale(world) * (this.getMatrixSize(world) - 1);
-        int maxZ = z + this.getScale(world) * (this.getMatrixSize(world) - 1);
+    private void clearRegion(Random random, World world, int x, int minY, int z, int matrixSize) {
+        int maxX = x + this.getScale(world) * (matrixSize - 1);
+        int maxZ = z + this.getScale(world) * (matrixSize - 1);
         int wider = this.getScale(world) / 2 + 2;
         for (int i = x - wider; i <= maxX + wider; i++) {
             for (int o = z - wider; o <= maxZ + wider; o++) {
@@ -422,23 +412,23 @@ public class CityGenerator implements ICityGen {
         return world.getPrecipitationHeight(x, z) - 1;
     }
 
-    public void genCity(Random random, World world, int x, int y, int z) {
+    public void genCity(Random random, World world, int x, int y, int z, int matrixSize) {
         WorldBlockQueue queue = WorldBlockQueue.get(world);
         try {
-            this.clearRegion(random, world, x, y, z);
+            this.clearRegion(random, world, x, y, z, matrixSize);
             //for (Object o : world.playerEntities) {
             //    EntityPlayer entityPlayer = (EntityPlayer) o;
             //    if (entityPlayer.posX >= x && entityPlayer.posZ >= z && entityPlayer.posX <= x + (this.getScale(world) * this.getMatrixSize(world)) && entityPlayer.posZ <= z + (this.getScale(world) * this.getMatrixSize(world))) {
             //        entityPlayer.setPosition(x, this.findY(world, x, z), z);
             //    }
             //}
-            TownGenAutomata townGenAutomata = new TownGenAutomata(this.getMatrixSize(world));
+            TownGenAutomata townGenAutomata = new TownGenAutomata(matrixSize);
             townGenAutomata.generate();
             this.genRoads(random, townGenAutomata, world, x, y, z);
             queue.beginGeneration();
             this.genBuildings(random, townGenAutomata, world, x, y, z);
             queue.endGeneration();
-            final int matS = this.getMatrixSize(world);
+            final int matS = matrixSize;
             WorldBlockQueue.get(world).enqueuePostDecoration(() -> {
                 int maxX = x + this.getScale(world) * (matS - 1);
                 int maxZ = z + this.getScale(world) * (matS - 1);

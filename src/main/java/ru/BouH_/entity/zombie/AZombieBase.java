@@ -74,9 +74,13 @@ public abstract class AZombieBase extends EntityMob {
     public static final int LV1_RAD_ID = 1;
     public static final int LV2_RAD_ID = 2;
     public static final int ELECTRO_ID = 3;
+    public static final int ORANGE_JUICE_ID = 4;
 
     private static final UUID SPEED_MODIFIER_UUID = UUID.fromString("a7b3c2d1-1234-4567-8901-123456789abc");
     private static final AttributeModifier SPEED_MODIFIER = new AttributeModifier(SPEED_MODIFIER_UUID, "speed boost", 0.1D, 0);
+
+    private static final UUID SLOW_SPEED_MODIFIER_UUID = UUID.fromString("a7b3c2d1-4321-7654-8901-123456789abc");
+    private static final AttributeModifier SLOW_SPEED_MODIFIER = new AttributeModifier(SLOW_SPEED_MODIFIER_UUID, "speed antiboost", -0.15D, 0);
 
     private final PathNavigateZp navigator;
     private final LinkedList<AxisAlignedBB> AABBHistory = new LinkedList<>();
@@ -207,7 +211,7 @@ public abstract class AZombieBase extends EntityMob {
     }
 
     public float bulletDamageMult() {
-        return this.getModifierId() == 3 ? 0.6f : 1.0f;
+        return this.getModifierId() == ELECTRO_ID ? 0.6f : this.getModifierId() == ORANGE_JUICE_ID ? 0.1f : 1.0f;
     }
 
     public int getTotalArmorValue() {
@@ -219,6 +223,9 @@ public abstract class AZombieBase extends EntityMob {
         }
         if (this.getModifierId() == AZombieBase.ELECTRO_ID) {
             a += 8;
+        }
+        if (this.getModifierId() == AZombieBase.ORANGE_JUICE_ID) {
+            a += 20;
         }
         return Math.min(a, 20);
     }
@@ -324,8 +331,6 @@ public abstract class AZombieBase extends EntityMob {
                         if (Main.rand.nextFloat() <= (this.worldObj.difficultySetting == EnumDifficulty.NORMAL ? 0.0125f : 0.025f)) {
                             final float f1 = Main.rand.nextFloat();
                             if (f1 <= 0.1f) {
-                                this.setModifierId(ELECTRO_ID);
-                            } else if (f1 <= 0.2f) {
                                 this.setModifierId(LV2_RAD_ID);
                                 this.getEntityData().setInteger("radiation", 480);
                             } else {
@@ -337,8 +342,16 @@ public abstract class AZombieBase extends EntityMob {
                     }
                     if (day >= 28) {
                         final float f1 = Main.rand.nextFloat();
-                        if (f1 <= 0.008f) {
+                        if (f1 <= 0.01f) {
                             this.setModifierId(ELECTRO_ID);
+                            return p_110161_1_;
+                        }
+                    }
+                    if (day >= 35) {
+                        final float f1 = Main.rand.nextFloat();
+                        if (f1 <= 0.01f) {
+                            this.setModifierId(ORANGE_JUICE_ID);
+                            return p_110161_1_;
                         }
                     }
                 }
@@ -440,12 +453,19 @@ public abstract class AZombieBase extends EntityMob {
 
             if (!world.isRemote) {
                 IAttributeInstance speed = this.getEntityAttribute(SharedMonsterAttributes.movementSpeed);
-                if (this.getModifierId() == 3) {
+                if (this.getModifierId() == ELECTRO_ID) {
                     if (speed.getModifier(SPEED_MODIFIER.getID()) == null) {
                         speed.applyModifier(SPEED_MODIFIER);
                     }
                 } else {
                     speed.removeModifier(SPEED_MODIFIER);
+                }
+                if (this.getModifierId() == ORANGE_JUICE_ID) {
+                    if (speed.getModifier(SLOW_SPEED_MODIFIER.getID()) == null) {
+                        speed.applyModifier(SLOW_SPEED_MODIFIER);
+                    }
+                } else {
+                    speed.removeModifier(SLOW_SPEED_MODIFIER);
                 }
                 if (this.radiationModified()) {
                     if (this.ticksExisted % (40 / this.getModifierId()) == 0) {
