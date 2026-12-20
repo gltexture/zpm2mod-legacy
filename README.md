@@ -29,10 +29,6 @@
 1. Если вы планируете создавать форки или ремастеры проекта, **пожалуйста, указывайте ссылку на оригинальный репозиторий.**  
 2. Вы можете предлагать улучшения, отправляя пулл-реквесты. Я с удовольствием рассмотрю интересные решения и идеи.  
 
-### Версия мода  
-
-- **Текущая версия:** 1.6.23 (01.01.2025).  
-
 ---
 
 Спасибо за ваш интерес к проекту! 😊  
@@ -56,10 +52,6 @@ This was my first serious development experience, and I supported the project fo
 
 1. If you plan to create forks or remasters of the project, **please provide a link to the original repository.**  
 2. You can propose improvements by submitting pull requests. I will gladly review interesting solutions and ideas.  
-
-### Mod Version  
-
-- **Current Version:** 1.6.23 (01.01.2025).  
 
 ---
 
