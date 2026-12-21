@@ -42,7 +42,7 @@ import java.util.Objects;
 
 @SideOnly(Side.CLIENT)
 public class GuiMainZp extends GuiScreen implements GuiYesNoCallback {
-    private final int backgroundCount = 42;
+    private final int backgroundCount = 45;
     private final LinkButton buttonDiscord;
     private final LinkButton buttonModrinth;
     private final LinkButton buttonGit;

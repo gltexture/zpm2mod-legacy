@@ -47,6 +47,7 @@ public class ZPGlobalBlocksDestroyMemory {
             return false;
         }
         int hardness = getBlockHardness(world, zombie, block, x, y, z, mobStrength);
+        System.out.println(hardness);
         if (hardness < 0) {
             return false;
         }

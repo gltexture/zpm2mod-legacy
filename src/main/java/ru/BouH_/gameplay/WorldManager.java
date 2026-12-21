@@ -34,7 +34,6 @@ import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.*;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.realms.RealmsMth;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.EnumDifficulty;
 import net.minecraft.world.World;
@@ -47,7 +46,6 @@ import net.minecraftforge.event.world.ChunkEvent;
 import net.minecraftforge.event.world.WorldEvent;
 import ru.BouH_.ConfigZp;
 import ru.BouH_.entity.ai.ZPGlobalBlocksDestroyMemory;
-import ru.BouH_.entity.zombie.AZombieBase;
 import ru.BouH_.gameplay.client.ClientHandler;
 import ru.BouH_.hook.server.queue.WorldBlockQueue;
 import ru.BouH_.init.ItemsZp;
@@ -56,9 +54,7 @@ import ru.BouH_.network.packets.misc.PacketDay;
 import ru.BouH_.network.packets.misc.sound.PacketSound;
 import ru.BouH_.network.packets.nbt.PacketMiscPlayerNbtInfo;
 import ru.BouH_.weather.base.WeatherHandler;
-import ru.BouH_.world.generator.cities.CityType;
 import ru.BouH_.world.generator.cities.SpecialGenerator;
-import ru.BouH_.world.generator.save.WorldSaveCity;
 import ru.BouH_.world.type.WorldTypeHardcoreZp;
 
 import java.util.List;
@@ -342,11 +338,11 @@ public class WorldManager {
             if (ConfigZp.zombieDifficultyProgression && !(SpecialGenerator.getTerType(world1) instanceof WorldTypeHardcoreZp)) {
                 WorldManager.WorldSaveDay saveDay = WorldManager.WorldSaveDay.getStorage(world1);
                 if (saveDay != null) {
-                    nominalZombies = (int) (nominalZombies * Days7Progression(saveDay.day));
+                    nominalZombies = (int) (nominalZombies * Days7SqrtProgression(saveDay.day, 1.15f));
                 }
             }
         } else {
-            nominalZombies = Math.max((int) (nominalZombies * AZombieBase.diffRate(world1)), 32);
+            nominalZombies = Math.max((int) (nominalZombies * Days7ExpProgression(world1)), 32);
         }
 
         WorldManager.maxMonsterType = nominalZombies;
@@ -441,8 +437,25 @@ public class WorldManager {
         }
     }
 
-    public static float Days7Progression(int day) {
-        return Math.min((float) ((Math.sqrt(49 * day)) / 49), 1.0f);
+    public static float CalcAdditionalDifficultyCoefficient(int day) {
+        final double k = 4.0;
+        return Math.min(Math.max((float) ((Math.exp(k * (day - 49.0) / 56.0) - 1.0) / (Math.exp(k) - 1.0)), 0.0f) + 1.0f, 2.0f);
+    }
+
+    public static float Days7SqrtProgression(int day, float clampTo) {
+        return Math.min((float) ((Math.sqrt(49 * day)) / 49), clampTo);
+    }
+
+    // super cool exp function
+    public static float Days7ExpProgression(World world) {
+        if (SpecialGenerator.getTerType(world) instanceof WorldTypeHardcoreZp) {
+            return 1.0f;
+        }
+        float fMax = 7.0f * 24000.0f;
+        if (ConfigZp.zombieDifficultyProgression && world.getTotalWorldTime() <= fMax) {
+            return (float) Math.pow(world.getTotalWorldTime() / fMax, Math.E);
+        }
+        return 1.0f;
     }
 
     // BUGGY!!!!!!!!!

@@ -69,7 +69,13 @@ public class AIMining extends EntityAIBase {
 
     public AIMining(AZombieBase creature, float nominalStrength, float f2) {
         super();
-        nominalStrength *= AZombieBase.diffRate(creature.worldObj);
+        nominalStrength *= WorldManager.Days7ExpProgression(creature.worldObj);
+        {
+            WorldManager.WorldSaveDay saveDay = WorldManager.WorldSaveDay.getStorage(creature.worldObj);
+            if (saveDay != null) {
+                nominalStrength *= WorldManager.CalcAdditionalDifficultyCoefficient(saveDay.day);
+            }
+        }
         this.taskOwner = creature;
         this.mobStrength = this.getStrength(nominalStrength, f2);
         this.setMutexBits(0);

@@ -46,8 +46,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-import static sun.audio.AudioPlayer.player;
-
 public class AISpecialFindTarget extends AITargetZp {
     private static final Set<BiomeGenBase> forest = new HashSet<>();
     private static final Set<BiomeGenBase> winter = new HashSet<>();
@@ -189,7 +187,7 @@ public class AISpecialFindTarget extends AITargetZp {
     }
 
     protected EntityLivingBase getClosestEntity(World world, Class<? extends EntityLivingBase> findClass, IEntitySelector selector, double x, double y, double z, double distance) {
-        distance = Math.max(distance * AZombieBase.diffRate(world), distance * 0.3f);
+        distance = Math.max(distance * WorldManager.Days7ExpProgression(world), distance * 0.3f);
         double d4 = -1.0D;
         EntityLivingBase entityLivingBase = null;
         AxisAlignedBB aabb = AxisAlignedBB.getBoundingBox(
@@ -206,7 +204,7 @@ public class AISpecialFindTarget extends AITargetZp {
             double maxDistance = distance;
             if (living instanceof EntityPlayer) {
                 EntityPlayer player = (EntityPlayer) living;
-                if (WorldManager.is7Night(world)) {
+                if (WorldManager.is7Night(world) && player.isPotionActive(CommonProxy.zpm)) {
                     maxDistance *= player.getActivePotionEffect(CommonProxy.zpm).getDuration() <= 16000 ? 2 : 48;
                 } else {
                     double calcDist = distance + this.seekDistanceModifier(player);
@@ -262,7 +260,7 @@ public class AISpecialFindTarget extends AITargetZp {
         }
 
         if (player.isPotionActive(26)) {
-            if (player.getActivePotionEffect(CommonProxy.zpm).getDuration() <= 16000) {
+            if (player.isPotionActive(CommonProxy.zpm) && player.getActivePotionEffect(CommonProxy.zpm).getDuration() <= 16000) {
                 mod -= 46;
             }
         }

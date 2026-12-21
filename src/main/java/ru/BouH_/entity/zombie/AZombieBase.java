@@ -65,7 +65,6 @@ import ru.BouH_.world.biome.BiomeRad;
 import ru.BouH_.world.generator.cities.CityType;
 import ru.BouH_.world.generator.cities.SpecialGenerator;
 import ru.BouH_.world.type.WorldTypeCrazyZp;
-import ru.BouH_.world.type.WorldTypeHardcoreZp;
 
 import java.util.*;
 
@@ -80,7 +79,7 @@ public abstract class AZombieBase extends EntityMob {
     private static final AttributeModifier SPEED_MODIFIER = new AttributeModifier(SPEED_MODIFIER_UUID, "speed boost", 0.1D, 0);
 
     private static final UUID SLOW_SPEED_MODIFIER_UUID = UUID.fromString("a7b3c2d1-4321-7654-8901-123456789abc");
-    private static final AttributeModifier SLOW_SPEED_MODIFIER = new AttributeModifier(SLOW_SPEED_MODIFIER_UUID, "speed antiboost", -0.15D, 0);
+    private static final AttributeModifier SLOW_SPEED_MODIFIER = new AttributeModifier(SLOW_SPEED_MODIFIER_UUID, "speed antiboost", -0.035D, 0);
 
     private final PathNavigateZp navigator;
     private final LinkedList<AxisAlignedBB> AABBHistory = new LinkedList<>();
@@ -137,7 +136,7 @@ public abstract class AZombieBase extends EntityMob {
             if (saveDay != null && day < this.minDayToSpawn()) {
                 return false;
             }
-            if (ConfigZp.zombieDifficultyProgression && this.worldObj.getTotalWorldTime() <= AZombieBase.diffRate(this.worldObj)) {
+            if (ConfigZp.zombieDifficultyProgression && this.worldObj.getTotalWorldTime() <= WorldManager.Days7ExpProgression(this.worldObj)) {
                 return false;
                 //nominalZombies = (int) (nominalZombies * f1);
             }
@@ -327,10 +326,12 @@ public abstract class AZombieBase extends EntityMob {
                     day = saveDay.day;
                 }
                 if (this.worldObj.difficultySetting != EnumDifficulty.EASY) {
-                    if (day >= 22) {
-                        if (Main.rand.nextFloat() <= (this.worldObj.difficultySetting == EnumDifficulty.NORMAL ? 0.0125f : 0.025f)) {
+                    final float f0 = WorldManager.CalcAdditionalDifficultyCoefficient(day);
+                    if (day > 21) {
+                        final float radC = (this.worldObj.difficultySetting == EnumDifficulty.NORMAL ? 0.0125f : 0.025f);
+                        if (Main.rand.nextFloat() <= radC * (f0 * 0.5f)) {
                             final float f1 = Main.rand.nextFloat();
-                            if (f1 <= 0.1f) {
+                            if (f1 <= 0.1f * f0) {
                                 this.setModifierId(LV2_RAD_ID);
                                 this.getEntityData().setInteger("radiation", 480);
                             } else {
@@ -340,16 +341,18 @@ public abstract class AZombieBase extends EntityMob {
                             return p_110161_1_;
                         }
                     }
-                    if (day >= 28) {
+                    final float blueC = (this.worldObj.difficultySetting == EnumDifficulty.NORMAL ? 0.01f : 0.015f);
+                    final float orangeC = (this.worldObj.difficultySetting == EnumDifficulty.NORMAL ? 0.0125f : 0.02f);
+                    if (day > 28) {
                         final float f1 = Main.rand.nextFloat();
-                        if (f1 <= 0.01f) {
+                        if (f1 <= blueC * f0) {
                             this.setModifierId(ELECTRO_ID);
                             return p_110161_1_;
                         }
                     }
-                    if (day >= 35) {
+                    if (day > 35) {
                         final float f1 = Main.rand.nextFloat();
-                        if (f1 <= 0.01f) {
+                        if (f1 <= orangeC * f0) {
                             this.setModifierId(ORANGE_JUICE_ID);
                             return p_110161_1_;
                         }
@@ -408,18 +411,6 @@ public abstract class AZombieBase extends EntityMob {
         int j = MathHelper.floor_double(this.posY);
         int k = MathHelper.floor_double(this.posZ);
         return (this.worldObj.getBlock(i, j, k) == Blocks.ladder || this.worldObj.getBlock(i, j + 1, k) == Blocks.ladder);
-    }
-
-    // super cool exp function
-    public static float diffRate(World world) {
-        if (SpecialGenerator.getTerType(world) instanceof WorldTypeHardcoreZp) {
-            return 1.0f;
-        }
-        float fMax = 6.0f * 24000.0f;
-        if (ConfigZp.zombieDifficultyProgression && world.getTotalWorldTime() <= fMax) {
-            return (float) Math.pow(world.getTotalWorldTime() / fMax, Math.E);
-        }
-        return 1.0f;
     }
 
     @SuppressWarnings("unchecked")
@@ -487,7 +478,12 @@ public abstract class AZombieBase extends EntityMob {
                     }
                     // HARDCODED ASS THROWING MECH, THAT WAS DEVELOPED WITHOUT A CARE IN THE WORLD
                     if (this.getAttackTarget().posY - 3 >= this.posY) {
-                        if (this.canThrowTrash && this.ticksExisted % 20 == 0 && Main.rand.nextFloat() <= AZombieBase.diffRate(this.worldObj)) {
+                        int day = 30;
+                        WorldManager.WorldSaveDay saveDay = WorldManager.WorldSaveDay.getStorage(this.worldObj);
+                        if (saveDay != null) {
+                            day = saveDay.day;
+                        }
+                        if (this.canThrowTrash && this.ticksExisted % 20 == 0 && Main.rand.nextFloat() <= WorldManager.Days7ExpProgression(this.worldObj) * WorldManager.CalcAdditionalDifficultyCoefficient(day)) {
                             List<Entity> entities = this.worldObj.getEntitiesWithinAABB(AZombieBase.class, this.boundingBox.expand(2, 2, 2));
                             if (WorldManager.is7Night(this.worldObj) || entities.size() > 3 || Main.rand.nextFloat() <= 5.0e-3f) {
                                 if (Main.rand.nextFloat() <= Math.min((WorldManager.is7Night(this.worldObj) ? 2.5e-2D : 5.0e-3D) + (entities.size() * 1.0e-3D), 0.15f)) {

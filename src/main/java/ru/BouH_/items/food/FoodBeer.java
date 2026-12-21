@@ -42,7 +42,7 @@ public class FoodBeer extends FoodZp {
             Thirst.getThirst(player).addThirst(getHealAmount(stack), getSaturationModifier(stack));
             player.addPotionEffect(new PotionEffect(5, 150));
             player.addPotionEffect(new PotionEffect(9, 900));
-            player.addPotionEffect(new PotionEffect(33, 500));
+            player.addPotionEffect(new PotionEffect(33, 900));
             player.addPotionEffect(new PotionEffect(29, 500));
             player.getEntityData().setInteger("radiation", Math.max(player.getEntityData().getInteger("radiation") - 35, 0));
             player.getEntityData().setInteger("nausea", (player.getEntityData().getInteger("nausea") + 20));

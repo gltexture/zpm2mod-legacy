@@ -516,7 +516,7 @@ public class ItemsZp {
         heal.setMaxStackSize(4);
         heal.setCreativeTab(TabsZP.medicine);
 
-        antiradiation = new MedicinePill("antiradiation", new PotionEffect[]{new PotionEffect(33, 1800)}, false, true);
+        antiradiation = new MedicinePill("antiradiation", new PotionEffect[]{new PotionEffect(33, 3600)}, false, true);
         antiradiation.setMaxStackSize(4);
         antiradiation.setCreativeTab(TabsZP.medicine);
 

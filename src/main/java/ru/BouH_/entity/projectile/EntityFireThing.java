@@ -106,7 +106,6 @@ public class EntityFireThing extends EntityThrowableZPBase {
             int z = movingobjectposition.blockZ;
 
             Block inTile = this.worldObj.getBlock(movingobjectposition.blockX, movingobjectposition.blockY, movingobjectposition.blockZ);
-            int hardness = (int) inTile.getBlockHardness(this.worldObj, movingobjectposition.blockX, movingobjectposition.blockY, movingobjectposition.blockZ);
             if (!this.worldObj.isRemote) {
                 this.worldObj.playSoundAtEntity(this, "dig.stone", 1F, 0.8F);
                 int fireX = x;

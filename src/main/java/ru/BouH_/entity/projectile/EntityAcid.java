@@ -110,7 +110,6 @@ public class EntityAcid extends EntityThrowableZPBase {
             }
         } else if (movingobjectposition.typeOfHit == MovingObjectPosition.MovingObjectType.BLOCK) {
             Block inTile = this.worldObj.getBlock(movingobjectposition.blockX, movingobjectposition.blockY, movingobjectposition.blockZ);
-            int hardness = (int) inTile.getBlockHardness(this.worldObj, movingobjectposition.blockX, movingobjectposition.blockY, movingobjectposition.blockZ);
             if (!this.worldObj.isRemote) {
                 this.worldObj.playSoundAtEntity(this, "dig.glass", 1F, 0.8F);
                 if (this.worldObj.getGameRules().getGameRuleBooleanValue("zombiesCanMine") || !(this.getThrower() instanceof AZombieBase)) {

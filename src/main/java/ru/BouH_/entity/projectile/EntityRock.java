@@ -81,22 +81,19 @@ public class EntityRock extends EntityThrowableZPBase {
             }
         } else if (movingobjectposition.typeOfHit == MovingObjectPosition.MovingObjectType.BLOCK) {
             Block inTile = this.worldObj.getBlock(movingobjectposition.blockX, movingobjectposition.blockY, movingobjectposition.blockZ);
-            int hardness = (int) inTile.getBlockHardness(this.worldObj, movingobjectposition.blockX, movingobjectposition.blockY, movingobjectposition.blockZ);
             if (!this.worldObj.isRemote) {
                 this.worldObj.playSoundAtEntity(this, "dig.stone", 1F, 0.8F);
-                if (hardness >= 0 && rand.nextInt((int) (hardness * 0.5f) + 1) == 0) {
-                    if (this.worldObj.getGameRules().getGameRuleBooleanValue("zombiesCanMine") || !(this.getThrower() instanceof AZombieBase)) {
-                        int x = movingobjectposition.blockX;
-                        int y = movingobjectposition.blockY;
-                        int z = movingobjectposition.blockZ;
-                        if (!PluginUtils.isInPrivate2(worldObj, x, y, z)) {
-                            ZPGlobalBlocksDestroyMemory memory = WorldManager.instance.getDestroyMemory(worldObj);
-                            if (memory != null) {
-                                memory.addProgress(this.worldObj, null, x, y, z, 128.0F, 0.0f, 36000);
-                            }
+                if (this.worldObj.getGameRules().getGameRuleBooleanValue("zombiesCanMine") || !(this.getThrower() instanceof AZombieBase)) {
+                    int x = movingobjectposition.blockX;
+                    int y = movingobjectposition.blockY;
+                    int z = movingobjectposition.blockZ;
+                    if (!PluginUtils.isInPrivate2(worldObj, x, y, z)) {
+                        ZPGlobalBlocksDestroyMemory memory = WorldManager.instance.getDestroyMemory(worldObj);
+                        if (memory != null) {
+                            memory.addProgress(this.worldObj, null, x, y, z, 128.0F, 0.0f, 36000);
                         }
-                        inTile.onEntityCollidedWithBlock(worldObj, x, y, z, this);
                     }
+                    inTile.onEntityCollidedWithBlock(worldObj, x, y, z, this);
                 }
             } else {
                 this.spawnParticlesImpact(movingobjectposition.hitVec.xCoord, movingobjectposition.hitVec.yCoord, movingobjectposition.hitVec.zCoord);

@@ -265,7 +265,7 @@ public class EntityManager {
                             }
                             flag = false;
                         }
-                        if (flag && pl.ticksExisted % 10 == 0) {
+                        if (flag && pl.ticksExisted % 40 == 0) {
                             if (pl.getEntityData().getInteger("nausea") > 0) {
                                 pl.getEntityData().setInteger("nausea", pl.getEntityData().getInteger("nausea") - 1);
                             }
@@ -432,10 +432,12 @@ public class EntityManager {
             if (ent instanceof AZombieBase) {
                 if (!ent.worldObj.isRemote) {
                     AZombieBase aZombieBase = (AZombieBase) ent;
-                    if (ent.getEntityData().getInteger("radiation") >= 100 && ent.getEntityData().getInteger("radiation") <= 240) {
-                        aZombieBase.setModifierId(1);
-                    } else if (ent.getEntityData().getInteger("radiation") > 360) {
-                        aZombieBase.setModifierId(2);
+                    if (aZombieBase.getModifierId() < 2) {
+                        if (ent.getEntityData().getInteger("radiation") >= 100 && ent.getEntityData().getInteger("radiation") <= 240) {
+                            aZombieBase.setModifierId(1);
+                        } else if (ent.getEntityData().getInteger("radiation") > 360) {
+                            aZombieBase.setModifierId(2);
+                        }
                     }
                 }
                 if (this.isEntityInBioGasRange(ent)) {

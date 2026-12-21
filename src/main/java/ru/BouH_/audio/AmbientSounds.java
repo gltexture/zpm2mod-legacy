@@ -82,8 +82,9 @@ public final class AmbientSounds {
     public void loadSounds() {
         Minecraft mc = Minecraft.getMinecraft();
         Supplier<Float> floatSupplier = () -> mc.gameSettings == null ? 0.0f : mc.gameSettings.getSoundLevel(SoundCategory.AMBIENT);
+        Supplier<Float> floatSupplierMus = () -> mc.gameSettings == null ? 0.0f : mc.gameSettings.getSoundLevel(SoundCategory.MUSIC);
         this.seren = new ALSoundZp("seren", SoundType.BACKGROUND_EVENT, floatSupplier);
-        this.menuMusic = new ALSoundZp("dark_ambience", SoundType.BACKGROUND_MUSIC, floatSupplier);
+        this.menuMusic = new ALSoundZp("dark_ambience", SoundType.BACKGROUND_MUSIC, floatSupplierMus);
         this.jungle = new ALSoundZp("jungle", SoundType.AMBIENT, floatSupplier);
         this.swamp = new ALSoundZp("swamp", SoundType.AMBIENT, floatSupplier);
         this.ocean = new ALSoundZp("ocean", SoundType.AMBIENT, floatSupplier);
