@@ -66,7 +66,7 @@ public class EntityUtils {
         if (isInBlock(entityLivingBase, BlocksZp.radiation1) || entityLivingBase.worldObj.getBiomeGenForCoords(x, z) == CommonProxy.biome_rad1) {
             return true;
         }
-        AxisAlignedBB aabb = entityLivingBase.boundingBox.expand(10.0, 10.0, 10.0);
+        AxisAlignedBB aabb = entityLivingBase.boundingBox.expand(8.0, 8.0, 8.0);
         @SuppressWarnings("all")
         List<AZombieBase> zombies = entityLivingBase.worldObj.getEntitiesWithinAABB(AZombieBase.class, aabb);
         for (AZombieBase zombie : zombies) {
@@ -102,7 +102,7 @@ public class EntityUtils {
             return true;
         }
         @SuppressWarnings("all")
-        AxisAlignedBB aabb = entityLivingBase.boundingBox.expand(10.0, 10.0, 10.0);
+        AxisAlignedBB aabb = entityLivingBase.boundingBox.expand(8.0, 8.0, 8.0);
         @SuppressWarnings("all")
         List<AZombieBase> zombies = entityLivingBase.worldObj.getEntitiesWithinAABB(AZombieBase.class, aabb);
         for (AZombieBase zombie : zombies) {

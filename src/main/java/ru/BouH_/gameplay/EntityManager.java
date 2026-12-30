@@ -444,7 +444,7 @@ public class EntityManager {
                     ent.getEntityData().setInteger("holy", ent.getEntityData().getInteger("holy") + 1);
                 }
             } else {
-                if (EntityUtils.isInBlock(ent, BlocksZp.gas) || ent.worldObj.getBiomeGenForCoords(x, z) == CommonProxy.biome_gas || this.isEntityInGasGrenadeRange(ent)) {
+                if (ent.getEntityData().getBoolean("toxicSourceTriggerThisTick") || EntityUtils.isInBlock(ent, BlocksZp.gas) || ent.worldObj.getBiomeGenForCoords(x, z) == CommonProxy.biome_gas || this.isEntityInGasGrenadeRange(ent)) {
                     boolean flag1 = EntityUtils.isInArmor(ent, ItemsZp.gasmask, null, null, null);
                     boolean flag2 = EntityUtils.isInArmor(ent, ItemsZp.rad_helmet, null, null, null) || EntityUtils.isInArmor(ent, ItemsZp.indcostume_helmet, null, null, null);
                     if (ent instanceof EntityPlayer && (flag1 || flag2)) {
@@ -518,6 +518,11 @@ public class EntityManager {
                             }
                         }
                     }
+                }
+            }
+            if (!ent.worldObj.isRemote) {
+                if (ent.getEntityData().getBoolean("toxicSourceTriggerThisTick")) {
+                    ent.getEntityData().setBoolean("toxicSourceTriggerThisTick", false);
                 }
             }
             if (ent.getEntityData().getInteger("holy") > 0) {
@@ -660,23 +665,23 @@ public class EntityManager {
         if (!grenades.isEmpty()) {
             return true;
         }
-        List<EntityGasSource> sources = world.getEntitiesWithinAABB(EntityGasSource.class, entityLivingBase.boundingBox.expand(71.0D, 32.0D, 71.0D));
-        for (EntityGasSource source : sources) {
-            final double GAS_RADIUS_X = 128.0D;
-            final double GAS_RADIUS_Y = 48.0D;
-            final double GAS_RADIUS_Z = 128.0D;
-            AxisAlignedBB aabb = AxisAlignedBB.getBoundingBox(
-                    source.posX - GAS_RADIUS_X,
-                    source.posY - GAS_RADIUS_Y,
-                    source.posZ - GAS_RADIUS_Z,
-                    source.posX + GAS_RADIUS_X,
-                    source.posY + GAS_RADIUS_Y,
-                    source.posZ + GAS_RADIUS_Z
-            );
-            if (aabb.intersectsWith(entityLivingBase.boundingBox)) {
-                return true;
-            }
-        }
+      //  List<EntityGasSource> sources = world.getEntitiesWithinAABB(EntityGasSource.class, entityLivingBase.boundingBox.expand(71.0D, 32.0D, 71.0D));
+      //  for (EntityGasSource source : sources) {
+      //      final double GAS_RADIUS_X = 128.0D;
+      //      final double GAS_RADIUS_Y = 48.0D;
+      //      final double GAS_RADIUS_Z = 128.0D;
+      //      AxisAlignedBB aabb = AxisAlignedBB.getBoundingBox(
+      //              source.posX - GAS_RADIUS_X,
+      //              source.posY - GAS_RADIUS_Y,
+      //              source.posZ - GAS_RADIUS_Z,
+      //              source.posX + GAS_RADIUS_X,
+      //              source.posY + GAS_RADIUS_Y,
+      //              source.posZ + GAS_RADIUS_Z
+      //      );
+      //      if (aabb.intersectsWith(entityLivingBase.boundingBox)) {
+      //          return true;
+      //      }
+      //  }
         return false;
     }
 

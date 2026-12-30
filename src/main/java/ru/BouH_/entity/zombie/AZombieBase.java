@@ -79,7 +79,7 @@ public abstract class AZombieBase extends EntityMob {
     private static final AttributeModifier SPEED_MODIFIER = new AttributeModifier(SPEED_MODIFIER_UUID, "speed boost", 0.1D, 0);
 
     private static final UUID SLOW_SPEED_MODIFIER_UUID = UUID.fromString("a7b3c2d1-4321-7654-8901-123456789abc");
-    private static final AttributeModifier SLOW_SPEED_MODIFIER = new AttributeModifier(SLOW_SPEED_MODIFIER_UUID, "speed antiboost", -0.035D, 0);
+    private static final AttributeModifier SLOW_SPEED_MODIFIER = new AttributeModifier(SLOW_SPEED_MODIFIER_UUID, "speed antiboost", -0.0325D, 0);
 
     private final PathNavigateZp navigator;
     private final LinkedList<AxisAlignedBB> AABBHistory = new LinkedList<>();
@@ -103,7 +103,7 @@ public abstract class AZombieBase extends EntityMob {
         this.canPickUp = true;
         this.canThrowTrash = true;
         this.experience = this.worldObj.difficultySetting == EnumDifficulty.EASY ? 2 : this.worldObj.difficultySetting == EnumDifficulty.NORMAL ? 3 : 4;
-        this.standardArmor = 2 + Main.rand.nextInt(5);
+        this.standardArmor = 2 + Main.rand.nextInt(4);
     }
 
     public boolean isImmuneToAcid() {
@@ -157,6 +157,7 @@ public abstract class AZombieBase extends EntityMob {
             if (SpecialGenerator.getTerType(this.worldObj) instanceof WorldTypeCrazyZp) {
                 miscDouble *= 0.5f;
             }
+            miscDouble *= WorldManager.CalcAdditionalDifficultyCoefficient(day);
             return (Main.rand.nextFloat() <= miscDouble && l <= 8) || (this.getBlockPathWeight(i, j, k) >= 0.0F && this.isValidLightLevel());
         }
         return false;

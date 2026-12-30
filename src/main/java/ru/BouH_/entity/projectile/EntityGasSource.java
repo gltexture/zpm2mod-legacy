@@ -21,12 +21,19 @@
 package ru.BouH_.entity.projectile;
 
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.world.World;
+
+import java.util.List;
 
 
 public class EntityGasSource extends Entity {
     private static final int LIFETIME = 9600;
+    public static final double GAS_RADIUS_X = 128.0D;
+    public static final double GAS_RADIUS_Y = 48.0D;
+    public static final double GAS_RADIUS_Z = 128.0D;
 
     public EntityGasSource(World world) {
         super(world);
@@ -54,8 +61,29 @@ public class EntityGasSource extends Entity {
     @Override
     public void onUpdate() {
         super.onUpdate();
-        if (!this.worldObj.isRemote && this.ticksExisted >= LIFETIME) {
+        if (this.ticksExisted >= LIFETIME) {
             this.setDead();
+            return;
         }
+        if (this.worldObj.isRemote) {
+            return;
+        }
+        AxisAlignedBB gasAABB = AxisAlignedBB.getBoundingBox(
+                this.posX - GAS_RADIUS_X,
+                this.posY - GAS_RADIUS_Y,
+                this.posZ - GAS_RADIUS_Z,
+                this.posX + GAS_RADIUS_X,
+                this.posY + GAS_RADIUS_Y,
+                this.posZ + GAS_RADIUS_Z
+        );
+        List<EntityLivingBase> entities = this.worldObj.getEntitiesWithinAABB(EntityLivingBase.class, gasAABB);
+        for (EntityLivingBase entity : entities) {
+            applyGasEffects(entity);
+        }
+    }
+
+    // VERY VERY BAD
+    private void applyGasEffects(EntityLivingBase entity) {
+        entity.getEntityData().setBoolean("toxicSourceTriggerThisTick", true);
     }
 }

@@ -88,7 +88,7 @@ public class SpecialGenerator extends AGenerator {
             int z = chunkZ * 16 + 8;
             int y = this.findY(world, x, z);
 
-            for (int i = 0; i < 3; i++) {
+            for (int i = 0; i < 4; i++) {
                 if (this.checkRegion(world, x, z)) {
                     ICityGen iCityGen = this.chooseCityGen((ICityBiome) world.getBiomeGenForCoords(x, z));
                     if (iCityGen == null) {

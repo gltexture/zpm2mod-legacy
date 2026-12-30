@@ -47,7 +47,7 @@ public class ZPGlobalBlocksDestroyMemory {
             return false;
         }
         int hardness = getBlockHardness(world, zombie, block, x, y, z, mobStrength);
-        System.out.println(hardness);
+       // System.out.println(hardness);
         if (hardness < 0) {
             return false;
         }
@@ -132,7 +132,7 @@ public class ZPGlobalBlocksDestroyMemory {
         if (blockHardness < 0.0F) {
             return -1;
         }
-        float coefficient = world.difficultySetting == EnumDifficulty.HARD ? 0.004F : 0.0028F;
+        float coefficient = world.difficultySetting == EnumDifficulty.HARD ? 0.003F : 0.004F;
         return (int) (24000.0F * (1.0F - Math.exp(-coefficient * blockHardness)));
     }
 

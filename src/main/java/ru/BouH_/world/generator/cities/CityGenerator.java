@@ -306,7 +306,7 @@ public class CityGenerator implements ICityGen {
     }
 
     public CityCheckResult tryGenCity(World world, int x, int startY, int z, int matrixSize) {
-        int threshold = 1;
+        int threshold = 2;
         int steps = matrixSize * this.getScale(world) / 16;
         for (int i = threshold; i < steps - threshold; i++) {
             for (int j = threshold; j < steps - threshold; j++) {
@@ -326,7 +326,7 @@ public class CityGenerator implements ICityGen {
 
     @Override
     public int defaultMatrixSize() {
-        return 8;
+        return 9;
     }
 
     private void clearRegion(Random random, World world, int x, int minY, int z, int matrixSize) {

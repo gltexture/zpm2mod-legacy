@@ -55,7 +55,7 @@ public class GuiMainZp extends GuiScreen implements GuiYesNoCallback {
 
     public GuiMainZp() {
         this.buttonDiscord = new LinkButton(new ResourceLocation(Main.MODID + ":textures/misc/discord.png"), "https://discord.gg/bb6AaU6Taw", 2, 2);
-        this.buttonModrinth = new LinkButton(new ResourceLocation(Main.MODID + ":textures/misc/modrinth.png"), "https://modrinth.com/mod/zombie-plague-2-hardcore-zombie-apocalypse", 2, 28);
+        this.buttonModrinth = new LinkButton(new ResourceLocation(Main.MODID + ":textures/misc/modrinth.png"), "https://modrinth.com/mod/zombie-plague-2", 2, 28);
         this.buttonGit = new LinkButton(new ResourceLocation(Main.MODID + ":textures/misc/github.png"), "https://github.com/alfabouh/zpm2mod-legacy", 2, 54);
         this.buttonZP3 = new LinkButton(new ResourceLocation(Main.MODID + ":textures/misc/ZP3.png"), "https://www.curseforge.com/minecraft/mc-mods/zombie-plague-3", 2, 80);
 

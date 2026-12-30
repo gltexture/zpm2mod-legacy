@@ -185,7 +185,7 @@ public class StructureGenerator extends AGenerator { //TODO: Make new structure 
         this.bigBuildingsStructureList.add(new CommonStructure(desert_hunting2, Blocks.sand, Blocks.sandstone, 1, BiomeGenBase.desert, BiomeGenBase.desertHills));
         this.bigBuildingsStructureList.add(new CommonStructure(tele1, 1, allGenBiomesAndRadiation));
         this.bigBuildingsStructureList.add(new CommonStructure(plane1, 2, allGenBiomesAndRadiation));
-        this.bigBuildingsStructureList.add(new CommonStructure(mega_ruin1, 6, allGenBiomesAndRadiation));
+        this.bigBuildingsStructureList.add(new CommonStructure(mega_ruin1, 10, allGenBiomesAndRadiation));
 
         this.militaryStructuresList.add(new CommonStructure(military_tent1, 2, allGenBiomes));
         this.militaryStructuresList.add(new CommonStructure(military_tent2, 2, allGenBiomes));
@@ -259,6 +259,12 @@ public class StructureGenerator extends AGenerator { //TODO: Make new structure 
                     }
                 }
             }
+            // THIS SHIT 99% NEVER SPAWNS
+            if (random.nextFloat() <= 0.1f) {
+                if (this.buildStructure(random, this.bigBuildingsStructureList, base, world, x, y, z, random.nextInt(4))) {
+                    return;
+                }
+            }
             if (random.nextFloat() <= 0.825f) {
                 float f1 = random.nextFloat();
                 boolean flag;
@@ -274,12 +280,6 @@ public class StructureGenerator extends AGenerator { //TODO: Make new structure 
                     flag = this.buildStructure(random, this.commonStructureList, base, world, x, y, z, random.nextInt(4));
                 }
                 if (flag) {
-                    return;
-                }
-            }
-            // THIS SHIT 99% NEVER SPAWNS
-            if (random.nextFloat() <= 0.25f) {
-                if (this.buildStructure(random, this.bigBuildingsStructureList, base, world, x, y, z, random.nextInt(4))) {
                     return;
                 }
             }

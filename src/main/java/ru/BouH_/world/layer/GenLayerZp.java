@@ -134,7 +134,7 @@ public class GenLayerZp extends GenLayer {
         }
 
         list.add(new BiomeManager.BiomeEntry(BiomeGenBase.birchForest, 1));
-        list.add(new BiomeManager.BiomeEntry(BiomeGenBase.swampland, 1));
+        list.add(new BiomeManager.BiomeEntry(BiomeGenBase.swampland, 2));
         list.add(new BiomeManager.BiomeEntry(BiomeGenBase.jungle, 1));
         list.add(new BiomeManager.BiomeEntry(BiomeGenBase.jungleHills, 1));
         list.add(new BiomeManager.BiomeEntry(BiomeGenBase.jungleEdge, 1));
@@ -149,12 +149,12 @@ public class GenLayerZp extends GenLayer {
 
         list.clear();
         list.add(new BiomeManager.BiomeEntry(BiomeGenBase.icePlains, 30));
-        list.add(new BiomeManager.BiomeEntry(BiomeGenBase.coldTaiga, 10));
+        list.add(new BiomeManager.BiomeEntry(BiomeGenBase.coldTaiga, 12));
         biomes[BiomeManager.BiomeType.ICY.ordinal()] = new ArrayList<>(list);
 
         list.clear();
-        list.add(new BiomeManager.BiomeEntry(CommonProxy.biome_rad1, 40));
-        list.add(new BiomeManager.BiomeEntry(CommonProxy.biome_rad2, 20));
+        list.add(new BiomeManager.BiomeEntry(CommonProxy.biome_rad1, 64));
+        //list.add(new BiomeManager.BiomeEntry(CommonProxy.biome_rad2, 20));
         list.add(new BiomeManager.BiomeEntry(BiomeGenBase.desert, 40));
         biomes[BiomeManager.BiomeType.DESERT.ordinal()] = new ArrayList<>(list);
     }

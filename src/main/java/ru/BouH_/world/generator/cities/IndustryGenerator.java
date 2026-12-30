@@ -145,7 +145,7 @@ public class IndustryGenerator implements ICityGen {
 
     @Override
     public int defaultMatrixSize() {
-        return 6;
+        return 7;
     }
 
     private void clearRegion(Random random, World world, int x, int minY, int z, int matrixSize) {

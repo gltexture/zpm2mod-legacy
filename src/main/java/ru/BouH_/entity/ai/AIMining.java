@@ -80,7 +80,7 @@ public class AIMining extends EntityAIBase {
         this.mobStrength = this.getStrength(nominalStrength, f2);
         this.setMutexBits(0);
         this.nominalStrength = nominalStrength;
-        if (Main.rand.nextFloat() <= 0.7f) {
+        if (!WorldManager.is7Night(creature.worldObj) && Main.rand.nextFloat() <= 0.7f) {
             int i1 = this.taskOwner.worldObj.difficultySetting == EnumDifficulty.EASY ? 6000 : this.taskOwner.worldObj.difficultySetting == EnumDifficulty.NORMAL ? 4800 : 3600;
             this.ticksBeforeCanMine = Main.rand.nextInt(i1);
         }

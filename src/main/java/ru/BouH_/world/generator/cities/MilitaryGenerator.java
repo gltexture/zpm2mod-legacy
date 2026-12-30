@@ -152,7 +152,7 @@ public class MilitaryGenerator implements ICityGen {
 
     @Override
     public int defaultMatrixSize() {
-        return 7;
+        return 8;
     }
 
     private void clearRegion(Random random, World world, int x, int minY, int z, int matrixSize) {

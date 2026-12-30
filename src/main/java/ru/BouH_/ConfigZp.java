@@ -100,7 +100,7 @@ public class ConfigZp {
         negativeLevel = config.getBoolean("negativeLevel", "default", true, "Negative Level");
         increasedBlockHardness = config.getBoolean("increasedBlockHardness", "default", true, "Increased Block Hardness");
         newStackSizes = config.getBoolean("newStackSizes", "default", true, "New Stack Sizes");
-        cityBiomeSpawnWeights = config.getInt("cityBiomeSpawnWeights", "default", 30, 1, 300, "Chance to spawn city in ZPW");
+        cityBiomeSpawnWeights = config.getInt("cityBiomesSpawnWeights", "default", 36, 1, 300, "Chance to spawn city in ZPW");
         acidWorksInPrivates = config.getBoolean("acidWorksInPrivates", "default", true, "Acid bottles disabled/enabled in private zones(WG)");
         disabledWaterInfSources = config.getBoolean("disabledWaterInfSources", "default", true, "Disable infinite water sources");
 

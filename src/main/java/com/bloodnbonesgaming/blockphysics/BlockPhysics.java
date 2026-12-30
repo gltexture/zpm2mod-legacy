@@ -61,10 +61,6 @@ import com.bloodnbonesgaming.blockphysics.util.DefinitionMaps;
 import com.bloodnbonesgaming.blockphysics.util.TypeHelper;
 import com.bloodnbonesgaming.lib.BNBGamingMod;
 import com.bloodnbonesgaming.lib.core.ASMAdditionHelper;
-
-import cpw.mods.fml.common.Mod;
-import cpw.mods.fml.common.Mod.EventHandler;
-import cpw.mods.fml.common.Mod.Instance;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
@@ -72,9 +68,7 @@ import cpw.mods.fml.common.event.FMLServerStartingEvent;
 import ru.BouH_.misc.ExplosionZp;
 import ru.BouH_.network.NetworkHandler;
 import ru.BouH_.network.packets.particles.ParticleExplosion;
-import ru.BouH_.world.generator.cities.SpecialGenerator;
-import ru.BouH_.world.type.WorldTypeCrazyZp;
-import ru.BouH_.world.type.WorldTypePhysZp;
+import ru.BouH_.utils.ExplosionUtils;
 
 //@Mod(modid = ModInfo.MODID, version = ModInfo.VERSION, dependencies = "required-after:BNBGamingLib@[1.0.1,)")
 public class BlockPhysics extends BNBGamingMod
@@ -458,16 +452,12 @@ public class BlockPhysics extends BNBGamingMod
 		return false;
 	}
 
-	public static boolean ENABLE_PHYSICS(World world) {
-		return !world.getGameRules().getGameRuleBooleanValue("disableBlockPhysics") && (SpecialGenerator.getTerType(world) instanceof WorldTypePhysZp);
-	}
-
 	public static boolean tryToMove(final World world, final int i, int j, final int k, String blid, final int meta, final boolean contslide)
 	{
 		if ( world.isRemote ) {
 			return false;
 		}
-		if (!ENABLE_PHYSICS(world)) {
+		if (!ExplosionUtils.ENABLE_PHYSICS(world)) {
 			return false;
 		}
 		if (DefinitionMaps.getBlockDef(blid, meta).movenum == 0 ) {
@@ -1627,7 +1617,7 @@ public class BlockPhysics extends BNBGamingMod
 		double var17;
 		double var19;
 
-		if (!ENABLE_PHYSICS(world)) {
+		if (!ExplosionUtils.ENABLE_PHYSICS(world)) {
 			ExplosionZp explosion2 = new ExplosionZp(world, explosion.exploder, explosion.explosionX, explosion.explosionY, explosion.explosionZ, explosion.explosionSize);
 			explosion2.isFlaming = explosion.isFlaming;
 			explosion2.isSmoking = explosion.isSmoking;
@@ -1899,7 +1889,7 @@ public class BlockPhysics extends BNBGamingMod
 	public static void doExplosionB(final World world, final Explosion explosion, final boolean par1)
 	{
 		{
-			if (!ENABLE_PHYSICS(world)) {
+			if (!ExplosionUtils.ENABLE_PHYSICS(world)) {
 				ExplosionZp explosion2;
 				synchronized (CUSTOM_EXPLOSIONS) {
 					explosion2 = CUSTOM_EXPLOSIONS.remove(explosion);

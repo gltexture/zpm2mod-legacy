@@ -140,45 +140,27 @@ public class CrosshairManager {
                         if (Main.settingsZp.crossEffect.isFlag()) {
                             OpenGlHelper.glBlendFunc(GL11.GL_ONE_MINUS_DST_COLOR, GL11.GL_ONE_MINUS_SRC_COLOR, 1, 0);
                         }
-                        GL11.glColor4d(Main.settingsZp.crossRed.getValue(), Main.settingsZp.crossGreen.getValue(), Main.settingsZp.crossBlue.getValue(), 1);
+                        GL11.glColor4d(Main.settingsZp.crossRed.getValue(), Main.settingsZp.crossGreen.getValue(), Main.settingsZp.crossBlue.getValue(), 1.0);
                         double l = Main.settingsZp.length.getValue();
                         double d = Main.settingsZp.distance.getValue();
+                        double cx = scaledWidth / 2.0;
+                        double cy = scaledHeight / 2.0;
+                        double thickness = Math.max(1.0, Math.round(1.0));
+                        if (Main.settingsZp.dot.isFlag()) {
+                            this.drawCross(cx, cy, cx + thickness, cy + thickness);
+                        }
+
                         double x;
                         double y;
-                        if (Main.settingsZp.dot.isFlag()) {
-                            GL11.glPushMatrix();
-                            x = (float) (scaledWidth / 2);
-                            y = (float) (scaledHeight / 2);
-                            this.drawCross(x, y, x + 1, y + 1);
-                            GL11.glPopMatrix();
-                        }
-                        GL11.glPushMatrix();
-                        GL11.glTranslatef(-inaccuracyConst, 0, 0);
-                        x = (float) ((double) scaledWidth / 2 - l) - d;
-                        y = (float) (scaledHeight / 2);
-                        this.drawCross(x, y, x + 3 + (l - 3), y + 1);
-                        GL11.glPopMatrix();
 
-                        GL11.glPushMatrix();
-                        GL11.glTranslatef(inaccuracyConst, 0, 0);
-                        x = (float) (scaledWidth / 2 + 1) + d;
-                        y = (float) (scaledHeight / 2);
-                        this.drawCross(x, y, x + l, y + 1);
-                        GL11.glPopMatrix();
-
-                        GL11.glPushMatrix();
-                        GL11.glTranslatef(0, -inaccuracyConst, 0);
-                        x = (float) (scaledWidth / 2);
-                        y = (float) ((double) scaledHeight / 2 - l) - d;
-                        this.drawCross(x, y, x + 1, y + 3 + (l - 3));
-                        GL11.glPopMatrix();
-
-                        GL11.glPushMatrix();
-                        GL11.glTranslatef(0, inaccuracyConst, 0);
-                        x = (float) (scaledWidth / 2);
-                        y = (float) (scaledHeight / 2 + 1) + d;
-                        this.drawCross(x, y, x + 1, y + l);
-                        GL11.glPopMatrix();
+                        x = cx - l - d;
+                        this.drawCross(x - inaccuracyConst, cy, x + l - inaccuracyConst, cy + thickness);
+                        x = cx + 1 + d;
+                        this.drawCross(x + inaccuracyConst, cy, x + l + inaccuracyConst, cy + thickness);
+                        y = cy - l - d;
+                        this.drawCross(cx, y - inaccuracyConst, cx + thickness, y + l - inaccuracyConst);
+                        y = cy + 1 + d;
+                        this.drawCross(cx, y + inaccuracyConst, cx + thickness, y + l + inaccuracyConst);
                         GL11.glPopMatrix();
                     }
                 }
@@ -189,27 +171,24 @@ public class CrosshairManager {
         }
     }
 
-    private void drawCross(double x, double y, double w, double h) {
-        double j1;
-        if (x < w) {
-            j1 = x;
-            x = w;
-            w = j1;
-        }
-        if (y < h) {
-            j1 = y;
-            y = h;
-            h = j1;
-        }
+    private void drawCross(double x1, double y1, double x2, double y2) {
+        double minX = Math.min(x1, x2);
+        double maxX = Math.max(x1, x2);
+        double minY = Math.min(y1, y2);
+        double maxY = Math.max(y1, y2);
+
         Tessellator tessellator = Tessellator.instance;
+
         GL11.glEnable(GL11.GL_BLEND);
         GL11.glDisable(GL11.GL_TEXTURE_2D);
+
         tessellator.startDrawingQuads();
-        tessellator.addVertex(x, h, 0.0D);
-        tessellator.addVertex(w, h, 0.0D);
-        tessellator.addVertex(w, y, 0.0D);
-        tessellator.addVertex(x, y, 0.0D);
+        tessellator.addVertex(minX, minY, 0.0D);
+        tessellator.addVertex(minX, maxY, 0.0D);
+        tessellator.addVertex(maxX, maxY, 0.0D);
+        tessellator.addVertex(maxX, minY, 0.0D);
         tessellator.draw();
+
         GL11.glEnable(GL11.GL_TEXTURE_2D);
         GL11.glDisable(GL11.GL_BLEND);
     }

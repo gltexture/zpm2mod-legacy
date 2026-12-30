@@ -618,7 +618,7 @@ public class ItemsZp {
         beer.setMaxStackSize(16);
         beer.setCreativeTab(TabsZP.food);
 
-        burn = new FoodSoda("burn", 16, 0.5f, false, true);
+        burn = new FoodBurn("burn", 16, 0.5f, false, true);
         burn.setMaxStackSize(16);
         burn.setCreativeTab(TabsZP.food);
 

@@ -20,20 +20,22 @@
 
 package ru.BouH_.utils;
 
-import com.bloodnbonesgaming.blockphysics.BlockPhysics;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.world.Explosion;
 import net.minecraft.world.World;
 import ru.BouH_.misc.ExplosionThermobaricZp;
 import ru.BouH_.misc.ExplosionZp;
+import ru.BouH_.world.generator.cities.SpecialGenerator;
+import ru.BouH_.world.type.WorldTypePhysZp;
+import ru.hook.helper.ModHookLoader;
 
 // BUGGY CRASHY COMPAT CLASS
 public class ExplosionUtils {
 
     public static void makeExplosion(World world, EntityPlayer player, Entity entity, double posX, double posY, double posZ, float scale, boolean isFlaming, boolean isSmoking, boolean doExplosionB) {
         Explosion explosion;
-        if (BlockPhysics.ENABLE_PHYSICS(world)) {
+        if (ModHookLoader.BNB_LIBRARY_LOADED && ENABLE_PHYSICS(world)) {
             explosion = new Explosion(world, entity, posX, posY + (double) (entity.height / 16.0F), posZ, scale);
             doExplosionB = true;
         } else {
@@ -49,7 +51,7 @@ public class ExplosionUtils {
 
     public static void makeExplosionThermobaric(World world, EntityPlayer player, Entity entity, double posX, double posY, double posZ, float scale, boolean doExplosionB) {
         Explosion explosion;
-        if (BlockPhysics.ENABLE_PHYSICS(world)) {
+        if (ModHookLoader.BNB_LIBRARY_LOADED && ENABLE_PHYSICS(world)) {
             explosion = new Explosion(world, entity, posX, posY + (double) (entity.height / 16.0F), posZ, scale);
             doExplosionB = true;
         } else {
@@ -61,5 +63,9 @@ public class ExplosionUtils {
         if (doExplosionB) {
             explosion.doExplosionB(true);
         }
+    }
+
+    public static boolean ENABLE_PHYSICS(World world) {
+        return !world.getGameRules().getGameRuleBooleanValue("disableBlockPhysics") && (SpecialGenerator.getTerType(world) instanceof WorldTypePhysZp);
     }
 }

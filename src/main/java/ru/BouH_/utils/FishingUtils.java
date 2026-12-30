@@ -59,7 +59,7 @@ public class FishingUtils {
         int y = MathHelper.floor_double(entityFishHook.posY);
         int z = MathHelper.floor_double(entityFishHook.posZ);
         World world = entityFishHook.worldObj;
-        boolean flag = world.getBiomeGenForCoords(x, z) == BiomeGenBase.swampland || world.getBiomeGenForCoords(x, z) == BiomeGenBase.river || world.getBiomeGenForCoords(x, z) == BiomeGenBase.frozenRiver || world.getBiomeGenForCoords(x, z) == BiomeGenBase.ocean || world.getBiomeGenForCoords(x, z) == BiomeGenBase.deepOcean || world.getBiomeGenForCoords(x, z) == BiomeGenBase.frozenOcean;
+        boolean flag =  world.getBiomeGenForCoords(x, z) == BiomeGenBase.river || world.getBiomeGenForCoords(x, z) == BiomeGenBase.frozenRiver || world.getBiomeGenForCoords(x, z) == BiomeGenBase.ocean || world.getBiomeGenForCoords(x, z) == BiomeGenBase.deepOcean || world.getBiomeGenForCoords(x, z) == BiomeGenBase.frozenOcean;
         boolean flag2 = world.getBlock(x - 1, y, z) != Blocks.water || world.getBlock(x, y, z - 1) != Blocks.water || world.getBlock(x + 1, y, z) != Blocks.water || world.getBlock(x, y, z + 1) != Blocks.water || world.getBlock(x, y - 1, z) != Blocks.water || world.getBlock(x, y - 2, z) != Blocks.water;
 
         if (flag && flag2) {
@@ -112,7 +112,7 @@ public class FishingUtils {
                 return new ItemStack(Main.rand.nextFloat() <= 0.7f ? Item.getItemFromBlock(Blocks.deadbush) : ItemsZp.fish_bones);
             }
             playerMiscData.getSkillProgressProfiler().addProgress(SkillManager.instance.fisher, entityPlayer, 0.125f);
-            if (base == BiomeGenBase.swampland) {
+            if (base == BiomeGenBase.swampland || world.getBiomeGenForCoords(x, z) == BiomeGenBase.river) {
                 if (Main.rand.nextFloat() <= 0.3f) {
                     return new ItemStack(ItemsZp.fish_zp, 1, 4);
                 }
